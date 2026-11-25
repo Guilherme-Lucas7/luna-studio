@@ -563,6 +563,7 @@ body.touch.edfocus #keybar.enabled{display:flex}
 .row.col .pk{color:var(--yellow);font-size:11px}
 .fbadge{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;font-weight:700}
 .fbadge.py{background:rgba(75,139,190,.18);color:#6cb6ff}.fbadge.sql{background:rgba(227,140,0,.16);color:#f0a030}.fbadge.csv{background:rgba(126,231,135,.13);color:var(--green)}.fbadge.txt,.fbadge.md,.fbadge.json{background:rgba(255,255,255,.07);color:var(--fg2)}
+.fbadge.ia{background:rgba(236,72,153,.16);color:#f9a8d4}
 .fbadge.tbl{background:rgba(178,108,255,.14);color:var(--accent)}.fbadge.vw{background:rgba(197,134,192,.15);color:var(--purple)}.fbadge.ix{background:rgba(227,179,65,.13);color:var(--yellow)}
 .fsm{width:20px;height:20px;border-radius:5px;font-size:8px}
 .exp{width:22px;display:grid;place-items:center;color:var(--fg3);transition:transform .15s}
@@ -634,6 +635,99 @@ body.touch.edfocus #editbar.enabled + #keybar{border-top:0}
 #editbar button.go{background:linear-gradient(135deg,#a855f7,#ec4899)}
 #editbar button.danger{color:#ff9db0}
 #editbar .sep{flex:none;width:1px;background:var(--line2);margin:6px 2px}
+
+/* ===== Exercícios ===== */
+#app[data-view=ex] #v-ex{display:flex}
+#app[data-view=ex] #topbar .t-code{display:none}
+.lseg{margin:2px 10px 8px;flex:none}
+.trks{display:flex;gap:8px;padding:4px 6px 10px}
+.trk{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:14px;background:var(--surface);text-align:left;border:1px solid transparent}
+.trk.on{background:var(--accent-bg);border-color:rgba(178,108,255,.5)}
+.trk b{display:block;font-size:14px}.trk small{color:var(--fg2);font-size:12px}
+.hero{margin:0 6px 14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(236,72,153,.14));border:1px solid rgba(178,108,255,.3)}
+.hero-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hero-top>div:first-child{flex:1}
+.hero-t{font-size:17px;font-weight:700}.hero-s{font-size:13px;color:var(--fg2);margin-top:3px}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;background:conic-gradient(#ec4899 calc(var(--p)*1%),rgba(255,255,255,.1) 0);display:grid;place-items:center;flex:none}
+.ring span{width:46px;height:46px;border-radius:50%;background:#1d1826;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#a855f7,#ec4899)}
+.btn.grad{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff}
+.mod{margin:0 6px 8px;border-radius:14px;background:var(--surface);overflow:hidden}
+.mod-h{display:flex;align-items:center;gap:12px;width:100%;padding:12px;text-align:left}
+.mod-n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.07);color:var(--fg2);flex:none}
+.mod-n.mid{background:rgba(178,108,255,.2);color:#d4a5ff}.mod-n.ok{background:rgba(126,231,135,.15);color:var(--green)}
+.mod-t{flex:1;min-width:0}.mod-t b{display:block;font-size:15px}.mod-t small{color:var(--fg2);font-size:12.5px}
+.mod-b{padding:0 8px 8px}
+.exrow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border-radius:10px;text-align:left;font-size:14.5px}
+.exrow:active,.exrow:hover{background:rgba(255,255,255,.05)}
+.exst{width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.exrow.done .exst{background:var(--green);border-color:var(--green);color:#0e0c12}
+.exrow.done .nm{color:var(--fg2)}
+.exrow.next .exst{border-color:#ec4899;color:#ec4899}
+.exrow .nm{flex:1}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(236,72,153,.2);color:#f9a8d4}
+#v-ex{background:var(--bg)}
+#exHead{flex:none;display:flex;align-items:center;gap:4px;padding:6px 6px;border-bottom:1px solid var(--line)}
+.exmeta{flex:1;min-width:0}
+#exMod{font-size:12px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#exTitle{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#exTitle small{color:var(--fg3);font-weight:500;font-size:13px}
+.okpill{font-size:11.5px;padding:2px 8px;border-radius:10px;background:rgba(126,231,135,.15);color:var(--green);font-weight:700;vertical-align:2px}
+#exHead .ibtn:disabled{opacity:.3}
+#exBody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.exwrap{max-width:860px;margin:0 auto;padding:12px 12px 40px}
+.excard{padding:14px;border-radius:14px;margin-bottom:10px;font-size:15px;line-height:1.6}
+.excard.lesson{background:var(--surface)}
+.excard.task{background:linear-gradient(135deg,rgba(168,85,247,.16),rgba(236,72,153,.1));border:1px solid rgba(178,108,255,.3)}
+.excard .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg2);margin-bottom:6px}
+.excard p{margin:0 0 8px}
+.excard pre,.fb pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:#0f0c14;font-family:var(--mono);font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-x:auto;color:#e6e6e6}
+.excard code,.fb code{font-family:var(--mono);font-size:.92em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.excard .inp{margin-top:8px;font-size:13.5px;color:var(--fg2)}
+.schema{margin-top:10px;font-size:13.5px}.schema summary{cursor:pointer;color:#d4a5ff;font-weight:600}
+.exed{border-radius:14px;overflow:hidden;border:1px solid var(--line2);margin-bottom:10px}
+.exed .CodeMirror{height:auto;min-height:150px}
+.exed .CodeMirror-scroll{min-height:150px;padding-bottom:20px}
+.exacts{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.exacts .btn{height:46px}
+#exCheckBtn{flex:1;min-width:150px;font-size:16px}
+#exCheckBtn.busy{opacity:.7}
+.fb{position:relative;padding:14px;border-radius:14px;margin-bottom:10px;font-size:15px;line-height:1.55;overflow:hidden}
+.fb-t{font-weight:800;font-size:17px;margin-bottom:6px}
+.fb-sub{font-size:12.5px;color:var(--fg2);margin-top:10px;font-weight:600}
+.fb.good{background:rgba(46,160,67,.13);border:1px solid rgba(126,231,135,.35)}
+.fb.good .fb-t{color:var(--green)}
+.fb.good .btn{margin-top:12px}
+.fb.bad{background:rgba(244,135,113,.1);border:1px solid rgba(244,135,113,.35)}
+.fb.bad .fb-t{color:var(--red)}
+.fb.hint{background:rgba(227,179,65,.1);border:1px solid rgba(227,179,65,.35)}
+.fb.sol{background:var(--surface)}
+.fb.wait{background:var(--surface)}
+.fb pre.err{color:var(--red)}
+.fb .rwrap{max-height:40vh;border-radius:10px;border:1px solid var(--line2);margin-top:6px}
+.fb-exp{margin-top:10px}.fb-exp summary{cursor:pointer;color:#d4a5ff;font-weight:600;font-size:14px}
+.fb-acts{margin-top:12px}
+.spark{position:absolute;top:40%;width:8px;height:8px;border-radius:2px;animation:spark 1s ease-out forwards;pointer-events:none}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(320deg);opacity:0}}
+#exKeybar{flex:none;display:none;gap:6px;padding:7px 8px;background:#252526;border-top:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+#exKeybar::-webkit-scrollbar{display:none}
+body.touch.edfocus #exKeybar.enabled{display:flex}
+#exKeybar button{flex:none;min-width:40px;height:40px;padding:0 10px;border-radius:10px;background:#2e2740;color:#f0f0f0;font-family:var(--mono);font-size:17px;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+#exKeybar button:active{background:var(--accent)}
+#exKeybar button.w{font-family:var(--ui);font-size:14px;font-weight:600}
+#exKeybar button.go{background:var(--run2);color:#fff}
+#exEditbar{flex:none;display:none;gap:6px;padding:7px 8px 0;background:#1b1724;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line2)}
+#exEditbar::-webkit-scrollbar{display:none}
+body.touch.edfocus #exEditbar.enabled{display:flex}
+body.touch.edfocus #exEditbar.enabled + #exKeybar{border-top:0}
+#exEditbar button{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;background:#2e2740;color:#f0f0f0;font-size:14px;font-weight:600;white-space:nowrap;user-select:none;-webkit-user-select:none}
+#exEditbar button svg{flex:none}
+#exEditbar button:active{background:var(--accent)}
+#exEditbar button.go{background:linear-gradient(135deg,#a855f7,#ec4899)}
+#exEditbar button.danger{color:#ff9db0}
+#exEditbar .sep{flex:none;width:1px;background:var(--line2);margin:6px 2px}
+
 /* Sheets, diálogos, toast */
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
 #overlay.on{display:flex}
@@ -690,6 +784,8 @@ body.touch.edfocus #editbar.enabled + #keybar{border-top:0}
   .nb .bdg{display:none !important}
   #v-side{grid-area:side;display:flex !important;background:#18141f;border-right:1px solid #2a2435}
   #v-code{grid-area:code;display:flex !important}
+  #app.ex-open #v-code,#app.ex-open #v-out{display:none !important}
+  #app.ex-open #v-ex{display:flex !important;grid-column:3;grid-row:2 / 4}
   #v-out{grid-area:out;display:flex !important;border-top:1px solid var(--line2)}
   .pane-b{padding:0 4px 20px}
   .row{min-height:30px;border-radius:4px;gap:8px;padding:0 4px 0 10px}
@@ -834,8 +930,10 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
         </div>
       </div>
       <div class="pane" id="pane-learn">
-        <div class="pane-h"><span class="t">Exemplos para estudar</span><button class="ibtn sm sidecollapse" title="Recolher painel (Ctrl+B)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></div>
-        <div class="pane-b" id="learnlist"></div>
+        <div class="pane-h"><span class="t">Aprender</span><button class="ibtn sm sidecollapse" title="Recolher painel (Ctrl+B)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></div>
+        <div class="seg lseg" id="learnSeg"><button data-lt="ex" class="on">Exercícios</button><button data-lt="exemplos">Exemplos</button></div>
+        <div class="pane-b" id="trilha"></div>
+        <div class="pane-b" id="learnlist" style="display:none"></div>
       </div>
       <div class="pane" id="pane-settings">
         <div class="pane-h"><span class="t">Ajustes</span><button class="ibtn sm sidecollapse" title="Recolher painel (Ctrl+B)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></div>
@@ -893,6 +991,32 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
         <input id="replin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Comando Python…">
         <button id="replgo" title="Executar comando"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button>
       </div>
+    </section>
+
+    <!-- ================= Exercício ================= -->
+    <section class="view" id="v-ex">
+      <div id="exHead">
+        <button class="ibtn" id="exBack" title="Voltar para a trilha"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="exmeta"><div id="exMod"></div><div id="exTitle"></div></div>
+        <button class="ibtn" id="exPrev" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="ibtn" id="exNext" title="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div id="exBody">
+        <div class="exwrap">
+          <div class="excard lesson"><div class="lbl">📘 Lição</div><div id="exLesson"></div></div>
+          <div class="excard task" id="exTask"></div>
+          <div class="exed"><div id="exEditor"></div></div>
+          <div class="exacts">
+            <button class="btn grad" id="exCheckBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Verificar</span></button>
+            <button class="btn sec2" id="exHint">💡 Dica</button>
+            <button class="btn sec2" id="exSol">🔑 Solução</button>
+            <button class="ibtn" id="exReset" title="Recomeçar exercício"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button>
+          </div>
+          <div id="exFeedback"></div>
+        </div>
+      </div>
+      <div id="exEditbar"></div>
+      <div id="exKeybar"></div>
     </section>
   </div>
 
@@ -1613,6 +1737,8 @@ async function syncOnce(){
     else if (bs === ls || !bs && !state.dbUpdated) { const nb = await getBlob(rs); if (replaceDb(nb, Date.now(), false)) { idb.set('db', nb); ghBase[DB_PATH] = rs; } }
     else ghBase[DB_PATH] = await putFile(DB_PATH, bytes, rs, 'Atualiza banco.db');
   }
+  // Progresso dos exercícios
+  await syncProgress(remote);
   // Arquivos que só existem no GitHub
   for (const [p, rs] of remote) {
     if (!p.startsWith(FILE_DIR) || p.slice(FILE_DIR.length).includes('/')) continue;
@@ -1728,7 +1854,7 @@ function flushActive(){
   if (v !== f.content) { f.content = v; f.updated = Date.now(); persistLocalSoon(); pushFile(f.id); }
 }
 cm.on('cursorActivity', () => { const c = cm.getCursor(); $('#sbPos').textContent = `Ln ${c.line+1}, Col ${c.ch+1}`; });
-cm.on('focus', () => { body.classList.add('edfocus'); setTimeout(checkTyping, 300); });
+cm.on('focus', () => { activeCM = cm; body.classList.add('edfocus'); setTimeout(checkTyping, 300); });
 cm.on('blur', () => { setTimeout(() => { if (!cm.hasFocus()) { body.classList.remove('edfocus'); checkTyping(); } }, 120); });
 
 const PY_WORDS = ('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield '+
@@ -1764,23 +1890,25 @@ let errMark = null;
 function clearErrLine(){ if (errMark !== null) { try { cm.removeLineClass(errMark, 'background', 'cm-errline'); } catch {} errMark = null; } }
 function markErrLine(n){ clearErrLine(); if (n < 0 || n >= cm.lineCount()) return; errMark = cm.addLineClass(n, 'background', 'cm-errline'); }
 
+let activeCM = cm;
+const runActive = () => (activeCM === cm ? run() : exCheck());
 /* Barra de símbolos */
 const KEYS = [['⇥','tab','w'],['(','('],[')',')'],[':',':'],['=','='],['"','"'],["'","'"],['[','['],[']',']'],['{','{'],['}','}'],['_','_'],['.','.'],[',',','],['#','#'],['<','<'],['>','>'],['+','+'],['-','-'],['*','*'],['/','/'],[';',';'],['%','%'],['←','left','w'],['→','right','w'],['↑','up','w'],['↓','down','w']];
-$('#keybar').innerHTML = KEYS.map(k => `<button class="${k[2]||''}" data-k="${esc(k[1])}">${esc(k[0])}</button>`).join('');
-$('#keybar').addEventListener('pointerdown', e => {
+$('#keybar').innerHTML = $('#exKeybar').innerHTML = KEYS.map(k => `<button class="${k[2]||''}" data-k="${esc(k[1])}">${esc(k[0])}</button>`).join('');
+$$('#keybar,#exKeybar').forEach(kbEl => kbEl.addEventListener('pointerdown', e => {
   const b = e.target.closest('button'); if (!b) return; e.preventDefault();
   const k = b.dataset.k;
-  if (k === 'run') { run(); return; }
-  if (k === 'tab') cm.somethingSelected() ? cm.execCommand('indentMore') : cm.replaceSelection('    ');
-  else if (k === 'left') cm.execCommand('goCharLeft');
-  else if (k === 'right') cm.execCommand('goCharRight');
-  else if (k === 'up') cm.execCommand('goLineUp');
-  else if (k === 'down') cm.execCommand('goLineDown');
-  else if (k === 'undo') cm.undo();
-  else if (k === 'redo') cm.redo();
-  else cm.replaceSelection(k);
-  if (!cm.hasFocus()) cm.focus();
-});
+  if (k === 'run') { runActive(); return; }
+  if (k === 'tab') activeCM.somethingSelected() ? activeCM.execCommand('indentMore') : activeCM.replaceSelection('    ');
+  else if (k === 'left') activeCM.execCommand('goCharLeft');
+  else if (k === 'right') activeCM.execCommand('goCharRight');
+  else if (k === 'up') activeCM.execCommand('goLineUp');
+  else if (k === 'down') activeCM.execCommand('goLineDown');
+  else if (k === 'undo') activeCM.undo();
+  else if (k === 'redo') activeCM.redo();
+  else activeCM.replaceSelection(k);
+  if (!activeCM.hasFocus()) activeCM.focus();
+}));
 
 
 /* Barra de edição (tablet/celular): selecionar, copiar, colar, apagar */
@@ -1804,26 +1932,26 @@ const EDIT = [
   ['delline','Apagar linha'], ['clear','Apagar tudo','danger'], '|',
   ['undo','Desfazer'], ['redo','Refazer'],
 ];
-$('#editbar').innerHTML = EDIT.map(e => e === '|' ? '<span class="sep"></span>' : `<button class="${e[2]||''}" data-e="${e[0]}">${EI[e[3]||e[0]]||''}<span>${e[1]}</span></button>`).join('');
+$('#editbar').innerHTML = $('#exEditbar').innerHTML = EDIT.map(e => e === '|' ? '<span class="sep"></span>' : `<button class="${e[2]||''}" data-e="${e[0]}">${EI[e[3]||e[0]]||''}<span>${e[1]}</span></button>`).join('');
 let clipMem = '';
 function writeClip(t){
   clipMem = t;
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(() => fallbackCopy(t));
   fallbackCopy(t); return Promise.resolve();
 }
-function fallbackCopy(t){ const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); cm.focus(); }
-function currentLineRange(){ const from = cm.getCursor('from'), to = cm.getCursor('to'); const last = to.line; const endLine = (to.ch === 0 && to.line > from.line) ? last - 1 : last; return { from: CodeMirror.Pos(from.line, 0), to: endLine + 1 < cm.lineCount() ? CodeMirror.Pos(endLine + 1, 0) : CodeMirror.Pos(endLine, cm.getLine(endLine).length) }; }
+function fallbackCopy(t){ const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} ta.remove(); activeCM.focus(); }
+function currentLineRange(){ const from = activeCM.getCursor('from'), to = activeCM.getCursor('to'); const last = to.line; const endLine = (to.ch === 0 && to.line > from.line) ? last - 1 : last; return { from: CodeMirror.Pos(from.line, 0), to: endLine + 1 < activeCM.lineCount() ? CodeMirror.Pos(endLine + 1, 0) : CodeMirror.Pos(endLine, activeCM.getLine(endLine).length) }; }
 async function editAction(k){
   switch (k) {
-    case 'run': run(); return;
-    case 'selall': cm.execCommand('selectAll'); break;
-    case 'selline': { const r = currentLineRange(); cm.setSelection(r.from, r.to); break; }
+    case 'run': runActive(); return;
+    case 'selall': activeCM.execCommand('selectAll'); break;
+    case 'selline': { const r = currentLineRange(); activeCM.setSelection(r.from, r.to); break; }
     case 'copy': case 'cut': {
       let text, r = null;
-      if (cm.somethingSelected()) text = cm.getSelection();
-      else { r = currentLineRange(); text = cm.getRange(r.from, r.to); if (!text.endsWith('\n')) text += '\n'; }
+      if (activeCM.somethingSelected()) text = activeCM.getSelection();
+      else { r = currentLineRange(); text = activeCM.getRange(r.from, r.to); if (!text.endsWith('\n')) text += '\n'; }
       await writeClip(text);
-      if (k === 'cut') { if (r) cm.replaceRange('', r.from, r.to); else cm.replaceSelection(''); }
+      if (k === 'cut') { if (r) activeCM.replaceRange('', r.from, r.to); else activeCM.replaceSelection(''); }
       toast(k === 'cut' ? 'Recortado ✓' : (r ? 'Linha copiada ✓' : 'Copiado ✓'));
       break;
     }
@@ -1832,28 +1960,28 @@ async function editAction(k){
       try { if (navigator.clipboard && navigator.clipboard.readText) t = await navigator.clipboard.readText(); } catch {}
       if (t == null || t === '') t = clipMem || null;
       if (t == null) { toast('Para colar: toque e segure no código e escolha "Colar"'); break; }
-      cm.replaceSelection(t); break;
+      activeCM.replaceSelection(t); break;
     }
-    case 'delline': { const r = currentLineRange(); cm.replaceRange('', r.from, r.to); break; }
-    case 'clear': cm.execCommand('selectAll'); cm.replaceSelection(''); toast('Tudo apagado — toque em Desfazer para voltar'); break;
-    case 'undo': cm.undo(); break;
-    case 'redo': cm.redo(); break;
+    case 'delline': { const r = currentLineRange(); activeCM.replaceRange('', r.from, r.to); break; }
+    case 'clear': activeCM.execCommand('selectAll'); activeCM.replaceSelection(''); toast('Tudo apagado — toque em Desfazer para voltar'); break;
+    case 'undo': activeCM.undo(); break;
+    case 'redo': activeCM.redo(); break;
   }
-  if (!cm.hasFocus()) cm.focus();
+  if (!activeCM.hasFocus()) activeCM.focus();
 }
-(() => {
-  const bar = $('#editbar'); let rep = null, repT = null;
+$$('#editbar,#exEditbar').forEach(bar => {
+  let rep = null, repT = null;
   const stop = () => { clearTimeout(repT); clearInterval(rep); repT = rep = null; };
   bar.addEventListener('pointerdown', e => {
     const b = e.target.closest('button'); if (!b) return; e.preventDefault();
     if (b.dataset.e === 'bksp') { // apagar: segura para apagar várias
-      cm.somethingSelected() ? cm.replaceSelection('') : cm.execCommand('delCharBefore');
-      repT = setTimeout(() => { rep = setInterval(() => cm.execCommand('delCharBefore'), 60); }, 420);
+      activeCM.somethingSelected() ? activeCM.replaceSelection('') : activeCM.execCommand('delCharBefore');
+      repT = setTimeout(() => { rep = setInterval(() => activeCM.execCommand('delCharBefore'), 60); }, 420);
     }
   });
   ['pointerup','pointercancel','pointerleave'].forEach(ev => bar.addEventListener(ev, stop));
   bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.e === 'bksp') return; editAction(b.dataset.e); });
-})();
+});;
 
 /* Altura real da tela (teclado virtual) */
 function setAppHeight(){ cm.refresh(); }
@@ -1881,7 +2009,7 @@ function restoreScroll(){
 
 /* ---------------- Navegação entre telas ---------------- */
 let view = 'code', sideView = 'files', sideOpen = (() => { try { return localStorage.getItem('codestudio:side') !== '0'; } catch { return true; } })(), outMin = false;
-const TITLES = { files:'Arquivos', db:'Banco de dados', learn:'Aprender', settings:'Ajustes', out:'Saída' };
+const TITLES = { files:'Arquivos', db:'Banco de dados', learn:'Aprender', settings:'Ajustes', out:'Saída', ex:'Exercício' };
 function setView(v){
   if (isDesk()) {
     if (v === 'code') { cm.focus(); }
@@ -1901,7 +2029,7 @@ function applyView(){
   appEl.dataset.view = view; appEl.dataset.side = sideView;
   appEl.classList.toggle('side-closed', isDesk() && !sideOpen);
   appEl.classList.toggle('out-min', isDesk() && outMin);
-  $$('.nb').forEach(b => b.classList.toggle('on', isDesk() ? (sideOpen && b.dataset.v === sideView) : b.dataset.v === view));
+  $$('.nb').forEach(b => b.classList.toggle('on', isDesk() ? (sideOpen && b.dataset.v === sideView) : b.dataset.v === (view === 'ex' ? 'learn' : view)));
   $('#vtitle').textContent = TITLES[view] || '';
   if (isDesk() || view === 'code') restoreScroll(); else setTimeout(() => cm.refresh(), 30);
 }
@@ -1925,6 +2053,7 @@ function openFile(id, {silent=false, stay=false}={}){
   updateHints(); renderTabs(); renderFiles(); renderChrome();
   if (!silent) touchWs();
   if (extOf(f.name) === 'py') schedulePyPreload();
+  if (!stay) appEl.classList.remove('ex-open');
   if (!isDesk() && !stay && view !== 'code') setView('code');
   else restoreScroll();
 }
@@ -2083,7 +2212,7 @@ function applySettings(){
   document.documentElement.style.setProperty('--fs', dev.fontSize + 'px');
   cm.setOption('lineWrapping', !!dev.wrap);
   $('#keybar').classList.toggle('enabled', !!state.settings.keybar);
-  $('#editbar').classList.toggle('enabled', !!state.settings.keybar);
+  $$('#editbar,#exEditbar,#exKeybar').forEach(el => el.classList.toggle('enabled', !!state.settings.keybar));
   body.classList.toggle('bars', !!state.settings.keybar);
   cm.refresh();
 }
@@ -2318,7 +2447,7 @@ function getPy(){
     p.setStdout({ write: buf => { termWrite(dec.decode(buf), 'out'); return buf.length; } });
     p.setStderr({ write: buf => { termWrite(dec.decode(buf), 'err'); return buf.length; } });
     p.setStdin({ stdin: () => nextInput(), isatty: false });
-    await p.runPythonAsync(PRELUDE);
+    await p.runPythonAsync(PRELUDE + EX_PRELUDE);
     py = p; setPyStatus('ready');
     return p;
   })().catch(e => { pyPromise = null; setPyStatus('error'); throw e; });
@@ -2635,12 +2764,1161 @@ $('#resetAll').onclick = async () => {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushActive(); persistLocalNow(); if (sqldb) idb.set('db', sqldb.export()); } });
 window.addEventListener('pagehide', () => { flushActive(); persistLocalNow(); });
 
+/* =====================================================================
+   Trilha de exercícios — PYTHON (do zero ao avançado)
+   Campos: id, mod (módulo), t (título), lesson (HTML), task (HTML),
+   start (código inicial), sol (solução), test (asserts em Python),
+   hint, inputs (respostas para input()).
+   Nos testes: __out__ = tudo que foi impresso; _n(s) normaliza espaços.
+   ===================================================================== */
+const PY_MODULES = [
+  { id:'p1', t:'Primeiros passos', d:'print, comentários e variáveis' },
+  { id:'p2', t:'Números e operações', d:'contas, tipos e f-strings' },
+  { id:'p3', t:'Entrada de dados', d:'input() e conversões' },
+  { id:'p4', t:'Decisões', d:'if, elif, else, and, or' },
+  { id:'p5', t:'Repetições', d:'for, range, while, acumuladores' },
+  { id:'p6', t:'Textos (strings)', d:'métodos, fatias e formatação' },
+  { id:'p7', t:'Listas', d:'criar, percorrer e transformar' },
+  { id:'p8', t:'Dicionários, tuplas e conjuntos', d:'dados com chave e valor' },
+  { id:'p9', t:'Funções', d:'def, return e parâmetros' },
+  { id:'p10', t:'Erros e exceções', d:'try / except' },
+  { id:'p11', t:'Classes e objetos', d:'programação orientada a objetos' },
+  { id:'p12', t:'Python + banco de dados', d:'sqlite3 com o banco loja.db' },
+  { id:'p13', t:'Análise de dados com pandas', d:'DataFrames, filtros e agrupamentos' },
+];
+
+const PY_EX = [
+/* ---------- 1. Primeiros passos ---------- */
+{ id:'py-01', mod:'p1', t:'Olá, mundo!',
+  lesson:`<p>O comando <code>print()</code> mostra uma mensagem na tela. O texto vai entre aspas:</p><pre>print("Bom dia!")</pre>`,
+  task:`Mostre na tela exatamente: <b>Olá, mundo!</b>`,
+  start:`# Escreva seu código abaixo\n`,
+  sol:`print("Olá, mundo!")`,
+  test:`assert _n(__out__) == "Olá, mundo!", 'A saída deve ser exatamente: Olá, mundo!'`,
+  hint:`Use print("...") com o texto entre aspas, incluindo a vírgula e o ponto de exclamação.` },
+{ id:'py-02', mod:'p1', t:'Várias linhas',
+  lesson:`<p>Cada <code>print()</code> escreve uma linha nova.</p><pre>print("linha 1")\nprint("linha 2")</pre>`,
+  task:`Mostre três linhas: <b>Python</b>, <b>SQL</b> e <b>Dados</b> (nessa ordem, uma em cada linha).`,
+  start:``,
+  sol:`print("Python")\nprint("SQL")\nprint("Dados")`,
+  test:`assert _n(__out__) == "Python\\nSQL\\nDados", 'Devem aparecer 3 linhas: Python, SQL e Dados'`,
+  hint:`Use três comandos print(), um embaixo do outro.` },
+{ id:'py-03', mod:'p1', t:'Comentários',
+  lesson:`<p>Tudo que vem depois de <code>#</code> é um <b>comentário</b>: o Python ignora. Serve para explicar o código.</p><pre># isto não é executado\nprint("isto é")</pre>`,
+  task:`O código abaixo tem um erro de propósito. Transforme a primeira linha em comentário (coloque # no começo) para que o programa rode e mostre <b>Funcionou</b>.`,
+  start:`Esta linha não é código Python\nprint("Funcionou")\n`,
+  sol:`# Esta linha não é código Python\nprint("Funcionou")`,
+  test:`assert _n(__out__) == "Funcionou", 'A saída deve ser: Funcionou'`,
+  hint:`Coloque o símbolo # no início da primeira linha.` },
+{ id:'py-04', mod:'p1', t:'Variáveis',
+  lesson:`<p>Uma <b>variável</b> guarda um valor com um nome. Use <code>=</code> para atribuir:</p><pre>cidade = "Brasília"\nprint(cidade)</pre><p>Texto vai entre aspas; números não.</p>`,
+  task:`Crie a variável <code>nome</code> com o texto <b>"Luna"</b> e a variável <code>idade</code> com o número <b>3</b>. Depois mostre as duas com <code>print(nome, idade)</code>.`,
+  start:`nome = \nidade = \n`,
+  sol:`nome = "Luna"\nidade = 3\nprint(nome, idade)`,
+  test:`assert nome == "Luna", 'A variável nome deve ser "Luna"'\nassert idade == 3, 'A variável idade deve ser o número 3 (sem aspas)'\nassert _n(__out__) == "Luna 3", 'A saída deve ser: Luna 3'`,
+  hint:`nome = "Luna" (com aspas) e idade = 3 (sem aspas, é número).` },
+{ id:'py-05', mod:'p1', t:'Trocar o valor',
+  lesson:`<p>Uma variável pode receber um novo valor a qualquer momento. O valor antigo é substituído.</p><pre>x = 1\nx = 5\nprint(x)  # 5</pre>`,
+  task:`A variável <code>pontos</code> começa com 10. Na linha indicada, mude para <b>50</b>, e mostre o valor final.`,
+  start:`pontos = 10\n# mude o valor de pontos aqui\n\nprint(pontos)\n`,
+  sol:`pontos = 10\npontos = 50\nprint(pontos)`,
+  test:`assert pontos == 50, 'pontos deve terminar valendo 50'\nassert _n(__out__) == "50", 'A saída deve ser 50'`,
+  hint:`Escreva pontos = 50 antes do print.` },
+
+/* ---------- 2. Números e operações ---------- */
+{ id:'py-06', mod:'p2', t:'Contas básicas',
+  lesson:`<p>Operadores: <code>+</code> soma, <code>-</code> subtração, <code>*</code> multiplicação, <code>/</code> divisão, <code>**</code> potência.</p><pre>print(7 * 3)   # 21\nprint(2 ** 3)  # 8</pre>`,
+  task:`Um produto custa <b>35.90</b> e você comprou <b>3</b>. Guarde o total em <code>total</code> (preço × quantidade) e mostre-o.`,
+  start:`preco = 35.90\nquantidade = 3\ntotal = \nprint(total)\n`,
+  sol:`preco = 35.90\nquantidade = 3\ntotal = preco * quantidade\nprint(total)`,
+  test:`assert abs(total - 107.7) < 0.001, 'total deve ser preco * quantidade (107.7)'`,
+  hint:`total = preco * quantidade` },
+{ id:'py-07', mod:'p2', t:'Divisão inteira e resto',
+  lesson:`<p><code>//</code> faz a divisão inteira (sem casas decimais) e <code>%</code> dá o <b>resto</b> da divisão.</p><pre>print(17 // 5)  # 3\nprint(17 % 5)   # 2</pre>`,
+  task:`Temos <b>125</b> minutos. Calcule quantas <code>horas</code> completas e quantos <code>minutos</code> sobram. Mostre: <b>2 h 5 min</b>`,
+  start:`total_minutos = 125\nhoras = \nminutos = \nprint(horas, "h", minutos, "min")\n`,
+  sol:`total_minutos = 125\nhoras = total_minutos // 60\nminutos = total_minutos % 60\nprint(horas, "h", minutos, "min")`,
+  test:`assert horas == 2 and minutos == 5, 'horas deve ser 2 e minutos 5'\nassert _n(__out__) == "2 h 5 min", 'A saída deve ser: 2 h 5 min'`,
+  hint:`horas = total_minutos // 60 e minutos = total_minutos % 60` },
+{ id:'py-08', mod:'p2', t:'Tipos de dados',
+  lesson:`<p>Os tipos básicos: <code>int</code> (inteiro), <code>float</code> (decimal), <code>str</code> (texto) e <code>bool</code> (True/False). <code>type(x)</code> mostra o tipo.</p><pre>print(type(3.5))  # &lt;class 'float'&gt;</pre>`,
+  task:`Crie quatro variáveis: <code>a</code> inteiro <b>10</b>, <code>b</code> decimal <b>2.5</b>, <code>c</code> texto <b>"10"</b> e <code>d</code> booleano <b>True</b>.`,
+  start:``,
+  sol:`a = 10\nb = 2.5\nc = "10"\nd = True`,
+  test:`assert type(a) is int and a == 10, 'a deve ser o inteiro 10'\nassert type(b) is float and b == 2.5, 'b deve ser 2.5'\nassert type(c) is str and c == "10", 'c deve ser o texto "10" (com aspas)'\nassert d is True, 'd deve ser True (com T maiúsculo, sem aspas)'`,
+  hint:`Texto usa aspas: c = "10". Booleano: d = True.` },
+{ id:'py-09', mod:'p2', t:'f-strings',
+  lesson:`<p>Com <b>f-strings</b> você coloca variáveis dentro do texto usando <code>f"..."</code> e chaves <code>{}</code>. Para 2 casas decimais: <code>{valor:.2f}</code>.</p><pre>nome = "Ana"\nprint(f"Oi, {nome}!")</pre>`,
+  task:`Usando f-string, mostre: <b>O produto Caderno custa R$ 24.90</b> (preço com 2 casas decimais).`,
+  start:`produto = "Caderno"\npreco = 24.9\n`,
+  sol:`produto = "Caderno"\npreco = 24.9\nprint(f"O produto {produto} custa R$ {preco:.2f}")`,
+  test:`assert _n(__out__) == "O produto Caderno custa R$ 24.90", 'A saída deve ser: O produto Caderno custa R$ 24.90'`,
+  hint:`print(f"O produto {produto} custa R$ {preco:.2f}")` },
+{ id:'py-10', mod:'p2', t:'Média de notas',
+  lesson:`<p>Use parênteses para controlar a ordem das contas, como na matemática. <code>round(x, 1)</code> arredonda para 1 casa.</p><pre>print((8 + 6) / 2)  # 7.0</pre>`,
+  task:`Calcule a <code>media</code> das notas 7.5, 8 e 9.25 e mostre arredondada com 2 casas usando <code>round</code>.`,
+  start:`n1 = 7.5\nn2 = 8\nn3 = 9.25\nmedia = \nprint(round(media, 2))\n`,
+  sol:`n1 = 7.5\nn2 = 8\nn3 = 9.25\nmedia = (n1 + n2 + n3) / 3\nprint(round(media, 2))`,
+  test:`assert abs(media - 8.25) < 0.001, 'A média deve ser (n1 + n2 + n3) / 3 = 8.25'\nassert _n(__out__) == "8.25", 'A saída deve ser 8.25'`,
+  hint:`Some as três dentro de parênteses antes de dividir por 3.` },
+
+/* ---------- 3. Entrada de dados ---------- */
+{ id:'py-11', mod:'p3', t:'Perguntando o nome',
+  lesson:`<p><code>input("pergunta")</code> espera o usuário digitar algo e devolve o texto digitado.</p><pre>cor = input("Cor favorita? ")\nprint("Você gosta de", cor)</pre><p>Aqui nos exercícios, as respostas já vêm preenchidas automaticamente.</p>`,
+  task:`Pergunte o nome com <code>input("Nome: ")</code> e mostre <b>Bem-vinda, NOME!</b> (com o nome digitado). A resposta do teste será <b>Lwyza</b>.`,
+  inputs:['Lwyza'],
+  start:``,
+  sol:`nome = input("Nome: ")\nprint(f"Bem-vinda, {nome}!")`,
+  test:`assert "Bem-vinda, Lwyza!" in __out__, 'Deve aparecer: Bem-vinda, Lwyza!'`,
+  hint:`nome = input("Nome: ") e depois print(f"Bem-vinda, {nome}!")` },
+{ id:'py-12', mod:'p3', t:'Convertendo para número',
+  lesson:`<p>O <code>input()</code> sempre devolve <b>texto</b>. Para fazer contas, converta com <code>int()</code> ou <code>float()</code>.</p><pre>idade = int(input("Idade: "))\nprint(idade + 1)</pre>`,
+  task:`Leia um número inteiro e mostre o <b>dobro</b> dele. O teste vai digitar <b>21</b> (resultado: 42).`,
+  inputs:['21'],
+  start:`n = input("Número: ")\nprint(n * 2)  # isso não dá o dobro... por quê?\n`,
+  sol:`n = int(input("Número: "))\nprint(n * 2)`,
+  test:`assert _n(__out__).endswith("42"), 'O resultado mostrado deve ser 42 (converta com int)'`,
+  hint:`Sem converter, "21" * 2 vira "2121". Use int(input(...)).` },
+{ id:'py-13', mod:'p3', t:'Conta de restaurante',
+  lesson:`<p>Você pode ler vários valores, um <code>input()</code> por vez.</p>`,
+  task:`Leia o valor da conta (<code>float</code>) e o número de pessoas (<code>int</code>). Mostre quanto cada um paga com 10% de serviço, no formato <b>Cada pessoa paga R$ 55.00</b>. O teste digita <b>200</b> e <b>4</b>.`,
+  inputs:['200','4'],
+  start:``,
+  sol:`conta = float(input("Conta: "))\npessoas = int(input("Pessoas: "))\ncada = conta * 1.10 / pessoas\nprint(f"Cada pessoa paga R$ {cada:.2f}")`,
+  test:`assert "Cada pessoa paga R$ 55.00" in __out__, 'Deve aparecer: Cada pessoa paga R$ 55.00'`,
+  hint:`10% de serviço = multiplicar por 1.10. Depois divida pelo número de pessoas.` },
+
+/* ---------- 4. Decisões ---------- */
+{ id:'py-14', mod:'p4', t:'if e else',
+  lesson:`<p><code>if</code> executa um bloco só se a condição for verdadeira; <code>else</code> é o "senão". O bloco é marcado pela <b>indentação</b> (4 espaços).</p><pre>if idade >= 18:\n    print("maior")\nelse:\n    print("menor")</pre><p>Comparações: <code>==</code> igual, <code>!=</code> diferente, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</p>`,
+  task:`Se <code>nota</code> for maior ou igual a 7, mostre <b>Aprovada</b>; senão, <b>Reprovada</b>.`,
+  start:`nota = 8.5\n`,
+  sol:`nota = 8.5\nif nota >= 7:\n    print("Aprovada")\nelse:\n    print("Reprovada")`,
+  test:`assert _n(__out__) == "Aprovada", 'Com nota 8.5 a saída deve ser Aprovada'\nimport re\nassert re.search(r"if\\s+nota", __src__), 'Use um if com a variável nota'`,
+  hint:`if nota >= 7: (com dois-pontos) e o print indentado na linha de baixo.` },
+{ id:'py-15', mod:'p4', t:'elif',
+  lesson:`<p>Use <code>elif</code> para testar várias condições em sequência. A primeira verdadeira é executada.</p><pre>if t > 30:\n    print("quente")\nelif t > 20:\n    print("agradável")\nelse:\n    print("frio")</pre>`,
+  task:`Com <code>imc = 27.3</code>, mostre <b>Abaixo</b> (&lt; 18.5), <b>Normal</b> (&lt; 25), <b>Sobrepeso</b> (&lt; 30) ou <b>Obesidade</b>.`,
+  start:`imc = 27.3\n`,
+  sol:`imc = 27.3\nif imc < 18.5:\n    print("Abaixo")\nelif imc < 25:\n    print("Normal")\nelif imc < 30:\n    print("Sobrepeso")\nelse:\n    print("Obesidade")`,
+  test:`assert _n(__out__) == "Sobrepeso", 'Com imc 27.3 deve aparecer Sobrepeso'\nassert "elif" in __src__, 'Use elif'`,
+  hint:`Teste do menor para o maior: if imc < 18.5 ... elif imc < 25 ... elif imc < 30 ... else` },
+{ id:'py-16', mod:'p4', t:'and / or',
+  lesson:`<p><code>and</code>: as duas condições precisam ser verdadeiras. <code>or</code>: basta uma. <code>not</code> inverte.</p><pre>if idade >= 18 and tem_cnh:\n    print("pode dirigir")</pre>`,
+  task:`Um cliente ganha desconto se gastou mais de 500 <b>ou</b> se é <code>vip</code>. Mostre <b>Com desconto</b> ou <b>Sem desconto</b>.`,
+  start:`gasto = 320\nvip = True\n`,
+  sol:`gasto = 320\nvip = True\nif gasto > 500 or vip:\n    print("Com desconto")\nelse:\n    print("Sem desconto")`,
+  test:`assert _n(__out__) == "Com desconto", 'Como vip é True, deve aparecer Com desconto'\nassert " or " in __src__, 'Use o operador or'`,
+  hint:`if gasto > 500 or vip:` },
+{ id:'py-17', mod:'p4', t:'Par ou ímpar',
+  lesson:`<p>Um número é par quando o resto da divisão por 2 é zero: <code>n % 2 == 0</code>.</p>`,
+  task:`Leia um número inteiro e mostre <b>par</b> ou <b>ímpar</b>. O teste digita <b>17</b>.`,
+  inputs:['17'],
+  start:``,
+  sol:`n = int(input("Número: "))\nif n % 2 == 0:\n    print("par")\nelse:\n    print("ímpar")`,
+  test:`assert _n(__out__).endswith("ímpar"), 'Para 17 deve aparecer: ímpar'`,
+  hint:`Use n % 2 == 0 na condição.` },
+{ id:'py-18', mod:'p4', t:'Operador in',
+  lesson:`<p><code>in</code> verifica se algo está dentro de um texto ou lista.</p><pre>if "a" in "casa":\n    print("tem a")</pre>`,
+  task:`Se o <code>email</code> contiver <b>@</b>, mostre <b>E-mail válido</b>; senão, <b>E-mail inválido</b>.`,
+  start:`email = "luna@studio.com"\n`,
+  sol:`email = "luna@studio.com"\nif "@" in email:\n    print("E-mail válido")\nelse:\n    print("E-mail inválido")`,
+  test:`assert _n(__out__) == "E-mail válido", 'Deve aparecer: E-mail válido'\nassert " in email" in __src__, 'Use "@" in email'`,
+  hint:`if "@" in email:` },
+
+/* ---------- 5. Repetições ---------- */
+{ id:'py-19', mod:'p5', t:'for com range',
+  lesson:`<p><code>for</code> repete um bloco para cada item. <code>range(1, 6)</code> gera 1, 2, 3, 4, 5 (o último número não entra).</p><pre>for i in range(3):\n    print(i)   # 0 1 2</pre>`,
+  task:`Mostre os números de <b>1 a 10</b>, um por linha.`,
+  start:``,
+  sol:`for i in range(1, 11):\n    print(i)`,
+  test:`assert _n(__out__) == "\\n".join(str(i) for i in range(1, 11)), 'Devem aparecer os números de 1 a 10, um por linha'\nassert "for" in __src__, 'Use um for'`,
+  hint:`range(1, 11) vai de 1 até 10.` },
+{ id:'py-20', mod:'p5', t:'Tabuada',
+  lesson:`<p>Dentro do <code>for</code> você pode usar a variável do laço em contas e textos.</p>`,
+  task:`Mostre a tabuada do <b>7</b>, de 1 a 10, no formato <b>7 x 1 = 7</b>.`,
+  start:`n = 7\n`,
+  sol:`n = 7\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")`,
+  test:`esperado = "\\n".join(f"7 x {i} = {7*i}" for i in range(1, 11))\nassert _n(__out__) == esperado, 'Formato esperado: 7 x 1 = 7 ... 7 x 10 = 70'`,
+  hint:`print(f"{n} x {i} = {n * i}") dentro do for.` },
+{ id:'py-21', mod:'p5', t:'Acumulador',
+  lesson:`<p>Para somar dentro de um laço, crie uma variável antes (começando em 0) e vá acumulando:</p><pre>soma = 0\nfor x in range(4):\n    soma = soma + x   # ou soma += x</pre>`,
+  task:`Calcule em <code>soma</code> a soma de todos os números de <b>1 a 100</b> e mostre o resultado.`,
+  start:`soma = 0\n`,
+  sol:`soma = 0\nfor i in range(1, 101):\n    soma += i\nprint(soma)`,
+  test:`assert soma == 5050, 'A soma de 1 a 100 é 5050'\nassert "for" in __src__ or "while" in __src__, 'Use um laço (for ou while)'`,
+  hint:`for i in range(1, 101): soma += i` },
+{ id:'py-22', mod:'p5', t:'while',
+  lesson:`<p><code>while</code> repete <b>enquanto</b> a condição for verdadeira. Cuidado para a condição mudar, senão o laço nunca para!</p><pre>x = 3\nwhile x > 0:\n    print(x)\n    x -= 1</pre>`,
+  task:`Comece com <code>saldo = 1000</code>. A cada mês, ele rende 10%. Conte em <code>meses</code> quantos meses até o saldo passar de <b>2000</b> e mostre o número.`,
+  start:`saldo = 1000\nmeses = 0\n`,
+  sol:`saldo = 1000\nmeses = 0\nwhile saldo <= 2000:\n    saldo = saldo * 1.10\n    meses += 1\nprint(meses)`,
+  test:`assert meses == 8, 'São 8 meses até passar de 2000'\nassert "while" in __src__, 'Use while'`,
+  hint:`while saldo <= 2000: multiplique o saldo por 1.10 e some 1 em meses.` },
+{ id:'py-23', mod:'p5', t:'break',
+  lesson:`<p><code>break</code> interrompe o laço na hora. <code>continue</code> pula para a próxima repetição.</p>`,
+  task:`Percorra os números de 1 a 100 e encontre o <b>primeiro</b> que é divisível por 7 <b>e</b> por 11. Guarde em <code>achado</code> e use <code>break</code>.`,
+  start:`achado = None\n`,
+  sol:`achado = None\nfor i in range(1, 101):\n    if i % 7 == 0 and i % 11 == 0:\n        achado = i\n        break\nprint(achado)`,
+  test:`assert achado == 77, 'O primeiro divisível por 7 e 11 é 77'\nassert "break" in __src__, 'Use break'`,
+  hint:`if i % 7 == 0 and i % 11 == 0: guarde e dê break.` },
+
+/* ---------- 6. Strings ---------- */
+{ id:'py-24', mod:'p6', t:'Métodos de texto',
+  lesson:`<p>Textos têm métodos: <code>.upper()</code> maiúsculas, <code>.lower()</code> minúsculas, <code>.strip()</code> tira espaços das pontas, <code>.title()</code> primeira letra maiúscula, <code>.replace(a, b)</code> troca.</p>`,
+  task:`Limpe o texto: tire os espaços das pontas e deixe cada palavra com inicial maiúscula. Guarde em <code>limpo</code> (deve ficar <b>Maria Da Silva</b>).`,
+  start:`nome = "   maria da silva  "\n`,
+  sol:`nome = "   maria da silva  "\nlimpo = nome.strip().title()\nprint(limpo)`,
+  test:`assert limpo == "Maria Da Silva", 'limpo deve ser "Maria Da Silva"'`,
+  hint:`Encadeie: nome.strip().title()` },
+{ id:'py-25', mod:'p6', t:'Fatias (slicing)',
+  lesson:`<p>Cada letra tem uma posição (começa em 0). <code>t[0]</code> é a primeira, <code>t[-1]</code> a última, <code>t[0:3]</code> as três primeiras, <code>t[::-1]</code> inverte.</p>`,
+  task:`Do CPF <code>"123.456.789-09"</code>, pegue em <code>digitos</code> os <b>2 últimos caracteres</b> e em <code>inicio</code> os <b>3 primeiros</b>.`,
+  start:`cpf = "123.456.789-09"\n`,
+  sol:`cpf = "123.456.789-09"\ndigitos = cpf[-2:]\ninicio = cpf[:3]`,
+  test:`assert digitos == "09", 'digitos deve ser "09" (use cpf[-2:])'\nassert inicio == "123", 'inicio deve ser "123" (use cpf[:3])'`,
+  hint:`Últimos 2: cpf[-2:]. Primeiros 3: cpf[:3].` },
+{ id:'py-26', mod:'p6', t:'split e join',
+  lesson:`<p><code>.split(sep)</code> quebra um texto em uma lista. <code>sep.join(lista)</code> junta uma lista em texto.</p><pre>"a,b,c".split(",")   # ['a', 'b', 'c']\n"-".join(["a","b"])  # 'a-b'</pre>`,
+  task:`Transforme a data <code>"25/11/2026"</code> no formato do banco: <b>2026-11-25</b>. Guarde em <code>iso</code>.`,
+  start:`data = "25/11/2026"\n`,
+  sol:`data = "25/11/2026"\ndia, mes, ano = data.split("/")\niso = "-".join([ano, mes, dia])\nprint(iso)`,
+  test:`assert iso == "2026-11-25", 'iso deve ser "2026-11-25"'`,
+  hint:`dia, mes, ano = data.split("/") e depois "-".join([ano, mes, dia])` },
+{ id:'py-27', mod:'p6', t:'Contando letras',
+  lesson:`<p><code>len(t)</code> dá o tamanho do texto. <code>t.count("a")</code> conta quantas vezes algo aparece.</p>`,
+  task:`Conte quantas <b>vogais</b> (a, e, i, o, u) tem a frase (ignore maiúsculas/minúsculas). Guarde em <code>vogais</code>.`,
+  start:`frase = "Aprendendo Python e SQL"\n`,
+  sol:`frase = "Aprendendo Python e SQL"\nvogais = 0\nfor letra in frase.lower():\n    if letra in "aeiou":\n        vogais += 1\nprint(vogais)`,
+  test:`assert vogais == 6, 'A frase tem 6 vogais'`,
+  hint:`Percorra frase.lower() com for e some 1 quando letra in "aeiou".` },
+
+/* ---------- 7. Listas ---------- */
+{ id:'py-28', mod:'p7', t:'Criando listas',
+  lesson:`<p>Lista guarda vários valores em ordem: <code>frutas = ["maçã", "uva"]</code>. <code>.append(x)</code> adiciona no fim; <code>lista[0]</code> pega o primeiro; <code>len(lista)</code> conta.</p>`,
+  task:`Adicione <b>"SQL"</b> e depois <b>"pandas"</b> à lista <code>estudos</code>. Depois guarde em <code>primeiro</code> o primeiro item e em <code>total</code> o tamanho da lista.`,
+  start:`estudos = ["Python"]\n`,
+  sol:`estudos = ["Python"]\nestudos.append("SQL")\nestudos.append("pandas")\nprimeiro = estudos[0]\ntotal = len(estudos)`,
+  test:`assert estudos == ["Python", "SQL", "pandas"], 'estudos deve ser ["Python", "SQL", "pandas"]'\nassert primeiro == "Python", 'primeiro deve ser estudos[0]'\nassert total == 3, 'total deve ser len(estudos) = 3'`,
+  hint:`estudos.append("SQL"), estudos[0], len(estudos)` },
+{ id:'py-29', mod:'p7', t:'Funções com listas',
+  lesson:`<p><code>sum()</code>, <code>min()</code>, <code>max()</code> e <code>sorted()</code> funcionam com listas de números.</p>`,
+  task:`Com a lista de vendas, calcule <code>maior</code>, <code>menor</code>, <code>media</code> e <code>ordenada</code> (do menor para o maior).`,
+  start:`vendas = [350, 150, 900, 200, 450]\n`,
+  sol:`vendas = [350, 150, 900, 200, 450]\nmaior = max(vendas)\nmenor = min(vendas)\nmedia = sum(vendas) / len(vendas)\nordenada = sorted(vendas)`,
+  test:`assert maior == 900 and menor == 150, 'maior = 900 e menor = 150'\nassert media == 410, 'media = sum / len = 410'\nassert ordenada == [150, 200, 350, 450, 900], 'ordenada deve usar sorted(vendas)'`,
+  hint:`max(), min(), sum(vendas) / len(vendas), sorted(vendas)` },
+{ id:'py-30', mod:'p7', t:'Percorrendo e filtrando',
+  lesson:`<p>Você pode criar uma lista nova a partir de outra com <code>for</code> + <code>if</code>.</p><pre>pares = []\nfor n in numeros:\n    if n % 2 == 0:\n        pares.append(n)</pre>`,
+  task:`Crie a lista <code>pendentes</code> só com os valores das ordens acima de <b>300</b>.`,
+  start:`custos = [350, 150, 200, 500, 450, 750, 300, 180, 900, 250]\npendentes = []\n`,
+  sol:`custos = [350, 150, 200, 500, 450, 750, 300, 180, 900, 250]\npendentes = []\nfor c in custos:\n    if c > 300:\n        pendentes.append(c)`,
+  test:`assert pendentes == [350, 500, 450, 750, 900], 'Esperado: [350, 500, 450, 750, 900]'`,
+  hint:`for c in custos: if c > 300: pendentes.append(c)` },
+{ id:'py-31', mod:'p7', t:'List comprehension',
+  lesson:`<p>Forma curta de criar listas: <code>[expressão for x in lista if condição]</code></p><pre>dobros = [x * 2 for x in [1, 2, 3]]  # [2, 4, 6]</pre>`,
+  task:`Em uma linha, crie <code>com_imposto</code> com cada preço acrescido de 10%, arredondado com 2 casas, só para preços <b>acima de 50</b>.`,
+  start:`precos = [24.9, 89.9, 349.0, 19.9, 120.0]\n`,
+  sol:`precos = [24.9, 89.9, 349.0, 19.9, 120.0]\ncom_imposto = [round(p * 1.1, 2) for p in precos if p > 50]`,
+  test:`assert com_imposto == [98.89, 383.9, 132.0], 'Esperado: [98.89, 383.9, 132.0]'`,
+  hint:`[round(p * 1.1, 2) for p in precos if p > 50]` },
+{ id:'py-32', mod:'p7', t:'enumerate e zip',
+  lesson:`<p><code>enumerate(lista)</code> dá a posição e o item. <code>zip(a, b)</code> percorre duas listas juntas.</p><pre>for i, nome in enumerate(["a", "b"], start=1):\n    print(i, nome)</pre>`,
+  task:`Mostre um ranking no formato <b>1. Ana - 9.5</b>, juntando as duas listas.`,
+  start:`alunos = ["Ana", "Bruno", "Carla"]\nnotas = [9.5, 8.0, 7.25]\n`,
+  sol:`alunos = ["Ana", "Bruno", "Carla"]\nnotas = [9.5, 8.0, 7.25]\nfor i, (aluno, nota) in enumerate(zip(alunos, notas), start=1):\n    print(f"{i}. {aluno} - {nota}")`,
+  test:`assert _n(__out__) == "1. Ana - 9.5\\n2. Bruno - 8.0\\n3. Carla - 7.25", 'Formato: 1. Ana - 9.5 (uma linha por aluno)'`,
+  hint:`for i, (aluno, nota) in enumerate(zip(alunos, notas), start=1):` },
+
+/* ---------- 8. Dicionários, tuplas e conjuntos ---------- */
+{ id:'py-33', mod:'p8', t:'Dicionários',
+  lesson:`<p>Dicionário guarda pares <b>chave: valor</b>.</p><pre>cliente = {"nome": "Ana", "idade": 30}\nprint(cliente["nome"])\ncliente["cidade"] = "Brasília"</pre>`,
+  task:`Altere o <code>status</code> da ordem para <b>"Concluído"</b> e adicione a chave <code>"tecnico"</code> com o valor <b>"Rafael"</b>.`,
+  start:`ordem = {"id": 4, "equipamento": "Nobreak", "status": "Pendente", "custo": 500}\n`,
+  sol:`ordem = {"id": 4, "equipamento": "Nobreak", "status": "Pendente", "custo": 500}\nordem["status"] = "Concluído"\nordem["tecnico"] = "Rafael"`,
+  test:`assert ordem["status"] == "Concluído", 'status deve ser "Concluído"'\nassert ordem.get("tecnico") == "Rafael", 'Adicione a chave "tecnico" com "Rafael"'`,
+  hint:`ordem["status"] = "Concluído"` },
+{ id:'py-34', mod:'p8', t:'Percorrendo dicionários',
+  lesson:`<p><code>.items()</code> percorre chave e valor juntos; <code>.keys()</code> só as chaves; <code>.values()</code> só os valores.</p>`,
+  task:`Calcule em <code>total</code> o valor total do estoque (preço × quantidade de cada produto).`,
+  start:`estoque = {\n    "Mouse": (89.9, 10),\n    "Teclado": (349.0, 4),\n    "Monitor": (1299.0, 2),\n}\n`,
+  sol:`estoque = {\n    "Mouse": (89.9, 10),\n    "Teclado": (349.0, 4),\n    "Monitor": (1299.0, 2),\n}\ntotal = 0\nfor produto, (preco, qtd) in estoque.items():\n    total += preco * qtd\nprint(round(total, 2))`,
+  test:`assert abs(total - 4893.0) < 0.01, 'O total deve ser 4893.0'`,
+  hint:`for produto, (preco, qtd) in estoque.items(): total += preco * qtd` },
+{ id:'py-35', mod:'p8', t:'Contando com dicionário',
+  lesson:`<p>Dicionários são ótimos para contar ocorrências: <code>contagem[x] = contagem.get(x, 0) + 1</code></p>`,
+  task:`Conte quantas ordens há de cada status. <code>contagem</code> deve ficar <b>{"Concluído": 5, "Pendente": 5}</b>.`,
+  start:`status = ["Concluído", "Pendente", "Concluído", "Pendente", "Concluído",\n          "Pendente", "Concluído", "Pendente", "Concluído", "Pendente"]\ncontagem = {}\n`,
+  sol:`status = ["Concluído", "Pendente", "Concluído", "Pendente", "Concluído",\n          "Pendente", "Concluído", "Pendente", "Concluído", "Pendente"]\ncontagem = {}\nfor s in status:\n    contagem[s] = contagem.get(s, 0) + 1`,
+  test:`assert contagem == {"Concluído": 5, "Pendente": 5}, 'Esperado: {"Concluído": 5, "Pendente": 5}'`,
+  hint:`for s in status: contagem[s] = contagem.get(s, 0) + 1` },
+{ id:'py-36', mod:'p8', t:'Tuplas e conjuntos',
+  lesson:`<p><b>Tupla</b> <code>(1, 2)</code> é como lista, mas não pode ser alterada. <b>Conjunto</b> <code>set()</code> não tem repetidos e permite operações: <code>a & b</code> (em comum), <code>a | b</code> (todos), <code>a - b</code> (só em a).</p>`,
+  task:`Descubra em <code>ambos</code> quais alunos fazem <b>os dois</b> cursos e em <code>so_python</code> quem faz só Python.`,
+  start:`python = {"Ana", "Bruno", "Carla", "Diego"}\nsql = {"Carla", "Diego", "Elisa"}\n`,
+  sol:`python = {"Ana", "Bruno", "Carla", "Diego"}\nsql = {"Carla", "Diego", "Elisa"}\nambos = python & sql\nso_python = python - sql`,
+  test:`assert ambos == {"Carla", "Diego"}, 'ambos = python & sql'\nassert so_python == {"Ana", "Bruno"}, 'so_python = python - sql'`,
+  hint:`ambos = python & sql; so_python = python - sql` },
+
+/* ---------- 9. Funções ---------- */
+{ id:'py-37', mod:'p9', t:'Criando funções',
+  lesson:`<p>Uma função agrupa código reutilizável. <code>def</code> cria, <code>return</code> devolve o resultado.</p><pre>def dobro(x):\n    return x * 2\n\nprint(dobro(5))  # 10</pre>`,
+  task:`Crie a função <code>area_retangulo(base, altura)</code> que <b>retorna</b> a área.`,
+  start:``,
+  sol:`def area_retangulo(base, altura):\n    return base * altura`,
+  test:`assert area_retangulo(3, 4) == 12, 'area_retangulo(3, 4) deve retornar 12'\nassert area_retangulo(2.5, 2) == 5, 'area_retangulo(2.5, 2) deve retornar 5'`,
+  hint:`def area_retangulo(base, altura):\n    return base * altura` },
+{ id:'py-38', mod:'p9', t:'Parâmetro padrão',
+  lesson:`<p>Parâmetros podem ter valor padrão, usado quando não é informado.</p><pre>def saudacao(nome, msg="Olá"):\n    return f"{msg}, {nome}!"</pre>`,
+  task:`Crie <code>preco_final(preco, desconto=0)</code> que retorna o preço com o desconto percentual aplicado, arredondado com 2 casas.`,
+  start:``,
+  sol:`def preco_final(preco, desconto=0):\n    return round(preco * (1 - desconto / 100), 2)`,
+  test:`assert preco_final(100) == 100, 'Sem desconto, preco_final(100) = 100'\nassert preco_final(100, 15) == 85, 'preco_final(100, 15) = 85'\nassert preco_final(89.9, 10) == 80.91, 'preco_final(89.9, 10) = 80.91'`,
+  hint:`return round(preco * (1 - desconto / 100), 2)` },
+{ id:'py-39', mod:'p9', t:'Funções com decisões',
+  lesson:`<p>Funções podem ter <code>if</code> e vários <code>return</code>. A função para no primeiro <code>return</code> executado.</p>`,
+  task:`Crie <code>classifica_idade(idade)</code> que retorna <b>"criança"</b> (até 12), <b>"adolescente"</b> (até 17), <b>"adulto"</b> (até 59) ou <b>"idoso"</b>.`,
+  start:``,
+  sol:`def classifica_idade(idade):\n    if idade <= 12:\n        return "criança"\n    elif idade <= 17:\n        return "adolescente"\n    elif idade <= 59:\n        return "adulto"\n    return "idoso"`,
+  test:`for v, r in [(5, "criança"), (12, "criança"), (13, "adolescente"), (17, "adolescente"), (30, "adulto"), (59, "adulto"), (60, "idoso")]:\n    assert classifica_idade(v) == r, f'classifica_idade({v}) deveria ser "{r}"'`,
+  hint:`Use if/elif com <= e um return em cada caso.` },
+{ id:'py-40', mod:'p9', t:'Retornando vários valores',
+  lesson:`<p>Uma função pode retornar vários valores separados por vírgula (vira uma tupla).</p><pre>def min_max(lista):\n    return min(lista), max(lista)\n\nmenor, maior = min_max([3, 9, 1])</pre>`,
+  task:`Crie <code>resumo(numeros)</code> que retorna <b>soma, média e quantidade</b>, nessa ordem.`,
+  start:``,
+  sol:`def resumo(numeros):\n    soma = sum(numeros)\n    return soma, soma / len(numeros), len(numeros)`,
+  test:`assert resumo([2, 4, 6]) == (12, 4.0, 3), 'resumo([2, 4, 6]) deve retornar (12, 4.0, 3)'`,
+  hint:`return soma, soma / len(numeros), len(numeros)` },
+{ id:'py-41', mod:'p9', t:'Funções que chamam funções',
+  lesson:`<p>Uma função pode usar outra. Isso deixa o código organizado em partes pequenas.</p>`,
+  task:`Crie <code>eh_primo(n)</code> que retorna True/False, e <code>primos_ate(limite)</code> que retorna a lista de primos de 2 até o limite (incluindo).`,
+  start:`def eh_primo(n):\n    pass\n\ndef primos_ate(limite):\n    pass\n`,
+  sol:`def eh_primo(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            return False\n    return True\n\ndef primos_ate(limite):\n    return [n for n in range(2, limite + 1) if eh_primo(n)]`,
+  test:`assert eh_primo(2) and eh_primo(13) and not eh_primo(1) and not eh_primo(15), 'eh_primo está errado para algum caso (2, 13, 1, 15)'\nassert primos_ate(20) == [2, 3, 5, 7, 11, 13, 17, 19], 'primos_ate(20) = [2, 3, 5, 7, 11, 13, 17, 19]'`,
+  hint:`Um número é primo se não tem divisor entre 2 e a raiz quadrada dele.` },
+
+/* ---------- 10. Erros ---------- */
+{ id:'py-42', mod:'p10', t:'try / except',
+  lesson:`<p>Erros param o programa. Com <code>try/except</code> você trata o erro e continua.</p><pre>try:\n    n = int("abc")\nexcept ValueError:\n    print("Isso não é número")</pre>`,
+  task:`Crie <code>converte(texto)</code> que retorna o número inteiro, ou <b>None</b> se o texto não for um número.`,
+  start:``,
+  sol:`def converte(texto):\n    try:\n        return int(texto)\n    except ValueError:\n        return None`,
+  test:`assert converte("42") == 42, 'converte("42") deve retornar 42'\nassert converte("abc") is None, 'converte("abc") deve retornar None'\nassert "try" in __src__, 'Use try/except'`,
+  hint:`try: return int(texto) except ValueError: return None` },
+{ id:'py-43', mod:'p10', t:'Divisão segura',
+  lesson:`<p>Você pode tratar tipos diferentes de erro com vários <code>except</code>, e <code>raise</code> lança um erro de propósito.</p>`,
+  task:`Crie <code>divide(a, b)</code> que retorna a divisão, mas se <code>b</code> for zero retorna o texto <b>"Não é possível dividir por zero"</b>.`,
+  start:``,
+  sol:`def divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return "Não é possível dividir por zero"`,
+  test:`assert divide(10, 4) == 2.5, 'divide(10, 4) = 2.5'\nassert divide(1, 0) == "Não é possível dividir por zero", 'divide(1, 0) deve retornar a mensagem'`,
+  hint:`except ZeroDivisionError:` },
+
+/* ---------- 11. Classes ---------- */
+{ id:'py-44', mod:'p11', t:'Primeira classe',
+  lesson:`<p>Uma <b>classe</b> é um molde para criar objetos com dados (atributos) e ações (métodos). <code>__init__</code> roda ao criar o objeto; <code>self</code> é o próprio objeto.</p><pre>class Gato:\n    def __init__(self, nome):\n        self.nome = nome\n    def miar(self):\n        return f"{self.nome}: miau"</pre>`,
+  task:`Crie a classe <code>Produto</code> com atributos <code>nome</code> e <code>preco</code>, e o método <code>com_desconto(pct)</code> que retorna o preço com desconto.`,
+  start:``,
+  sol:`class Produto:\n    def __init__(self, nome, preco):\n        self.nome = nome\n        self.preco = preco\n\n    def com_desconto(self, pct):\n        return self.preco * (1 - pct / 100)`,
+  test:`p = Produto("Mouse", 100)\nassert p.nome == "Mouse" and p.preco == 100, 'Produto("Mouse", 100) deve ter nome e preco'\nassert p.com_desconto(20) == 80, 'com_desconto(20) deve retornar 80'`,
+  hint:`def __init__(self, nome, preco): self.nome = nome ...` },
+{ id:'py-45', mod:'p11', t:'Métodos que alteram',
+  lesson:`<p>Métodos podem mudar os atributos do objeto, como um saldo.</p>`,
+  task:`Crie <code>Conta(titular)</code> com <code>saldo</code> começando em 0, <code>depositar(valor)</code> e <code>sacar(valor)</code>. Se o saque for maior que o saldo, lance <code>ValueError</code>.`,
+  start:``,
+  sol:`class Conta:\n    def __init__(self, titular):\n        self.titular = titular\n        self.saldo = 0\n\n    def depositar(self, valor):\n        self.saldo += valor\n\n    def sacar(self, valor):\n        if valor > self.saldo:\n            raise ValueError("Saldo insuficiente")\n        self.saldo -= valor`,
+  test:`c = Conta("Ana")\nassert c.saldo == 0, 'O saldo deve começar em 0'\nc.depositar(100); c.sacar(30)\nassert c.saldo == 70, 'Depois de depositar 100 e sacar 30, saldo = 70'\ntry:\n    c.sacar(1000)\n    assert False, 'Sacar mais que o saldo deve lançar ValueError'\nexcept ValueError:\n    pass`,
+  hint:`No sacar: if valor > self.saldo: raise ValueError("Saldo insuficiente")` },
+{ id:'py-46', mod:'p11', t:'Herança',
+  lesson:`<p>Uma classe pode <b>herdar</b> de outra e reaproveitar o que ela tem: <code>class Filha(Mae):</code>. <code>super().__init__(...)</code> chama o <code>__init__</code> da classe mãe.</p>`,
+  task:`Crie <code>Funcionario(nome, salario)</code> com o método <code>bonus()</code> = 10% do salário, e <code>Gerente(Funcionario)</code> em que <code>bonus()</code> = 20% do salário.`,
+  start:``,
+  sol:`class Funcionario:\n    def __init__(self, nome, salario):\n        self.nome = nome\n        self.salario = salario\n\n    def bonus(self):\n        return self.salario * 0.10\n\nclass Gerente(Funcionario):\n    def bonus(self):\n        return self.salario * 0.20`,
+  test:`assert Funcionario("A", 1000).bonus() == 100, 'bonus de Funcionario = 10% do salário'\ng = Gerente("B", 1000)\nassert isinstance(g, Funcionario), 'Gerente deve herdar de Funcionario'\nassert g.bonus() == 200, 'bonus de Gerente = 20% do salário'`,
+  hint:`class Gerente(Funcionario): e redefina o método bonus.` },
+
+/* ---------- 12. Python + banco ---------- */
+{ id:'py-47', mod:'p12', t:'Consultando com sqlite3',
+  lesson:`<p>Nos exercícios, o banco de exemplo se chama <b>loja.db</b>. Conecte, crie um cursor, execute e busque:</p><pre>import sqlite3\ncon = sqlite3.connect("loja.db")\ncur = con.cursor()\ncur.execute("SELECT nome FROM clientes")\nlinhas = cur.fetchall()   # lista de tuplas</pre>`,
+  task:`Guarde em <code>total_clientes</code> o número de clientes da tabela <b>clientes</b> (use <code>SELECT COUNT(*)</code> e <code>fetchone()[0]</code>).`,
+  start:`import sqlite3\ncon = sqlite3.connect("loja.db")\n`,
+  sol:`import sqlite3\ncon = sqlite3.connect("loja.db")\ntotal_clientes = con.execute("SELECT COUNT(*) FROM clientes").fetchone()[0]\nprint(total_clientes)\ncon.close()`,
+  test:`assert total_clientes == 30, 'Há 30 clientes no banco'`,
+  hint:`con.execute("SELECT COUNT(*) FROM clientes").fetchone()[0]` },
+{ id:'py-48', mod:'p12', t:'Parâmetros na consulta',
+  lesson:`<p>Nunca monte SQL juntando textos. Use <code>?</code> e passe os valores numa tupla — é mais seguro:</p><pre>cur.execute("SELECT * FROM clientes WHERE estado = ?", ("DF",))</pre>`,
+  task:`Crie a função <code>clientes_do_estado(uf)</code> que retorna a <b>lista de nomes</b> dos clientes daquele estado, em ordem alfabética.`,
+  start:`import sqlite3\n\ndef clientes_do_estado(uf):\n    con = sqlite3.connect("loja.db")\n    # complete aqui\n    con.close()\n`,
+  sol:`import sqlite3\n\ndef clientes_do_estado(uf):\n    con = sqlite3.connect("loja.db")\n    linhas = con.execute("SELECT nome FROM clientes WHERE estado = ? ORDER BY nome", (uf,)).fetchall()\n    con.close()\n    return [l[0] for l in linhas]`,
+  test:`import sqlite3\n_c = sqlite3.connect("loja.db")\n_esp = [r[0] for r in _c.execute("SELECT nome FROM clientes WHERE estado = 'SP' ORDER BY nome")]\n_c.close()\nassert clientes_do_estado("SP") == _esp, f'Para "SP" o esperado é {_esp}'\nassert "?" in __src__, 'Use ? para passar o estado como parâmetro'`,
+  hint:`con.execute("SELECT nome FROM clientes WHERE estado = ? ORDER BY nome", (uf,)).fetchall()` },
+{ id:'py-49', mod:'p12', t:'Inserindo pelo Python',
+  lesson:`<p>Para gravar, use <code>INSERT</code> e depois <code>con.commit()</code> — sem o commit nada é salvo!</p>`,
+  task:`Crie a tabela <b>estudos(id INTEGER PRIMARY KEY, assunto TEXT, horas REAL)</b> e insira 3 linhas com <code>executemany</code>: Python 2.5, SQL 1.5, pandas 3. Faça o commit.`,
+  start:`import sqlite3\ncon = sqlite3.connect("loja.db")\ndados = [("Python", 2.5), ("SQL", 1.5), ("pandas", 3)]\n`,
+  sol:`import sqlite3\ncon = sqlite3.connect("loja.db")\ndados = [("Python", 2.5), ("SQL", 1.5), ("pandas", 3)]\ncon.execute("CREATE TABLE IF NOT EXISTS estudos (id INTEGER PRIMARY KEY, assunto TEXT, horas REAL)")\ncon.executemany("INSERT INTO estudos (assunto, horas) VALUES (?, ?)", dados)\ncon.commit()\ncon.close()`,
+  test:`import sqlite3\n_c = sqlite3.connect("loja.db")\n_r = _c.execute("SELECT assunto, horas FROM estudos ORDER BY id").fetchall()\n_c.close()\nassert _r == [("Python", 2.5), ("SQL", 1.5), ("pandas", 3.0)], f'A tabela estudos deveria ter as 3 linhas; encontrei {_r}'`,
+  hint:`con.executemany("INSERT INTO estudos (assunto, horas) VALUES (?, ?)", dados) e depois con.commit()` },
+
+/* ---------- 13. pandas ---------- */
+{ id:'py-50', mod:'p13', t:'Primeiro DataFrame',
+  lesson:`<p>O <b>pandas</b> organiza dados em tabelas (DataFrames). <code>pd.read_sql_query(sql, con)</code> lê direto do banco. <code>df.shape</code> dá (linhas, colunas) e <code>df.head()</code> mostra as primeiras linhas.</p>`,
+  task:`Leia a tabela <b>produtos</b> em <code>df</code> e guarde em <code>media_preco</code> a média da coluna <b>preco</b> (use <code>df["preco"].mean()</code>).`,
+  start:`import sqlite3\nimport pandas as pd\ncon = sqlite3.connect("loja.db")\n`,
+  sol:`import sqlite3\nimport pandas as pd\ncon = sqlite3.connect("loja.db")\ndf = pd.read_sql_query("SELECT * FROM produtos", con)\nmedia_preco = df["preco"].mean()\nprint(round(media_preco, 2))`,
+  test:`import sqlite3\n_c = sqlite3.connect("loja.db"); _m = _c.execute("SELECT AVG(preco) FROM produtos").fetchone()[0]; _c.close()\nassert len(df) == 20, 'df deve ter os 20 produtos'\nassert abs(media_preco - _m) < 0.01, f'media_preco deveria ser {_m:.2f}'`,
+  hint:`df = pd.read_sql_query("SELECT * FROM produtos", con)` },
+{ id:'py-51', mod:'p13', t:'Filtrando linhas',
+  lesson:`<p>Filtre com uma condição entre colchetes: <code>df[df["preco"] > 100]</code>. Combine com <code>&</code> (e) e <code>|</code> (ou), cada condição entre parênteses.</p>`,
+  task:`Em <code>caros_info</code>, deixe só os produtos da categoria <b>Informática</b> com preço <b>acima de 300</b>.`,
+  start:`import sqlite3\nimport pandas as pd\ncon = sqlite3.connect("loja.db")\ndf = pd.read_sql_query("SELECT * FROM produtos", con)\n`,
+  sol:`import sqlite3\nimport pandas as pd\ncon = sqlite3.connect("loja.db")\ndf = pd.read_sql_query("SELECT * FROM produtos", con)\ncaros_info = df[(df["categoria"] == "Informática") & (df["preco"] > 300)]\ndisplay(caros_info)`,
+  test:`assert sorted(caros_info["nome"]) == sorted(["Notebook Pro 14", "Teclado mecânico", "Monitor 27\\""]), 'Esperados: Notebook Pro 14, Teclado mecânico e Monitor 27"'`,
+  hint:`df[(df["categoria"] == "Informática") & (df["preco"] > 300)]` },
+{ id:'py-52', mod:'p13', t:'Agrupando (groupby)',
+  lesson:`<p><code>df.groupby("coluna")["valor"].sum()</code> agrupa e soma — igual ao GROUP BY do SQL. Use <code>.mean()</code>, <code>.count()</code>, <code>.max()</code>...</p>`,
+  task:`Usando a view <b>vw_vendas</b>, calcule em <code>por_categoria</code> o <b>total vendido</b> (soma da coluna <code>total</code>) por categoria.`,
+  start:`import sqlite3\nimport pandas as pd\ncon = sqlite3.connect("loja.db")\nvendas = pd.read_sql_query("SELECT * FROM vw_vendas", con)\n`,
+  sol:`import sqlite3\nimport pandas as pd\ncon = sqlite3.connect("loja.db")\nvendas = pd.read_sql_query("SELECT * FROM vw_vendas", con)\npor_categoria = vendas.groupby("categoria")["total"].sum()\ndisplay(por_categoria.sort_values(ascending=False))`,
+  test:`import sqlite3\n_c = sqlite3.connect("loja.db"); _e = dict(_c.execute("SELECT categoria, SUM(total) FROM vw_vendas GROUP BY categoria").fetchall()); _c.close()\n_g = {k: float(v) for k, v in dict(por_categoria).items()}\nassert set(_g) == set(_e), 'Devem aparecer todas as categorias'\nassert all(abs(_g[k] - _e[k]) < 0.01 for k in _e), 'Os totais por categoria não batem'`,
+  hint:`vendas.groupby("categoria")["total"].sum()` },
+];
+
+/* =====================================================================
+   Trilha de exercícios — SQL (do zero ao avançado)
+   Cada correção roda num banco de exemplo NOVO (loja.db), então pode errar à vontade.
+   Campos: sol (consulta correta), verify (consulta de conferência p/ INSERT/UPDATE...),
+   names: true quando os nomes das colunas (apelidos) importam.
+   ===================================================================== */
+const SQL_MODULES = [
+  { id:'s1', t:'Primeiras consultas', d:'SELECT, colunas e LIMIT' },
+  { id:'s2', t:'Filtrando com WHERE', d:'comparações, AND, OR, IN, LIKE' },
+  { id:'s3', t:'Ordenando resultados', d:'ORDER BY e DISTINCT' },
+  { id:'s4', t:'Cálculos e funções', d:'colunas calculadas, textos, datas, CASE' },
+  { id:'s5', t:'Agregações', d:'COUNT, SUM, AVG, GROUP BY, HAVING' },
+  { id:'s6', t:'Juntando tabelas (JOIN)', d:'INNER, LEFT e auto-relacionamento' },
+  { id:'s7', t:'Subconsultas e CTE', d:'consultas dentro de consultas' },
+  { id:'s8', t:'Funções de janela', d:'RANK, ROW_NUMBER, SUM OVER' },
+  { id:'s9', t:'Criando e alterando dados', d:'CREATE, INSERT, UPDATE, DELETE' },
+  { id:'s10', t:'Desafios finais', d:'misturando tudo' },
+];
+const SCHEMA_HTML = `<details class="schema"><summary>Ver tabelas do banco loja.db</summary><pre>clientes(id, nome, email, cidade, estado, data_cadastro)
+produtos(id, nome, categoria, preco, estoque)
+pedidos(id, cliente_id, data, status)
+itens_pedido(id, pedido_id, produto_id, quantidade, preco_unitario)
+funcionarios(id, nome, cargo, departamento, salario, gerente_id, admissao)
+vw_vendas (view): pedido, data, cliente, produto, categoria,
+                  quantidade, preco_unitario, total</pre></details>`;
+
+const SQL_EX = [
+/* ---------- 1. Primeiras consultas ---------- */
+{ id:'sq-01', mod:'s1', t:'Tudo de uma tabela',
+  lesson:`<p><code>SELECT * FROM tabela;</code> traz <b>todas</b> as colunas e linhas da tabela. O <code>*</code> significa "todas as colunas".</p>`,
+  task:`Mostre todos os dados da tabela <b>produtos</b>.`,
+  start:`-- escreva sua consulta\n`, sol:`SELECT * FROM produtos;`,
+  hint:`SELECT * FROM produtos;` },
+{ id:'sq-02', mod:'s1', t:'Escolhendo colunas',
+  lesson:`<p>Em vez de <code>*</code>, liste as colunas que quer, separadas por vírgula:</p><pre>SELECT nome, cidade FROM clientes;</pre>`,
+  task:`Mostre apenas o <b>nome</b> e o <b>preco</b> dos produtos.`,
+  start:``, sol:`SELECT nome, preco FROM produtos;`, names:true,
+  hint:`SELECT nome, preco FROM produtos;` },
+{ id:'sq-03', mod:'s1', t:'Limitando linhas',
+  lesson:`<p><code>LIMIT n</code> traz só as primeiras <i>n</i> linhas — útil para espiar tabelas grandes.</p>`,
+  task:`Mostre <b>nome</b>, <b>cidade</b> e <b>estado</b> das <b>5 primeiras</b> linhas da tabela clientes.`,
+  start:``, sol:`SELECT nome, cidade, estado FROM clientes LIMIT 5;`, ordered:true,
+  hint:`SELECT ... FROM clientes LIMIT 5;` },
+{ id:'sq-04', mod:'s1', t:'Apelidos com AS',
+  lesson:`<p><code>AS</code> dá um apelido à coluna no resultado:</p><pre>SELECT nome AS cliente FROM clientes;</pre>`,
+  task:`Mostre o nome do produto com o apelido <b>produto</b> e o preço com o apelido <b>valor</b>.`,
+  start:``, sol:`SELECT nome AS produto, preco AS valor FROM produtos;`, names:true,
+  hint:`SELECT nome AS produto, preco AS valor FROM produtos;` },
+
+/* ---------- 2. WHERE ---------- */
+{ id:'sq-05', mod:'s2', t:'Filtrando por igualdade',
+  lesson:`<p><code>WHERE</code> filtra as linhas. Textos vão entre <b>aspas simples</b>:</p><pre>SELECT * FROM clientes WHERE estado = 'DF';</pre>`,
+  task:`Mostre todos os clientes do estado de <b>SP</b>.`,
+  start:``, sol:`SELECT * FROM clientes WHERE estado = 'SP';`,
+  hint:`WHERE estado = 'SP'` },
+{ id:'sq-06', mod:'s2', t:'Comparando números',
+  lesson:`<p>Use <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>=</code> e <code>&lt;&gt;</code> (diferente).</p>`,
+  task:`Mostre <b>nome</b> e <b>preco</b> dos produtos que custam <b>mais de 1000</b>.`,
+  start:``, sol:`SELECT nome, preco FROM produtos WHERE preco > 1000;`,
+  hint:`WHERE preco > 1000` },
+{ id:'sq-07', mod:'s2', t:'AND e OR',
+  lesson:`<p><code>AND</code> exige as duas condições; <code>OR</code> aceita qualquer uma. Use parênteses quando misturar.</p>`,
+  task:`Mostre os produtos da categoria <b>Informática</b> que custam <b>menos de 300</b>.`,
+  start:``, sol:`SELECT * FROM produtos WHERE categoria = 'Informática' AND preco < 300;`,
+  hint:`WHERE categoria = 'Informática' AND preco < 300` },
+{ id:'sq-08', mod:'s2', t:'IN e BETWEEN',
+  lesson:`<p><code>IN (...)</code> compara com uma lista de valores. <code>BETWEEN a AND b</code> pega uma faixa (incluindo as pontas).</p>`,
+  task:`Mostre <b>nome</b> e <b>estado</b> dos clientes dos estados <b>DF, GO ou MG</b>.`,
+  start:``, sol:`SELECT nome, estado FROM clientes WHERE estado IN ('DF', 'GO', 'MG');`,
+  hint:`WHERE estado IN ('DF', 'GO', 'MG')` },
+{ id:'sq-09', mod:'s2', t:'Buscando com LIKE',
+  lesson:`<p><code>LIKE</code> busca padrões: <code>%</code> = qualquer coisa. <code>'Livro%'</code> começa com Livro; <code>'%mouse%'</code> contém mouse.</p>`,
+  task:`Mostre <b>nome</b> e <b>preco</b> dos produtos cujo nome começa com <b>Livro</b>.`,
+  start:``, sol:`SELECT nome, preco FROM produtos WHERE nome LIKE 'Livro%';`,
+  hint:`WHERE nome LIKE 'Livro%'` },
+{ id:'sq-10', mod:'s2', t:'Valores vazios (NULL)',
+  lesson:`<p><code>NULL</code> é "sem valor". Não dá para comparar com <code>=</code>: use <code>IS NULL</code> ou <code>IS NOT NULL</code>.</p>`,
+  task:`Mostre o <b>nome</b> do funcionário que <b>não tem gerente</b> (gerente_id vazio).`,
+  start:``, sol:`SELECT nome FROM funcionarios WHERE gerente_id IS NULL;`,
+  hint:`WHERE gerente_id IS NULL` },
+
+/* ---------- 3. ORDER BY ---------- */
+{ id:'sq-11', mod:'s3', t:'Ordenando',
+  lesson:`<p><code>ORDER BY coluna</code> ordena do menor para o maior (ASC). Use <code>DESC</code> para o contrário.</p>`,
+  task:`Mostre <b>nome</b> e <b>preco</b> de todos os produtos, do <b>mais caro</b> para o mais barato.`,
+  start:``, sol:`SELECT nome, preco FROM produtos ORDER BY preco DESC;`,
+  hint:`ORDER BY preco DESC` },
+{ id:'sq-12', mod:'s3', t:'Ordenando por duas colunas',
+  lesson:`<p>Você pode ordenar por mais de uma coluna: a segunda desempata a primeira.</p><pre>ORDER BY estado, nome</pre>`,
+  task:`Mostre <b>departamento</b>, <b>nome</b> e <b>salario</b> dos funcionários, ordenando por departamento (A→Z) e, dentro dele, pelo <b>maior salário</b>.`,
+  start:``, sol:`SELECT departamento, nome, salario FROM funcionarios ORDER BY departamento, salario DESC;`,
+  hint:`ORDER BY departamento, salario DESC` },
+{ id:'sq-13', mod:'s3', t:'Sem repetidos (DISTINCT)',
+  lesson:`<p><code>SELECT DISTINCT coluna</code> remove as repetições.</p>`,
+  task:`Liste as <b>categorias</b> de produtos, sem repetir, em ordem alfabética.`,
+  start:``, sol:`SELECT DISTINCT categoria FROM produtos ORDER BY categoria;`,
+  hint:`SELECT DISTINCT categoria FROM produtos ORDER BY categoria;` },
+
+/* ---------- 4. Cálculos e funções ---------- */
+{ id:'sq-14', mod:'s4', t:'Colunas calculadas',
+  lesson:`<p>Você pode fazer contas no SELECT e dar um apelido ao resultado:</p><pre>SELECT nome, preco * 2 AS dobro FROM produtos;</pre>`,
+  task:`Mostre o <b>nome</b> de cada produto e o <b>valor_estoque</b> (preço × estoque).`,
+  start:``, sol:`SELECT nome, preco * estoque AS valor_estoque FROM produtos;`, names:true,
+  hint:`SELECT nome, preco * estoque AS valor_estoque FROM produtos;` },
+{ id:'sq-15', mod:'s4', t:'Arredondando',
+  lesson:`<p><code>ROUND(valor, casas)</code> arredonda.</p>`,
+  task:`Mostre <b>nome</b>, <b>preco</b> e o <b>preco_promocao</b> com 15% de desconto, arredondado com 2 casas.`,
+  start:``, sol:`SELECT nome, preco, ROUND(preco * 0.85, 2) AS preco_promocao FROM produtos;`, names:true,
+  hint:`ROUND(preco * 0.85, 2) AS preco_promocao` },
+{ id:'sq-16', mod:'s4', t:'Funções de texto',
+  lesson:`<p><code>UPPER()</code>, <code>LOWER()</code>, <code>LENGTH()</code> e <code>||</code> (junta textos) funcionam no SQLite.</p><pre>SELECT cidade || ' - ' || estado FROM clientes;</pre>`,
+  task:`Mostre o <b>nome</b> do cliente e uma coluna <b>local</b> no formato <b>Brasília/DF</b> (cidade, barra, estado).`,
+  start:``, sol:`SELECT nome, cidade || '/' || estado AS local FROM clientes;`, names:true,
+  hint:`cidade || '/' || estado AS local` },
+{ id:'sq-17', mod:'s4', t:'Trabalhando com datas',
+  lesson:`<p>No SQLite, datas são textos 'AAAA-MM-DD'. <code>strftime('%m', data)</code> pega o mês; <code>'%Y'</code> o ano.</p>`,
+  task:`Mostre <b>id</b> e <b>data</b> dos pedidos feitos em <b>dezembro</b> (mês 12).`,
+  start:``, sol:`SELECT id, data FROM pedidos WHERE strftime('%m', data) = '12';`,
+  hint:`WHERE strftime('%m', data) = '12'` },
+{ id:'sq-18', mod:'s4', t:'CASE WHEN',
+  lesson:`<p><code>CASE</code> é o "if" do SQL:</p><pre>CASE WHEN preco > 1000 THEN 'caro'\n     ELSE 'normal' END AS faixa</pre>`,
+  task:`Mostre <b>nome</b>, <b>preco</b> e a <b>faixa</b>: <b>'barato'</b> (até 100), <b>'médio'</b> (até 1000) ou <b>'caro'</b>.`,
+  start:``, sol:`SELECT nome, preco,\n  CASE WHEN preco <= 100 THEN 'barato'\n       WHEN preco <= 1000 THEN 'médio'\n       ELSE 'caro' END AS faixa\nFROM produtos;`, names:true,
+  hint:`CASE WHEN preco <= 100 THEN 'barato' WHEN preco <= 1000 THEN 'médio' ELSE 'caro' END AS faixa` },
+
+/* ---------- 5. Agregações ---------- */
+{ id:'sq-19', mod:'s5', t:'Contando (COUNT)',
+  lesson:`<p><code>COUNT(*)</code> conta linhas.</p><pre>SELECT COUNT(*) FROM clientes;</pre>`,
+  task:`Quantos pedidos têm status <b>'entregue'</b>?`,
+  start:``, sol:`SELECT COUNT(*) FROM pedidos WHERE status = 'entregue';`,
+  hint:`SELECT COUNT(*) FROM pedidos WHERE status = 'entregue';` },
+{ id:'sq-20', mod:'s5', t:'SUM, AVG, MIN, MAX',
+  lesson:`<p><code>SUM</code> soma, <code>AVG</code> média, <code>MIN</code> menor e <code>MAX</code> maior valor de uma coluna.</p>`,
+  task:`Mostre, em uma linha, o <b>menor</b>, o <b>maior</b> e a <b>média</b> (arredondada com 2 casas) dos salários dos funcionários.`,
+  start:``, sol:`SELECT MIN(salario), MAX(salario), ROUND(AVG(salario), 2) FROM funcionarios;`,
+  hint:`SELECT MIN(salario), MAX(salario), ROUND(AVG(salario), 2) FROM funcionarios;` },
+{ id:'sq-21', mod:'s5', t:'GROUP BY',
+  lesson:`<p><code>GROUP BY</code> junta as linhas por um valor e calcula a agregação para cada grupo:</p><pre>SELECT estado, COUNT(*) FROM clientes GROUP BY estado;</pre>`,
+  task:`Mostre cada <b>status</b> de pedido e a <b>quantidade</b> de pedidos em cada um.`,
+  start:``, sol:`SELECT status, COUNT(*) AS quantidade FROM pedidos GROUP BY status;`,
+  hint:`SELECT status, COUNT(*) FROM pedidos GROUP BY status;` },
+{ id:'sq-22', mod:'s5', t:'Agrupando e ordenando',
+  lesson:`<p>Você pode ordenar pelo resultado da agregação usando o apelido.</p>`,
+  task:`Mostre cada <b>departamento</b> com a <b>soma dos salários</b> (apelido <b>folha</b>), do maior para o menor.`,
+  start:``, sol:`SELECT departamento, SUM(salario) AS folha FROM funcionarios GROUP BY departamento ORDER BY folha DESC;`, names:true,
+  hint:`GROUP BY departamento ORDER BY folha DESC` },
+{ id:'sq-23', mod:'s5', t:'HAVING',
+  lesson:`<p><code>WHERE</code> filtra linhas <b>antes</b> de agrupar; <code>HAVING</code> filtra os <b>grupos</b> depois.</p><pre>... GROUP BY estado HAVING COUNT(*) > 3</pre>`,
+  task:`Mostre os <b>estados</b> que têm <b>3 ou mais</b> clientes, com a quantidade.`,
+  start:``, sol:`SELECT estado, COUNT(*) FROM clientes GROUP BY estado HAVING COUNT(*) >= 3;`,
+  hint:`GROUP BY estado HAVING COUNT(*) >= 3` },
+
+/* ---------- 6. JOIN ---------- */
+{ id:'sq-24', mod:'s6', t:'INNER JOIN',
+  lesson:`<p><code>JOIN</code> combina tabelas ligadas por uma coluna em comum:</p><pre>SELECT p.id, c.nome\nFROM pedidos p\nJOIN clientes c ON c.id = p.cliente_id;</pre><p><code>p</code> e <code>c</code> são apelidos das tabelas.</p>`,
+  task:`Mostre o <b>id do pedido</b>, a <b>data</b> e o <b>nome do cliente</b> de cada pedido.`,
+  start:``, sol:`SELECT p.id, p.data, c.nome FROM pedidos p JOIN clientes c ON c.id = p.cliente_id;`,
+  hint:`FROM pedidos p JOIN clientes c ON c.id = p.cliente_id` },
+{ id:'sq-25', mod:'s6', t:'Três tabelas',
+  lesson:`<p>Encadeie vários JOINs para atravessar tabelas.</p>`,
+  task:`Mostre o <b>id do pedido</b>, o <b>nome do produto</b> e a <b>quantidade</b> de cada item vendido, juntando itens_pedido, produtos e pedidos. Só pedidos com status <b>'cancelado'</b>.`,
+  start:``, sol:`SELECT pe.id, pr.nome, i.quantidade\nFROM itens_pedido i\nJOIN produtos pr ON pr.id = i.produto_id\nJOIN pedidos pe ON pe.id = i.pedido_id\nWHERE pe.status = 'cancelado';`,
+  hint:`FROM itens_pedido i JOIN produtos pr ON pr.id = i.produto_id JOIN pedidos pe ON pe.id = i.pedido_id` },
+{ id:'sq-26', mod:'s6', t:'JOIN com agregação',
+  lesson:`<p>JOIN e GROUP BY juntos respondem perguntas de negócio.</p>`,
+  task:`Mostre o <b>nome do cliente</b> e o <b>total de pedidos</b> de cada cliente que fez pedidos, do que mais pediu para o que menos pediu (em caso de empate, por nome).`,
+  start:``, sol:`SELECT c.nome, COUNT(p.id) AS total\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id\nGROUP BY c.id\nORDER BY total DESC, c.nome;`,
+  hint:`JOIN pedidos ... GROUP BY c.id ORDER BY total DESC, c.nome` },
+{ id:'sq-27', mod:'s6', t:'LEFT JOIN',
+  lesson:`<p><code>LEFT JOIN</code> mantém <b>todas</b> as linhas da tabela da esquerda, mesmo sem correspondência (os campos da direita vêm NULL).</p>`,
+  task:`Mostre o <b>nome</b> dos clientes que <b>nunca fizeram pedido</b>.`,
+  start:``, sol:`SELECT c.nome FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.id IS NULL;`,
+  hint:`LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.id IS NULL` },
+{ id:'sq-28', mod:'s6', t:'Auto-relacionamento',
+  lesson:`<p>Uma tabela pode se ligar a ela mesma, usando dois apelidos diferentes.</p>`,
+  task:`Mostre o <b>nome do funcionário</b> e o <b>nome do seu gerente</b> (apelidos <b>funcionario</b> e <b>gerente</b>). Inclua quem não tem gerente.`,
+  start:``, sol:`SELECT f.nome AS funcionario, g.nome AS gerente\nFROM funcionarios f\nLEFT JOIN funcionarios g ON g.id = f.gerente_id;`, names:true,
+  hint:`FROM funcionarios f LEFT JOIN funcionarios g ON g.id = f.gerente_id` },
+
+/* ---------- 7. Subconsultas e CTE ---------- */
+{ id:'sq-29', mod:'s7', t:'Subconsulta no WHERE',
+  lesson:`<p>Uma consulta pode usar o resultado de outra, entre parênteses:</p><pre>WHERE preco > (SELECT AVG(preco) FROM produtos)</pre>`,
+  task:`Mostre <b>nome</b> e <b>salario</b> dos funcionários que ganham <b>acima da média</b> da empresa.`,
+  start:``, sol:`SELECT nome, salario FROM funcionarios WHERE salario > (SELECT AVG(salario) FROM funcionarios);`,
+  hint:`WHERE salario > (SELECT AVG(salario) FROM funcionarios)` },
+{ id:'sq-30', mod:'s7', t:'Subconsulta com IN',
+  lesson:`<p><code>IN (SELECT ...)</code> compara com uma lista gerada por outra consulta.</p>`,
+  task:`Mostre o <b>nome</b> dos produtos que <b>nunca apareceram em um pedido cancelado</b>. Dica: a subconsulta busca os produto_id dos itens de pedidos com status 'cancelado'.`,
+  start:``, sol:`SELECT nome FROM produtos
+WHERE id NOT IN (
+  SELECT i.produto_id FROM itens_pedido i
+  JOIN pedidos p ON p.id = i.pedido_id
+  WHERE p.status = 'cancelado'
+);`,
+  hint:`WHERE id NOT IN (SELECT i.produto_id FROM itens_pedido i JOIN pedidos p ON p.id = i.pedido_id WHERE p.status = 'cancelado')` },
+{ id:'sq-31', mod:'s7', t:'CTE (WITH)',
+  lesson:`<p><code>WITH nome AS (consulta)</code> cria uma tabela temporária para usar logo depois — deixa consultas longas legíveis.</p>`,
+  task:`Usando <code>WITH</code>, calcule o total gasto por cliente (soma de quantidade × preco_unitario, pedidos não cancelados) e mostre <b>nome</b> e <b>total</b> (2 casas) dos clientes que gastaram <b>mais de 5000</b>, do maior para o menor.`,
+  start:`WITH gastos AS (\n  -- total por cliente aqui\n)\nSELECT ...\n`,
+  sol:`WITH gastos AS (\n  SELECT p.cliente_id, SUM(i.quantidade * i.preco_unitario) AS total\n  FROM pedidos p JOIN itens_pedido i ON i.pedido_id = p.id\n  WHERE p.status <> 'cancelado'\n  GROUP BY p.cliente_id\n)\nSELECT c.nome, ROUND(g.total, 2) AS total\nFROM gastos g JOIN clientes c ON c.id = g.cliente_id\nWHERE g.total > 5000\nORDER BY g.total DESC;`,
+  hint:`No WITH: SUM(i.quantidade * i.preco_unitario) agrupado por cliente_id; fora: JOIN com clientes e WHERE total > 5000.` },
+
+/* ---------- 8. Janela ---------- */
+{ id:'sq-32', mod:'s8', t:'RANK',
+  lesson:`<p>Funções de janela calculam sem juntar as linhas. <code>RANK() OVER (ORDER BY x DESC)</code> dá a posição; <code>PARTITION BY</code> reinicia a contagem por grupo.</p>`,
+  task:`Mostre <b>nome</b>, <b>departamento</b>, <b>salario</b> e a <b>posicao</b> do salário dentro do departamento (1 = maior), ordenado por departamento e posição.`,
+  start:``, sol:`SELECT nome, departamento, salario,\n  RANK() OVER (PARTITION BY departamento ORDER BY salario DESC) AS posicao\nFROM funcionarios\nORDER BY departamento, posicao;`, names:true,
+  hint:`RANK() OVER (PARTITION BY departamento ORDER BY salario DESC) AS posicao` },
+{ id:'sq-33', mod:'s8', t:'Total acumulado',
+  lesson:`<p><code>SUM(x) OVER (ORDER BY y)</code> faz uma soma acumulada linha a linha.</p>`,
+  task:`Para cada <b>mes</b> (strftime('%Y-%m', data)), mostre a <b>quantidade de pedidos</b> e o <b>acumulado</b> de pedidos até aquele mês, em ordem de mês.`,
+  start:``, sol:`SELECT mes, qtd, SUM(qtd) OVER (ORDER BY mes) AS acumulado\nFROM (SELECT strftime('%Y-%m', data) AS mes, COUNT(*) AS qtd FROM pedidos GROUP BY mes)\nORDER BY mes;`,
+  hint:`Faça primeiro a contagem por mês numa subconsulta; depois SUM(qtd) OVER (ORDER BY mes).` },
+
+/* ---------- 9. Criando e alterando dados ---------- */
+{ id:'sq-34', mod:'s9', t:'CREATE TABLE',
+  lesson:`<p>Crie tabelas definindo colunas e tipos (INTEGER, REAL, TEXT):</p><pre>CREATE TABLE tarefas (\n  id INTEGER PRIMARY KEY,\n  titulo TEXT NOT NULL\n);</pre>`,
+  task:`Crie a tabela <b>ordens_servico</b> com as colunas: <b>id</b> (INTEGER PRIMARY KEY), <b>equipamento</b> (TEXT), <b>status</b> (TEXT) e <b>custo</b> (REAL).`,
+  start:``, sol:`CREATE TABLE ordens_servico (\n  id INTEGER PRIMARY KEY,\n  equipamento TEXT,\n  status TEXT,\n  custo REAL\n);`,
+  verify:`SELECT name, type FROM pragma_table_info('ordens_servico') ORDER BY cid;`,
+  hint:`CREATE TABLE ordens_servico (id INTEGER PRIMARY KEY, equipamento TEXT, status TEXT, custo REAL);` },
+{ id:'sq-35', mod:'s9', t:'INSERT',
+  lesson:`<p><code>INSERT INTO tabela (colunas) VALUES (...), (...);</code> adiciona linhas.</p>`,
+  task:`Crie a tabela e insira estas 3 ordens: (1, 'Nobreak', 'Concluído', 350), (2, 'Monitor', 'Pendente', 150), (3, 'Fonte', 'Concluído', 200).`,
+  start:`CREATE TABLE ordens_servico (id INTEGER PRIMARY KEY, equipamento TEXT, status TEXT, custo REAL);\n\n-- insira aqui\n`,
+  sol:`CREATE TABLE ordens_servico (id INTEGER PRIMARY KEY, equipamento TEXT, status TEXT, custo REAL);\nINSERT INTO ordens_servico (id, equipamento, status, custo) VALUES\n  (1, 'Nobreak', 'Concluído', 350),\n  (2, 'Monitor', 'Pendente', 150),\n  (3, 'Fonte', 'Concluído', 200);`,
+  verify:`SELECT * FROM ordens_servico ORDER BY id;`,
+  hint:`INSERT INTO ordens_servico (id, equipamento, status, custo) VALUES (1, 'Nobreak', 'Concluído', 350), (...), (...);` },
+{ id:'sq-36', mod:'s9', t:'UPDATE',
+  lesson:`<p><code>UPDATE tabela SET coluna = valor WHERE ...;</code> altera linhas. <b>Sempre</b> use WHERE, senão altera todas!</p>`,
+  task:`Aumente em <b>10%</b> o preço de todos os produtos da categoria <b>Livros</b>.`,
+  start:``, sol:`UPDATE produtos SET preco = preco * 1.10 WHERE categoria = 'Livros';`,
+  verify:`SELECT id, ROUND(preco, 2) FROM produtos ORDER BY id;`,
+  hint:`UPDATE produtos SET preco = preco * 1.10 WHERE categoria = 'Livros';` },
+{ id:'sq-37', mod:'s9', t:'DELETE',
+  lesson:`<p><code>DELETE FROM tabela WHERE ...;</code> apaga linhas. Sem WHERE apaga tudo!</p>`,
+  task:`Apague da tabela <b>itens_pedido</b> todos os itens de pedidos com status <b>'cancelado'</b> (use uma subconsulta).`,
+  start:``, sol:`DELETE FROM itens_pedido WHERE pedido_id IN (SELECT id FROM pedidos WHERE status = 'cancelado');`,
+  verify:`SELECT id FROM itens_pedido ORDER BY id;`,
+  hint:`DELETE FROM itens_pedido WHERE pedido_id IN (SELECT id FROM pedidos WHERE status = 'cancelado');` },
+
+/* ---------- 10. Desafios ---------- */
+{ id:'sq-38', mod:'s10', t:'Produto campeão',
+  lesson:`<p>Desafio: combine JOIN, GROUP BY, ORDER BY e LIMIT.</p>`,
+  task:`Qual é o <b>produto mais vendido em quantidade</b>? Mostre <b>nome</b> e a <b>quantidade total</b> vendida (só a primeira linha).`,
+  start:``, sol:`SELECT pr.nome, SUM(i.quantidade) AS qtd\nFROM itens_pedido i JOIN produtos pr ON pr.id = i.produto_id\nGROUP BY pr.id\nORDER BY qtd DESC\nLIMIT 1;`,
+  hint:`SUM(i.quantidade) agrupado por produto, ORDER BY ... DESC LIMIT 1` },
+{ id:'sq-39', mod:'s10', t:'Ticket médio por estado',
+  lesson:`<p>Desafio: "ticket médio" é o valor médio de cada pedido.</p>`,
+  task:`Para cada <b>estado</b>, mostre o <b>ticket médio</b> (média do valor total de cada pedido não cancelado), com 2 casas, do maior para o menor.`,
+  start:``, sol:`WITH valor_pedido AS (\n  SELECT p.id, c.estado, SUM(i.quantidade * i.preco_unitario) AS valor\n  FROM pedidos p\n  JOIN clientes c ON c.id = p.cliente_id\n  JOIN itens_pedido i ON i.pedido_id = p.id\n  WHERE p.status <> 'cancelado'\n  GROUP BY p.id\n)\nSELECT estado, ROUND(AVG(valor), 2) AS ticket_medio\nFROM valor_pedido\nGROUP BY estado\nORDER BY ticket_medio DESC;`,
+  hint:`Primeiro calcule o valor de cada pedido (com o estado do cliente) num WITH; depois AVG por estado.` },
+{ id:'sq-40', mod:'s10', t:'Melhor cliente de cada estado',
+  lesson:`<p>Desafio final: junte CTE e função de janela.</p>`,
+  task:`Para cada <b>estado</b>, mostre o cliente que mais gastou (pedidos não cancelados): <b>estado</b>, <b>nome</b> e <b>total</b> (2 casas), ordenado por estado.`,
+  start:``, sol:`WITH gastos AS (\n  SELECT c.estado, c.nome, SUM(i.quantidade * i.preco_unitario) AS total\n  FROM clientes c\n  JOIN pedidos p ON p.cliente_id = c.id\n  JOIN itens_pedido i ON i.pedido_id = p.id\n  WHERE p.status <> 'cancelado'\n  GROUP BY c.id\n), ranking AS (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY estado ORDER BY total DESC) AS pos\n  FROM gastos\n)\nSELECT estado, nome, ROUND(total, 2) AS total\nFROM ranking WHERE pos = 1\nORDER BY estado;`,
+  hint:`Calcule o total por cliente num WITH e use ROW_NUMBER() OVER (PARTITION BY estado ORDER BY total DESC); fique com pos = 1.` },
+];
+
+/* =====================================================================
+   Trilha de exercícios — IA (machine learning com Python)
+   Usa numpy, pandas e scikit-learn (já incluídos no app).
+   ===================================================================== */
+const IA_MODULES = [
+  { id:'i1', t:'O que é IA e dados com numpy', d:'arrays, contas em lote e estatísticas' },
+  { id:'i2', t:'Preparando os dados', d:'pandas: X e y, valores vazios, categorias' },
+  { id:'i3', t:'Primeiro modelo: regressão', d:'treino/teste, prever números, medir erro' },
+  { id:'i4', t:'Classificação', d:'árvore de decisão, KNN, acurácia, matriz de confusão' },
+  { id:'i5', t:'Melhorando modelos', d:'escala, pipeline, validação cruzada, overfitting' },
+  { id:'i6', t:'Aprendizado sem rótulos', d:'agrupamento com KMeans e PCA' },
+  { id:'i7', t:'Projeto final', d:'um classificador de verdade do começo ao fim' },
+];
+
+const IA_EX = [
+/* ---------- 1. numpy ---------- */
+{ id:'ia-01', mod:'i1', t:'Seu primeiro array',
+  lesson:`<p><b>Machine learning</b> é ensinar o computador a encontrar padrões em <b>dados</b>. Quase tudo começa com o <code>numpy</code>, que guarda números em <b>arrays</b> e faz contas em todos de uma vez:</p><pre>import numpy as np\na = np.array([1, 2, 3])\nprint(a * 10)   # [10 20 30]</pre>`,
+  task:`Crie o array <code>precos</code> com 10, 20, 30 e 40. Depois crie <code>com_desconto</code> com todos os preços multiplicados por 0.9 (sem usar for).`,
+  start:`import numpy as np\n`,
+  sol:`import numpy as np\nprecos = np.array([10, 20, 30, 40])\ncom_desconto = precos * 0.9\nprint(com_desconto)`,
+  test:`import numpy as np\nassert isinstance(precos, np.ndarray), 'precos deve ser criado com np.array'\nassert np.allclose(com_desconto, [9, 18, 27, 36]), 'com_desconto deve ser [9, 18, 27, 36]'`,
+  hint:`precos = np.array([10, 20, 30, 40]) e com_desconto = precos * 0.9` },
+{ id:'ia-02', mod:'i1', t:'Estatísticas rápidas',
+  lesson:`<p>Arrays têm métodos prontos: <code>.mean()</code> (média), <code>.std()</code> (desvio padrão), <code>.min()</code>, <code>.max()</code>, <code>.sum()</code>. Entender os dados é o primeiro passo de qualquer IA.</p>`,
+  task:`Com as idades abaixo, calcule <code>media</code>, <code>maior</code> e <code>desvio</code> (desvio padrão).`,
+  start:`import numpy as np\nidades = np.array([23, 35, 31, 42, 28, 39, 25])\n`,
+  sol:`import numpy as np\nidades = np.array([23, 35, 31, 42, 28, 39, 25])\nmedia = idades.mean()\nmaior = idades.max()\ndesvio = idades.std()`,
+  test:`import numpy as np\n_i = np.array([23, 35, 31, 42, 28, 39, 25])\nassert abs(media - _i.mean()) < 1e-9, 'media = idades.mean()'\nassert maior == 42, 'maior = idades.max()'\nassert abs(desvio - _i.std()) < 1e-9, 'desvio = idades.std()'`,
+  hint:`idades.mean(), idades.max(), idades.std()` },
+{ id:'ia-03', mod:'i1', t:'Filtro com máscara',
+  lesson:`<p>Uma comparação num array gera uma <b>máscara</b> de True/False, que serve de filtro:</p><pre>a = np.array([5, 12, 8, 20])\nprint(a[a > 10])   # [12 20]</pre>`,
+  task:`Guarde em <code>aprovadas</code> só as notas maiores ou iguais a 7, e em <code>qtd</code> quantas são.`,
+  start:`import numpy as np\nnotas = np.array([6.5, 8.0, 9.5, 5.0, 7.0, 4.5, 10.0])\n`,
+  sol:`import numpy as np\nnotas = np.array([6.5, 8.0, 9.5, 5.0, 7.0, 4.5, 10.0])\naprovadas = notas[notas >= 7]\nqtd = len(aprovadas)`,
+  test:`import numpy as np\nassert np.allclose(aprovadas, [8.0, 9.5, 7.0, 10.0]), 'aprovadas = notas[notas >= 7]'\nassert qtd == 4, 'qtd deve ser 4'`,
+  hint:`aprovadas = notas[notas >= 7]` },
+{ id:'ia-04', mod:'i1', t:'Matrizes (2D)',
+  lesson:`<p>Dados de IA costumam ser uma <b>tabela</b>: cada linha é um exemplo e cada coluna uma característica (<i>feature</i>). <code>.shape</code> mostra (linhas, colunas) e <code>m[:, 0]</code> pega a primeira coluna.</p>`,
+  task:`A matriz tem casas: [área m², quartos]. Guarde em <code>formato</code> o shape, em <code>areas</code> a primeira coluna e em <code>media_quartos</code> a média da segunda coluna.`,
+  start:`import numpy as np\ncasas = np.array([[50, 1], [70, 2], [90, 3], [120, 3]])\n`,
+  sol:`import numpy as np\ncasas = np.array([[50, 1], [70, 2], [90, 3], [120, 3]])\nformato = casas.shape\nareas = casas[:, 0]\nmedia_quartos = casas[:, 1].mean()`,
+  test:`import numpy as np\nassert formato == (4, 2), 'formato = casas.shape = (4, 2)'\nassert list(areas) == [50, 70, 90, 120], 'areas = casas[:, 0]'\nassert media_quartos == 2.25, 'media_quartos = casas[:, 1].mean() = 2.25'`,
+  hint:`casas.shape, casas[:, 0] e casas[:, 1].mean()` },
+
+/* ---------- 2. Preparando dados ---------- */
+{ id:'ia-05', mod:'i2', t:'Carregando um conjunto de dados',
+  lesson:`<p>O scikit-learn vem com conjuntos de dados para estudo. O <b>Iris</b> tem medidas de 150 flores e a espécie de cada uma:</p><pre>from sklearn.datasets import load_iris\niris = load_iris(as_frame=True)\ndf = iris.frame   # um DataFrame do pandas</pre>`,
+  task:`Carregue o Iris em <code>df</code> (como DataFrame) e guarde em <code>linhas</code> e <code>colunas</code> o tamanho dele (use <code>df.shape</code>).`,
+  start:`from sklearn.datasets import load_iris\n`,
+  sol:`from sklearn.datasets import load_iris\niris = load_iris(as_frame=True)\ndf = iris.frame\nlinhas, colunas = df.shape\nprint(df.head())`,
+  test:`assert linhas == 150 and colunas == 5, 'O Iris tem 150 linhas e 5 colunas (4 medidas + target)'\nassert hasattr(df, "columns"), 'df deve ser um DataFrame (iris.frame)'`,
+  hint:`iris = load_iris(as_frame=True); df = iris.frame; linhas, colunas = df.shape` },
+{ id:'ia-06', mod:'i2', t:'Separando X e y',
+  lesson:`<p>Todo modelo supervisionado aprende a partir de:</p><p>• <b>X</b> — as características (entradas)<br>• <b>y</b> — a resposta que queremos prever (rótulo)</p><pre>X = df.drop(columns=["target"])\ny = df["target"]</pre>`,
+  task:`Separe o Iris em <code>X</code> (todas as colunas menos <b>target</b>) e <code>y</code> (a coluna <b>target</b>).`,
+  start:`from sklearn.datasets import load_iris\ndf = load_iris(as_frame=True).frame\n`,
+  sol:`from sklearn.datasets import load_iris\ndf = load_iris(as_frame=True).frame\nX = df.drop(columns=["target"])\ny = df["target"]`,
+  test:`assert X.shape == (150, 4), 'X deve ter 150 linhas e 4 colunas'\nassert "target" not in X.columns, 'X não pode ter a coluna target'\nassert len(y) == 150 and set(y) == {0, 1, 2}, 'y deve ser a coluna target'`,
+  hint:`X = df.drop(columns=["target"]); y = df["target"]` },
+{ id:'ia-07', mod:'i2', t:'Valores vazios',
+  lesson:`<p>Modelos não aceitam valores vazios (<code>NaN</code>). <code>df.isna().sum()</code> conta os vazios; <code>df["col"].fillna(valor)</code> preenche — muitas vezes com a média.</p>`,
+  task:`Preencha os salários vazios com a <b>média</b> dos salários existentes. A coluna <code>df["salario"]</code> não pode ter mais nenhum vazio.`,
+  start:`import pandas as pd\nimport numpy as np\ndf = pd.DataFrame({"idade": [25, 32, 41, 29, 35],\n                   "salario": [3000, np.nan, 5200, np.nan, 4100]})\n`,
+  sol:`import pandas as pd\nimport numpy as np\ndf = pd.DataFrame({"idade": [25, 32, 41, 29, 35],\n                   "salario": [3000, np.nan, 5200, np.nan, 4100]})\ndf["salario"] = df["salario"].fillna(df["salario"].mean())\nprint(df)`,
+  test:`assert df["salario"].isna().sum() == 0, 'Ainda há salários vazios'\nassert abs(df["salario"].iloc[1] - 4100) < 1e-6, 'Os vazios devem receber a média (4100)'`,
+  hint:`df["salario"] = df["salario"].fillna(df["salario"].mean())` },
+{ id:'ia-08', mod:'i2', t:'Transformando categorias em números',
+  lesson:`<p>Modelos entendem números, não textos. <code>pd.get_dummies(df, columns=["cor"])</code> cria uma coluna 0/1 para cada categoria (<i>one-hot encoding</i>).</p>`,
+  task:`Transforme a coluna <b>plano</b> em colunas numéricas com <code>get_dummies</code> e guarde em <code>df2</code> (use <code>dtype=int</code>).`,
+  start:`import pandas as pd\ndf = pd.DataFrame({"cliente": ["Ana", "Bia", "Caio", "Davi"],\n                   "plano": ["basico", "premium", "basico", "pro"]})\n`,
+  sol:`import pandas as pd\ndf = pd.DataFrame({"cliente": ["Ana", "Bia", "Caio", "Davi"],\n                   "plano": ["basico", "premium", "basico", "pro"]})\ndf2 = pd.get_dummies(df, columns=["plano"], dtype=int)\nprint(df2)`,
+  test:`assert {"plano_basico", "plano_premium", "plano_pro"} <= set(df2.columns), 'Devem existir as colunas plano_basico, plano_premium e plano_pro'\nassert "plano" not in df2.columns, 'A coluna plano original deve sumir'\nassert list(df2["plano_basico"]) == [1, 0, 1, 0], 'plano_basico deve ser [1, 0, 1, 0]'`,
+  hint:`pd.get_dummies(df, columns=["plano"], dtype=int)` },
+
+/* ---------- 3. Regressão ---------- */
+{ id:'ia-09', mod:'i3', t:'Treino e teste',
+  lesson:`<p>Para saber se o modelo aprendeu de verdade, separamos os dados: uma parte para <b>treinar</b> e outra, que ele nunca viu, para <b>testar</b>.</p><pre>from sklearn.model_selection import train_test_split\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)</pre><p><code>random_state</code> fixa o sorteio para o resultado ser sempre igual.</p>`,
+  task:`Separe o conjunto <b>diabetes</b> com 25% para teste e <code>random_state=42</code>, nas variáveis <code>X_tr, X_te, y_tr, y_te</code>.`,
+  start:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nX, y = load_diabetes(return_X_y=True)\n`,
+  sol:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nX, y = load_diabetes(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nprint(len(X_tr), len(X_te))`,
+  test:`assert len(X_tr) == 331 and len(X_te) == 111, 'Com test_size=0.25 ficam 331 para treino e 111 para teste'\nassert len(y_tr) == 331, 'y_tr deve ter 331 valores'`,
+  hint:`train_test_split(X, y, test_size=0.25, random_state=42)` },
+{ id:'ia-10', mod:'i3', t:'Regressão linear',
+  lesson:`<p><b>Regressão</b> prevê um número (preço, nota, salário). Todo modelo do scikit-learn segue o mesmo ritual:</p><pre>modelo = LinearRegression()\nmodelo.fit(X_tr, y_tr)        # aprende\nprev = modelo.predict(X_te)   # prevê</pre>`,
+  task:`Treine uma <code>LinearRegression</code> chamada <code>modelo</code> e guarde as previsões para <code>X_te</code> em <code>prev</code>.`,
+  start:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nX, y = load_diabetes(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\n`,
+  sol:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nX, y = load_diabetes(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nmodelo = LinearRegression()\nmodelo.fit(X_tr, y_tr)\nprev = modelo.predict(X_te)\nprint(prev[:5])`,
+  test:`from sklearn.linear_model import LinearRegression\nassert isinstance(modelo, LinearRegression), 'modelo deve ser LinearRegression()'\nassert hasattr(modelo, "coef_"), 'Faltou treinar: modelo.fit(X_tr, y_tr)'\nassert len(prev) == len(X_te), 'prev = modelo.predict(X_te)'`,
+  hint:`modelo = LinearRegression(); modelo.fit(X_tr, y_tr); prev = modelo.predict(X_te)` },
+{ id:'ia-11', mod:'i3', t:'Medindo o erro',
+  lesson:`<p>Métricas de regressão:</p><p>• <b>MAE</b> (erro médio absoluto): em média, quanto o modelo erra.<br>• <b>R²</b>: de 0 a 1, quanto o modelo explica (1 = perfeito).</p><pre>from sklearn.metrics import mean_absolute_error, r2_score</pre>`,
+  task:`Calcule <code>mae</code> e <code>r2</code> comparando <code>y_te</code> com <code>prev</code>, e mostre os dois.`,
+  start:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, r2_score\nX, y = load_diabetes(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nprev = LinearRegression().fit(X_tr, y_tr).predict(X_te)\n`,
+  sol:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, r2_score\nX, y = load_diabetes(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42)\nprev = LinearRegression().fit(X_tr, y_tr).predict(X_te)\nmae = mean_absolute_error(y_te, prev)\nr2 = r2_score(y_te, prev)\nprint(f"MAE: {mae:.1f}  R²: {r2:.3f}")`,
+  test:`from sklearn.metrics import mean_absolute_error, r2_score\nassert abs(mae - mean_absolute_error(y_te, prev)) < 1e-9, 'mae = mean_absolute_error(y_te, prev)'\nassert abs(r2 - r2_score(y_te, prev)) < 1e-9, 'r2 = r2_score(y_te, prev)'`,
+  hint:`mae = mean_absolute_error(y_te, prev); r2 = r2_score(y_te, prev)` },
+
+/* ---------- 4. Classificação ---------- */
+{ id:'ia-12', mod:'i4', t:'Árvore de decisão',
+  lesson:`<p><b>Classificação</b> prevê uma categoria (espécie, aprovado/reprovado, spam ou não). A <b>árvore de decisão</b> aprende perguntas do tipo "pétala &gt; 2,5 cm?".</p><pre>from sklearn.tree import DecisionTreeClassifier\narvore = DecisionTreeClassifier(random_state=42)</pre>`,
+  task:`Treine uma <code>DecisionTreeClassifier(random_state=42)</code> chamada <code>arvore</code> no treino do Iris e guarde em <code>prev</code> as previsões do teste.`,
+  start:`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\n`,
+  sol:`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\narvore = DecisionTreeClassifier(random_state=42)\narvore.fit(X_tr, y_tr)\nprev = arvore.predict(X_te)\nprint(prev)`,
+  test:`from sklearn.tree import DecisionTreeClassifier\nassert isinstance(arvore, DecisionTreeClassifier), 'arvore deve ser DecisionTreeClassifier'\nassert len(prev) == 45, 'prev = arvore.predict(X_te) (45 flores de teste)'`,
+  hint:`arvore.fit(X_tr, y_tr); prev = arvore.predict(X_te)` },
+{ id:'ia-13', mod:'i4', t:'Acurácia',
+  lesson:`<p><b>Acurácia</b> = porcentagem de acertos. <code>accuracy_score(y_verdadeiro, y_previsto)</code> devolve de 0 a 1.</p>`,
+  task:`Calcule a <code>acuracia</code> da árvore no teste e mostre em porcentagem (ex.: <b>Acurácia: 100.0%</b>).`,
+  start:`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\nprev = DecisionTreeClassifier(random_state=42).fit(X_tr, y_tr).predict(X_te)\n`,
+  sol:`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\nprev = DecisionTreeClassifier(random_state=42).fit(X_tr, y_tr).predict(X_te)\nacuracia = accuracy_score(y_te, prev)\nprint(f"Acurácia: {acuracia * 100:.1f}%")`,
+  test:`from sklearn.metrics import accuracy_score\nassert abs(acuracia - accuracy_score(y_te, prev)) < 1e-9, 'acuracia = accuracy_score(y_te, prev)'\nassert "Acurácia:" in __out__ and "%" in __out__, 'Mostre no formato: Acurácia: 100.0%'`,
+  hint:`acuracia = accuracy_score(y_te, prev); print(f"Acurácia: {acuracia * 100:.1f}%")` },
+{ id:'ia-14', mod:'i4', t:'KNN (vizinhos mais próximos)',
+  lesson:`<p>O <b>KNN</b> classifica um exemplo olhando os <i>k</i> exemplos mais parecidos do treino e vendo qual classe é maioria.</p><pre>from sklearn.neighbors import KNeighborsClassifier\nknn = KNeighborsClassifier(n_neighbors=5)</pre>`,
+  task:`No conjunto <b>wine</b> (vinhos), treine um <code>knn</code> com <b>5 vizinhos</b> e guarde a acurácia no teste em <code>acc_knn</code>.`,
+  start:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\n`,
+  sol:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import accuracy_score\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\nknn = KNeighborsClassifier(n_neighbors=5)\nknn.fit(X_tr, y_tr)\nacc_knn = accuracy_score(y_te, knn.predict(X_te))\nprint(f"{acc_knn:.3f}")`,
+  test:`from sklearn.neighbors import KNeighborsClassifier\nassert isinstance(knn, KNeighborsClassifier) and knn.n_neighbors == 5, 'knn = KNeighborsClassifier(n_neighbors=5)'\nfrom sklearn.metrics import accuracy_score\nassert abs(acc_knn - accuracy_score(y_te, knn.predict(X_te))) < 1e-9, 'acc_knn = accuracy_score(y_te, knn.predict(X_te))'`,
+  hint:`knn.fit(X_tr, y_tr); acc_knn = accuracy_score(y_te, knn.predict(X_te))` },
+{ id:'ia-15', mod:'i4', t:'Matriz de confusão',
+  lesson:`<p>A <b>matriz de confusão</b> mostra onde o modelo acerta e onde confunde: as linhas são a classe real e as colunas a prevista. A diagonal são os acertos.</p><pre>from sklearn.metrics import confusion_matrix\nconfusion_matrix(y_te, prev)</pre>`,
+  task:`Calcule a <code>matriz</code> de confusão do KNN no wine e guarde em <code>acertos</code> o total de acertos (a soma da diagonal: <code>matriz.trace()</code>).`,
+  start:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import confusion_matrix\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\nprev = KNeighborsClassifier(n_neighbors=5).fit(X_tr, y_tr).predict(X_te)\n`,
+  sol:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.metrics import confusion_matrix\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\nprev = KNeighborsClassifier(n_neighbors=5).fit(X_tr, y_tr).predict(X_te)\nmatriz = confusion_matrix(y_te, prev)\nacertos = matriz.trace()\nprint(matriz)\nprint("Acertos:", acertos)`,
+  test:`from sklearn.metrics import confusion_matrix\nimport numpy as np\nassert np.array_equal(matriz, confusion_matrix(y_te, prev)), 'matriz = confusion_matrix(y_te, prev)'\nassert acertos == int((prev == y_te).sum()), 'acertos = matriz.trace()'`,
+  hint:`matriz = confusion_matrix(y_te, prev); acertos = matriz.trace()` },
+
+/* ---------- 5. Melhorando modelos ---------- */
+{ id:'ia-16', mod:'i5', t:'Colocando na mesma escala',
+  lesson:`<p>Algumas features vão de 0 a 1, outras de 0 a 1000 — isso atrapalha modelos como o KNN. O <code>StandardScaler</code> deixa cada coluna com média 0 e desvio 1.</p><pre>from sklearn.preprocessing import StandardScaler\nsc = StandardScaler()\nX_tr_s = sc.fit_transform(X_tr)   # aprende a escala no TREINO\nX_te_s = sc.transform(X_te)       # só aplica no teste</pre>`,
+  task:`Padronize o wine e treine de novo o KNN (5 vizinhos). Guarde a nova acurácia em <code>acc_escala</code> — ela deve ficar <b>bem maior</b> que sem escala.`,
+  start:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import accuracy_score\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\n`,
+  sol:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import accuracy_score\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\nsc = StandardScaler()\nX_tr_s = sc.fit_transform(X_tr)\nX_te_s = sc.transform(X_te)\nknn = KNeighborsClassifier(n_neighbors=5).fit(X_tr_s, y_tr)\nacc_escala = accuracy_score(y_te, knn.predict(X_te_s))\nprint(f"{acc_escala:.3f}")`,
+  test:`assert acc_escala > 0.9, f'Com a escala certa a acurácia passa de 0.9 (deu {acc_escala:.3f}). Use fit_transform no treino e transform no teste.'`,
+  hint:`sc.fit_transform(X_tr) e sc.transform(X_te), depois treine o KNN com os dados padronizados.` },
+{ id:'ia-17', mod:'i5', t:'Pipeline',
+  lesson:`<p>Um <b>Pipeline</b> junta as etapas (escala + modelo) num objeto só — evita esquecer passos e erros de vazamento de dados.</p><pre>from sklearn.pipeline import make_pipeline\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier())\npipe.fit(X_tr, y_tr)</pre>`,
+  task:`Crie <code>pipe</code> com <code>StandardScaler</code> + <code>LogisticRegression(max_iter=1000)</code>, treine no wine e guarde a acurácia em <code>acc_pipe</code> (use <code>pipe.score(X_te, y_te)</code>).`,
+  start:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\n`,
+  sol:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\npipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\npipe.fit(X_tr, y_tr)\nacc_pipe = pipe.score(X_te, y_te)\nprint(f"{acc_pipe:.3f}")`,
+  test:`from sklearn.pipeline import Pipeline\nassert isinstance(pipe, Pipeline), 'pipe deve ser criado com make_pipeline(...)'\nassert len(pipe.steps) == 2, 'O pipeline deve ter 2 etapas: StandardScaler e LogisticRegression'\nassert acc_pipe > 0.9, 'acc_pipe = pipe.score(X_te, y_te)'`,
+  hint:`pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))` },
+{ id:'ia-18', mod:'i5', t:'Validação cruzada',
+  lesson:`<p>Um único corte treino/teste pode dar sorte ou azar. A <b>validação cruzada</b> divide os dados em <i>k</i> partes e testa <i>k</i> vezes, cada vez numa parte diferente.</p><pre>from sklearn.model_selection import cross_val_score\nnotas = cross_val_score(modelo, X, y, cv=5)</pre>`,
+  task:`Faça validação cruzada com <b>5 partes</b> do <code>pipe</code> em todo o wine. Guarde as notas em <code>notas</code> e a média em <code>media_cv</code>.`,
+  start:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_wine(return_X_y=True)\npipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\n`,
+  sol:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_wine(return_X_y=True)\npipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nnotas = cross_val_score(pipe, X, y, cv=5)\nmedia_cv = notas.mean()\nprint(notas.round(3), round(media_cv, 3))`,
+  test:`assert len(notas) == 5, 'notas deve ter 5 valores (cv=5)'\nassert abs(media_cv - notas.mean()) < 1e-9, 'media_cv = notas.mean()'`,
+  hint:`notas = cross_val_score(pipe, X, y, cv=5); media_cv = notas.mean()` },
+{ id:'ia-19', mod:'i5', t:'Overfitting',
+  lesson:`<p><b>Overfitting</b> é quando o modelo "decora" o treino e vai mal em dados novos. Sinal: nota de treino muito maior que a de teste. Limitar a complexidade (ex.: <code>max_depth</code> da árvore) ajuda.</p>`,
+  task:`No conjunto <b>breast_cancer</b>, treine <code>arvore_livre</code> (sem limite) e <code>arvore_curta</code> (<code>max_depth=3</code>), ambas com <code>random_state=42</code>. Guarde as notas de treino e teste: <code>treino_livre, teste_livre, treino_curta, teste_curta</code>.`,
+  start:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\n`,
+  sol:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42)\narvore_livre = DecisionTreeClassifier(random_state=42).fit(X_tr, y_tr)\narvore_curta = DecisionTreeClassifier(max_depth=3, random_state=42).fit(X_tr, y_tr)\ntreino_livre, teste_livre = arvore_livre.score(X_tr, y_tr), arvore_livre.score(X_te, y_te)\ntreino_curta, teste_curta = arvore_curta.score(X_tr, y_tr), arvore_curta.score(X_te, y_te)\nprint(f"Livre: treino {treino_livre:.3f} / teste {teste_livre:.3f}")\nprint(f"Curta: treino {treino_curta:.3f} / teste {teste_curta:.3f}")`,
+  test:`assert treino_livre == 1.0, 'A árvore livre "decora" o treino (nota 1.0)'\nassert arvore_curta.get_depth() <= 3, 'arvore_curta deve ter max_depth=3'\nassert abs(teste_curta - arvore_curta.score(X_te, y_te)) < 1e-9 and abs(teste_livre - arvore_livre.score(X_te, y_te)) < 1e-9, 'Use .score(X_te, y_te) para as notas de teste'`,
+  hint:`DecisionTreeClassifier(max_depth=3, random_state=42) e .score(X_tr, y_tr) / .score(X_te, y_te)` },
+
+/* ---------- 6. Não supervisionado ---------- */
+{ id:'ia-20', mod:'i6', t:'Agrupando com KMeans',
+  lesson:`<p>No aprendizado <b>não supervisionado</b> não existe y: o modelo encontra grupos sozinho. O <b>KMeans</b> separa os dados em <i>k</i> grupos parecidos (útil para segmentar clientes).</p><pre>from sklearn.cluster import KMeans\nkm = KMeans(n_clusters=3, n_init=10, random_state=42)\ngrupos = km.fit_predict(X)</pre>`,
+  task:`Agrupe as flores do Iris (só o X) em <b>3 grupos</b> com KMeans (<code>n_init=10, random_state=42</code>). Guarde os grupos em <code>grupos</code> e quantas flores ficaram em cada grupo em <code>tamanhos</code> (use <code>np.bincount(grupos)</code>).`,
+  start:`import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.cluster import KMeans\nX, _ = load_iris(return_X_y=True)\n`,
+  sol:`import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.cluster import KMeans\nX, _ = load_iris(return_X_y=True)\nkm = KMeans(n_clusters=3, n_init=10, random_state=42)\ngrupos = km.fit_predict(X)\ntamanhos = np.bincount(grupos)\nprint(tamanhos)`,
+  test:`import numpy as np\nassert len(grupos) == 150 and len(set(grupos)) == 3, 'grupos deve ter 150 valores em 3 grupos'\nassert sorted(tamanhos.tolist()) == sorted(np.bincount(grupos).tolist()) and tamanhos.sum() == 150, 'tamanhos = np.bincount(grupos)'`,
+  hint:`grupos = km.fit_predict(X); tamanhos = np.bincount(grupos)` },
+{ id:'ia-21', mod:'i6', t:'Reduzindo dimensões com PCA',
+  lesson:`<p>O <b>PCA</b> resume muitas colunas em poucas, mantendo o máximo de informação — ótimo para visualizar dados em 2D. <code>explained_variance_ratio_</code> diz quanto de informação cada componente guarda.</p>`,
+  task:`Reduza o wine (padronizado) para <b>2 componentes</b> com PCA. Guarde o resultado em <code>X2</code> e em <code>info</code> a soma da variância explicada.`,
+  start:`from sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nX, y = load_wine(return_X_y=True)\nX_s = StandardScaler().fit_transform(X)\n`,
+  sol:`from sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nX, y = load_wine(return_X_y=True)\nX_s = StandardScaler().fit_transform(X)\npca = PCA(n_components=2)\nX2 = pca.fit_transform(X_s)\ninfo = pca.explained_variance_ratio_.sum()\nprint(X2.shape, f"{info:.1%} da informação")`,
+  test:`assert X2.shape == (178, 2), 'X2 deve ter 178 linhas e 2 colunas'\nassert 0.5 < info < 0.6, f'info deve ser a soma de explained_variance_ratio_ (~0.55); deu {info:.3f}'`,
+  hint:`pca = PCA(n_components=2); X2 = pca.fit_transform(X_s); info = pca.explained_variance_ratio_.sum()` },
+
+/* ---------- 7. Projeto final ---------- */
+{ id:'ia-22', mod:'i7', t:'Detector de câncer de mama',
+  lesson:`<p>Hora de juntar tudo! O conjunto <b>breast_cancer</b> tem 569 exames com 30 medidas cada, e se o tumor é maligno (0) ou benigno (1). Você vai montar o fluxo completo: separar, padronizar, treinar, avaliar.</p>`,
+  task:`Monte um <code>modelo</code> (pode ser um pipeline com o algoritmo que quiser) que alcance <b>acurácia de pelo menos 95%</b> no teste. Guarde a acurácia em <code>acuracia</code> e mostre-a.`,
+  start:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\n\n# monte seu modelo aqui\n`,
+  sol:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\nmodelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nmodelo.fit(X_tr, y_tr)\nacuracia = modelo.score(X_te, y_te)\nprint(f"Acurácia: {acuracia:.1%}")`,
+  test:`assert abs(acuracia - modelo.score(X_te, y_te)) < 1e-9, 'acuracia deve ser medida no teste: modelo.score(X_te, y_te)'\nassert acuracia >= 0.95, f'A acurácia foi {acuracia:.1%}; tente padronizar os dados ou outro algoritmo para chegar a 95%'`,
+  hint:`Um pipeline com StandardScaler + LogisticRegression(max_iter=1000) costuma passar de 95%.` },
+{ id:'ia-23', mod:'i7', t:'Fazendo uma previsão nova',
+  lesson:`<p>Depois de treinado, o modelo serve para prever casos novos. <code>predict_proba</code> mostra a <b>confiança</b> da previsão (probabilidade de cada classe).</p>`,
+  task:`Usando o primeiro exame do conjunto de teste (<code>X_te[:1]</code>), guarde em <code>classe</code> a previsão do modelo (0 ou 1) e em <code>confianca</code> a maior probabilidade de <code>predict_proba</code>.`,
+  start:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\nmodelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X_tr, y_tr)\n`,
+  sol:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)\nmodelo = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X_tr, y_tr)\nclasse = modelo.predict(X_te[:1])[0]\nconfianca = modelo.predict_proba(X_te[:1]).max()\nprint("Benigno" if classe == 1 else "Maligno", f"({confianca:.1%} de confiança)")`,
+  test:`assert classe == modelo.predict(X_te[:1])[0], 'classe = modelo.predict(X_te[:1])[0]'\nassert abs(confianca - modelo.predict_proba(X_te[:1]).max()) < 1e-9, 'confianca = modelo.predict_proba(X_te[:1]).max()'`,
+  hint:`classe = modelo.predict(X_te[:1])[0]; confianca = modelo.predict_proba(X_te[:1]).max()` },
+];
+
+/* =====================================================================
+   EXERCÍCIOS — trilha, tela do exercício, corretor automático e progresso
+   ===================================================================== */
+const TRACKS = {
+  py:  { name:'Python', mods: PY_MODULES, ex: PY_EX, ext:'py' },
+  sql: { name:'SQL', mods: SQL_MODULES, ex: SQL_EX, ext:'sql' },
+  ia:  { name:'IA', mods: IA_MODULES, ex: IA_EX, ext:'ia' },
+};
+const TRK_LBL = { py:'PY', sql:'SQL', ia:'IA' };
+const EX_BY_ID = {}; for (const k in TRACKS) TRACKS[k].ex.forEach((e, i) => { e.track = k; e.idx = i; EX_BY_ID[e.id] = e; });
+const PROG_KEY = 'codestudio:progress';
+let prog = (() => { try { return JSON.parse(lsGet0(PROG_KEY)) || {}; } catch { return {}; } })();
+prog.done = prog.done || {}; prog.code = prog.code || {}; prog.last = prog.last || {};
+let exTrack = prog.track || 'py';
+let curEx = null;
+const openMods = new Set();
+function saveProg(push=true){ try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch {} if (push) scheduleSync(); }
+const isDone = id => !!prog.done[id];
+function nextEx(track){ const list = TRACKS[track].ex; return list.find(e => !isDone(e.id)) || null; }
+function trackCount(track){ const list = TRACKS[track].ex; return [list.filter(e => isDone(e.id)).length, list.length]; }
+
+/* ---------- Banco de exercícios (loja.db sempre novo) ---------- */
+let exBytesCache = null;
+async function exDbBytes(){ await needSQL(); if (!exBytesCache) { const d = new SQL.Database(); d.exec(sampleSQL()); exBytesCache = d.export(); d.close(); } return exBytesCache; }
+
+/* ---------- Trilha (painel Aprender) ---------- */
+let learnTab = 'ex';
+function setLearnTab(t){ learnTab = t; $$('#learnSeg button').forEach(b => b.classList.toggle('on', b.dataset.lt === t)); $('#trilha').style.display = t === 'ex' ? '' : 'none'; $('#learnlist').style.display = t === 'ex' ? 'none' : ''; }
+$$('#learnSeg button').forEach(b => b.onclick = () => setLearnTab(b.dataset.lt));
+function renderTrail(){
+  const T = TRACKS[exTrack]; const [d, n] = trackCount(exTrack); const nx = nextEx(exTrack);
+  const pct = Math.round(d / n * 100);
+  const chip = k => { const [a, b] = trackCount(k); return `<button class="trk ${k === exTrack ? 'on' : ''}" data-trk="${k}"><span class="fbadge ${TRACKS[k].ext}">${TRK_LBL[k]}</span><span><b>${TRACKS[k].name}</b><small>${a}/${b}</small></span></button>`; };
+  if (!openMods.size && nx) openMods.add(nx.mod);
+  let h = `<div class="trks">${chip('py')}${chip('sql')}${chip('ia')}</div>
+  <div class="hero">
+    <div class="hero-top"><div><div class="hero-t">${T.name}: ${pct}% concluído</div><div class="hero-s">${d} de ${n} exercícios${d === n ? ' — trilha completa! 🎉' : ''}</div></div><div class="ring" style="--p:${pct}"><span>${pct}%</span></div></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${nx ? `<button class="btn full grad" id="contBtn">${d ? 'Continuar' : 'Começar'}: ${esc(nx.t)} →</button>` : `<button class="btn full sec2" id="contBtn">Revisar desde o início</button>`}
+  </div>`;
+  T.mods.forEach((m, mi) => {
+    const list = T.ex.filter(e => e.mod === m.id); const md = list.filter(e => isDone(e.id)).length; const open = openMods.has(m.id);
+    const st = md === list.length ? 'ok' : md ? 'mid' : '';
+    h += `<div class="mod ${open ? 'open' : ''}"><button class="mod-h" data-mod="${m.id}"><span class="mod-n ${st}">${md === list.length ? '✓' : mi + 1}</span><span class="mod-t"><b>${esc(m.t)}</b><small>${esc(m.d)} · ${md}/${list.length}</small></span><span class="exp ${open ? 'open' : ''}">${IC.chevR}</span></button>`;
+    if (open) h += `<div class="mod-b">` + list.map(e => { const dn = isDone(e.id); const nxt = nx && nx.id === e.id;
+      return `<button class="exrow ${dn ? 'done' : ''} ${nxt ? 'next' : ''}" data-ex="${e.id}"><span class="exst">${dn ? '✓' : nxt ? '▶' : ''}</span><span class="nm">${esc(e.t)}</span>${nxt ? '<span class="tag">próximo</span>' : ''}</button>`; }).join('') + `</div>`;
+    h += `</div>`;
+  });
+  $('#trilha').innerHTML = h;
+}
+$('#trilha').addEventListener('click', e => {
+  const t = e.target.closest('[data-trk]'); if (t) { exTrack = t.dataset.trk; prog.track = exTrack; saveProg(false); openMods.clear(); renderTrail(); return; }
+  const m = e.target.closest('[data-mod]'); if (m) { const id = m.dataset.mod; openMods.has(id) ? openMods.delete(id) : openMods.add(id); renderTrail(); return; }
+  const x = e.target.closest('[data-ex]'); if (x) { openEx(x.dataset.ex); return; }
+  if (e.target.closest('#contBtn')) { const nx = nextEx(exTrack) || TRACKS[exTrack].ex[0]; openEx(nx.id); }
+});
+
+/* ---------- Editor do exercício ---------- */
+const exCM = CodeMirror(document.getElementById('exEditor'), {
+  value: '', theme: 'vsdark', lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
+  matchBrackets: true, autoCloseBrackets: true, lineWrapping: true, viewportMargin: Infinity,
+  inputStyle: isTouch ? 'contenteditable' : 'textarea', spellcheck: false, autocorrect: false, autocapitalize: false,
+  extraKeys: { 'Ctrl-Enter': () => exCheck(), 'Cmd-Enter': () => exCheck(), 'Tab': c => c.somethingSelected() ? c.execCommand('indentMore') : c.replaceSelection(' '.repeat(4 - (c.getCursor().ch % 4))), 'Shift-Tab': 'indentLess', 'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment' },
+});
+exCM.on('focus', () => { activeCM = exCM; body.classList.add('edfocus'); });
+exCM.on('blur', () => { setTimeout(() => { if (!exCM.hasFocus() && !cm.hasFocus()) body.classList.remove('edfocus'); }, 120); });
+let exSaveT;
+exCM.on('changes', () => { if (!curEx) return; clearTimeout(exSaveT); exSaveT = setTimeout(() => { prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; saveProg(); }, 800); });
+
+function exModInfo(e){ const T = TRACKS[e.track]; const mi = T.mods.findIndex(m => m.id === e.mod); const inMod = T.ex.filter(x => x.mod === e.mod); return { T, mi, m: T.mods[mi], pos: inMod.indexOf(e) + 1, tot: inMod.length }; }
+function openEx(id){
+  const e = EX_BY_ID[id]; if (!e) return;
+  if (curEx && curEx.id !== id) { clearTimeout(exSaveT); prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; }
+  curEx = e; exTrack = e.track; prog.track = e.track; prog.last[e.track] = id; saveProg(false);
+  const { T, mi, m, pos, tot } = exModInfo(e);
+  $('#exMod').textContent = `${T.name} · Módulo ${mi + 1}: ${m.t}`;
+  $('#exTitle').innerHTML = `${esc(e.t)} <small>${pos}/${tot}</small>${isDone(e.id) ? ' <span class="okpill">✓ feito</span>' : ''}`;
+  $('#exLesson').innerHTML = e.lesson;
+  $('#exTask').innerHTML = `<div class="lbl">✏️ Sua tarefa</div><div>${e.task}</div>${e.track === 'sql' ? SCHEMA_HTML : ''}${e.inputs && e.inputs.length ? `<div class="inp">Respostas que o teste vai digitar no <code>input()</code>: ${e.inputs.map(x => `<code>${esc(x)}</code>`).join(', ')}</div>` : ''}`;
+  const saved = prog.code[id];
+  exCM.setOption('mode', e.track === 'sql' ? 'text/x-sqlite' : 'python');
+  exCM.getWrapperElement().classList.toggle('py', e.track !== 'sql');
+  exCM.setValue(saved ? saved.c : (e.start || ''));
+  exCM.clearHistory();
+  $('#exFeedback').innerHTML = '';
+  $('#exPrev').disabled = e.idx === 0; $('#exNext').disabled = e.idx === T.ex.length - 1;
+  appEl.classList.add('ex-open');
+  if (!isDesk()) { view = 'ex'; applyView(); } else applyView();
+  $('#exBody').scrollTop = 0;
+  setTimeout(() => { exCM.refresh(); exCM.setCursor(exCM.lineCount(), 0); }, 30);
+  if (e.track !== 'sql') schedulePyPreload();
+}
+function closeEx(){
+  if (curEx) { clearTimeout(exSaveT); prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; saveProg(); }
+  appEl.classList.remove('ex-open');
+  if (!isDesk()) { view = 'learn'; sideView = 'learn'; }
+  setLearnTab('ex'); renderTrail(); applyView();
+}
+$('#exBack').onclick = closeEx;
+$('#exPrev').onclick = () => { const T = TRACKS[curEx.track]; if (curEx.idx > 0) openEx(T.ex[curEx.idx - 1].id); };
+$('#exNext').onclick = () => { const T = TRACKS[curEx.track]; if (curEx.idx < T.ex.length - 1) openEx(T.ex[curEx.idx + 1].id); };
+$('#exHint').onclick = () => { if (!curEx) return; $('#exFeedback').innerHTML = `<div class="fb hint"><div class="fb-t">💡 Dica</div><div>${esc(curEx.hint || 'Releia a lição acima com calma.')}</div></div>`; scrollFb(); };
+$('#exSol').onclick = async () => {
+  if (!curEx) return;
+  if (!await confirmBox('Ver a solução?', 'Tente mais um pouco antes — errar faz parte do aprendizado! Se quiser mesmo, mostro a resposta.', 'Mostrar solução', false)) return;
+  $('#exFeedback').innerHTML = `<div class="fb sol"><div class="fb-t">🔑 Solução</div><pre>${esc(curEx.sol)}</pre><button class="btn sec2" id="useSol">Usar esta solução no editor</button></div>`;
+  $('#useSol').onclick = () => { exCM.setValue(curEx.sol); exCM.focus(); };
+  scrollFb();
+};
+$('#exReset').onclick = async () => { if (!curEx) return; if (!await confirmBox('Recomeçar este exercício?', 'O código volta ao início (você pode desfazer).', 'Recomeçar', false)) return; exCM.setValue(curEx.start || ''); };
+$('#exCheckBtn').onclick = () => exCheck();
+function scrollFb(){ setTimeout(() => { const f = $('#exFeedback'); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50); }
+
+/* ---------- Corretor ---------- */
+let exChecking = false;
+async function exCheck(){
+  if (!curEx || exChecking) return;
+  const e = curEx; const code = exCM.getValue();
+  if (!code.trim() || code.trim() === (e.start || '').trim()) { $('#exFeedback').innerHTML = `<div class="fb bad"><div class="fb-t">Escreva seu código primeiro ✍️</div><div>Complete o editor acima e toque em <b>Verificar</b>.</div></div>`; scrollFb(); return; }
+  exChecking = true; const btn = $('#exCheckBtn'); btn.classList.add('busy'); btn.querySelector('span').textContent = 'Verificando…';
+  if (isTouch) { try { exCM.getInputField().blur(); } catch {} }
+  if (e.track !== 'sql' && !py) $('#exFeedback').innerHTML = `<div class="fb wait"><div class="fb-t">⏳ Preparando o Python…</div><div>Na primeira vez leva alguns segundos.</div></div>`;
+  let res;
+  try { res = e.track === 'sql' ? await checkSQL(e, code) : await checkPy(e, code); }
+  catch (err) { res = { ok:false, msg: 'Erro inesperado: ' + (err.message || err) }; }
+  exChecking = false; btn.classList.remove('busy'); btn.querySelector('span').textContent = 'Verificar';
+  showVerdict(e, res);
+}
+function showVerdict(e, res){
+  let h = '';
+  if (res.ok) {
+    const first = !isDone(e.id);
+    prog.done[e.id] = prog.done[e.id] || Date.now(); prog.code[e.id] = { c: exCM.getValue(), t: Date.now() }; saveProg();
+    const T = TRACKS[e.track]; const nx = T.ex[e.idx + 1];
+    const modDone = T.ex.filter(x => x.mod === e.mod).every(x => isDone(x.id));
+    const praise = ['Mandou bem!', 'Perfeito!', 'Isso aí!', 'Arrasou!', 'Excelente!', 'Correto!'][Math.floor(Math.random() * 6)];
+    h += `<div class="fb good"><div class="fb-t">✓ ${praise}</div>${first && modDone ? `<div>🏅 Você concluiu o módulo <b>${esc(exModInfo(e).m.t)}</b>!</div>` : ''}${res.out ? `<div class="fb-sub">Saída do seu programa:</div><pre class="out">${esc(res.out)}</pre>` : ''}${res.table ? `<div class="fb-sub">Seu resultado:</div><div class="rwrap">${tableHTML(res.table.cols, res.table.rows, 50)}</div>` : ''}
+      ${nx ? `<button class="btn full grad" id="goNext">Próximo: ${esc(nx.t)} →</button>` : `<button class="btn full grad" id="goNext">Trilha de ${T.name} concluída! 🎉 Voltar</button>`}</div>`;
+    $('#exFeedback').innerHTML = h;
+    $('#exTitle').innerHTML = $('#exTitle').innerHTML.replace(/ <span class="okpill">.*$/, '') + ' <span class="okpill">✓ feito</span>';
+    $('#goNext').onclick = () => nx ? openEx(nx.id) : closeEx();
+    burst();
+    renderTrail();
+  } else {
+    h += `<div class="fb bad"><div class="fb-t">✗ Ainda não</div><div class="fb-msg">${esc(res.msg || 'O resultado não é o esperado.')}</div>`;
+    if (res.err) h += `<div class="fb-sub">Erro:</div><pre class="err">${esc(res.err)}</pre>`;
+    if (res.out) h += `<div class="fb-sub">Saída do seu programa:</div><pre class="out">${esc(res.out)}</pre>`;
+    if (res.table) h += `<div class="fb-sub">Seu resultado (${res.table.rows.length} linha${res.table.rows.length === 1 ? '' : 's'}):</div><div class="rwrap">${tableHTML(res.table.cols, res.table.rows, 50)}</div>`;
+    if (res.expected) h += `<details class="fb-exp"><summary>Ver como deveria ficar (${res.expected.rows.length} linha${res.expected.rows.length === 1 ? '' : 's'})</summary><div class="rwrap">${tableHTML(res.expected.cols, res.expected.rows, 50)}</div></details>`;
+    h += `<div class="fb-acts"><button class="chipbtn" id="fbHint">💡 Ver dica</button></div></div>`;
+    $('#exFeedback').innerHTML = h;
+    $('#fbHint').onclick = () => { const d = document.createElement('div'); d.className = 'fb hint'; d.innerHTML = `<div class="fb-t">💡 Dica</div><div>${esc(e.hint || '')}</div>`; $('#fbHint').replaceWith(d); };
+  }
+  scrollFb();
+}
+function burst(){
+  const box = $('#exFeedback .fb.good'); if (!box) return;
+  for (let i = 0; i < 18; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.setProperty('--x', (Math.random() * 2 - 1) * 140 + 'px'); s.style.setProperty('--y', -(40 + Math.random() * 110) + 'px'); s.style.left = (20 + Math.random() * 60) + '%'; s.style.background = ['#a855f7', '#ec4899', '#f472b6', '#c084fc', '#7ee787'][i % 5]; box.appendChild(s); setTimeout(() => s.remove(), 1100); }
+}
+
+/* SQL: roda a sua consulta e a solução num banco novo e compara */
+function runOnFresh(bytes, sql, verify){
+  const db = new SQL.Database(bytes);
+  try {
+    const blocks = [];
+    for (const st of db.iterateStatements(sql)) { const cols = st.getColumnNames(); const rows = []; while (st.step()) rows.push(st.get()); if (cols.length) blocks.push({ cols, rows }); }
+    let ver = null; if (verify) { const r = db.exec(verify)[0]; ver = r ? { cols: r.columns, rows: r.values } : { cols: [], rows: [] }; }
+    return { blocks, ver };
+  } finally { db.close(); }
+}
+const normVal = v => (typeof v === 'number') ? Math.round(v * 1e6) / 1e6 : (v === null || v === undefined ? null : String(v));
+const rowKey = r => JSON.stringify(r.map(normVal));
+function compareTables(u, s, ordered, names){
+  if (!u) return 'Sua consulta não retornou nenhuma tabela. Lembre de usar SELECT.';
+  if (u.cols.length !== s.cols.length) return `Sua consulta tem ${u.cols.length} coluna${u.cols.length === 1 ? '' : 's'}; o esperado são ${s.cols.length} (${s.cols.join(', ')}).`;
+  if (names) { const a = u.cols.map(c => c.toLowerCase()), b = s.cols.map(c => c.toLowerCase()); const miss = b.filter((c, i) => a[i] !== c); if (miss.length) return `Os nomes das colunas devem ser: ${s.cols.join(', ')}. Use AS para dar o apelido.`; }
+  if (u.rows.length !== s.rows.length) return `Sua consulta retornou ${u.rows.length} linha${u.rows.length === 1 ? '' : 's'}; o esperado são ${s.rows.length}. Confira o filtro (WHERE/HAVING/JOIN).`;
+  const ku = u.rows.map(rowKey), ks = s.rows.map(rowKey);
+  if (ordered) { if (ku.every((k, i) => k === ks[i])) return null; if ([...ku].sort().join('|') === [...ks].sort().join('|')) return 'Os dados estão certos, mas a ordem não. Confira o ORDER BY (ASC/DESC).'; }
+  else if ([...ku].sort().join('|') === [...ks].sort().join('|')) return null;
+  const bad = ku.findIndex(k => !ks.includes(k));
+  return `Os valores não batem${bad >= 0 ? ` (veja a linha ${bad + 1} do seu resultado)` : ''}. Confira as colunas e os cálculos.`;
+}
+async function checkSQL(e, code){
+  const bytes = await exDbBytes();
+  let u; try { u = runOnFresh(bytes, code, e.verify); } catch (err) { return { ok:false, msg:'Sua consulta tem um erro de SQL:', err: err.message }; }
+  const s = runOnFresh(bytes, e.sol, e.verify);
+  if (e.verify) {
+    const err = compareTables(u.ver, s.ver, true, false);
+    return err ? { ok:false, msg: 'O banco não ficou como esperado: ' + err.replace('Sua consulta', 'A conferência'), table: u.ver, expected: s.ver } : { ok:true, table: u.blocks[u.blocks.length - 1] };
+  }
+  const ut = u.blocks[u.blocks.length - 1], stt = s.blocks[s.blocks.length - 1];
+  const ordered = e.ordered || /order\s+by/i.test(e.sol.replace(/OVER\s*\([^)]*\)/gi, ''));
+  const err = compareTables(ut, stt, ordered, e.names);
+  return err ? { ok:false, msg: err, table: ut, expected: stt } : { ok:true, table: ut };
+}
+
+/* Python: executa seu código com as respostas do input() e roda os testes */
+async function checkPy(e, code){
+  const p = await getPy(); await needSQL();
+  p.FS.writeFile(`${HOME}/loja.db`, await exDbBytes());
+  try { p.FS.chdir(HOME); } catch {}
+  const all = code + '\n' + (e.test || '');
+  try {
+    if (/\b(sqlite3|pandas|read_sql)\b/.test(all)) await p.loadPackage('sqlite3', { messageCallback: () => {} });
+    if (/as_frame|get_dummies/.test(all)) await p.loadPackage('pandas', { messageCallback: () => {} });
+    await p.loadPackagesFromImports(all, { messageCallback: () => {}, errorCallback: () => {} });
+  } catch {}
+  if (/matplotlib/.test(code)) { try { p.globals.get('__cs_patch_mpl')(); } catch {} }
+  const inputs = p.toPy(e.inputs || []);
+  const r = JSON.parse(p.globals.get('__cs_check')(code, e.test || '', inputs, 'exercicio.py'));
+  inputs.destroy();
+  try { p.globals.get('__cs_flush_figs')(); } catch {}
+  if (r.err) return { ok:false, msg:'Seu código deu erro ao rodar:', err: r.err, out: r.out };
+  if (r.fail) return { ok:false, msg: r.fail, out: r.out };
+  return { ok:true, out: r.out };
+}
+const EX_PRELUDE = `
+def __cs_check(user_code, test_code, inputs, fname):
+    import io, json, contextlib, traceback, builtins
+    out = io.StringIO()
+    it = iter(list(inputs))
+    def fake_input(prompt=''):
+        out.write(str(prompt))
+        try:
+            v = next(it)
+        except StopIteration:
+            raise EOFError('o programa pediu mais input() do que o exercício fornece')
+        out.write(str(v) + '\\n')
+        return str(v)
+    ns = {'__name__': '__main__', 'input': fake_input, '__src__': user_code}
+    ns['display'] = lambda *objs: print(*objs)
+    res = {'out': '', 'err': '', 'fail': ''}
+    try:
+        with contextlib.redirect_stdout(out):
+            exec(compile(user_code, fname, 'exec'), ns)
+    except SyntaxError as e:
+        res['out'] = out.getvalue()
+        res['err'] = f"Linha {e.lineno}: {type(e).__name__}: {e.msg}"
+        return json.dumps(res)
+    except BaseException as e:
+        res['out'] = out.getvalue()
+        tb = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == fname]
+        res['err'] = (f"Linha {tb[-1].lineno}: " if tb else '') + f"{type(e).__name__}: {e}"
+        return json.dumps(res)
+    res['out'] = out.getvalue()
+    ns['__out__'] = res['out']
+    ns['_n'] = lambda s: '\\n'.join(l.rstrip() for l in str(s).strip().splitlines())
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(compile(test_code, '<teste>', 'exec'), ns)
+    except AssertionError as e:
+        res['fail'] = str(e) or 'O resultado não é o esperado.'
+    except NameError as e:
+        nome = str(e).split("'")[1] if "'" in str(e) else str(e)
+        res['fail'] = f"Não encontrei '{nome}'. Você criou com esse nome exato (maiúsculas e minúsculas contam)?"
+    except Exception as e:
+        res['fail'] = f"{type(e).__name__}: {e}"
+    return json.dumps(res)
+`;
+
+/* ---------- Sincronização do progresso (progresso.json no GitHub) ---------- */
+const PROG_PATH = 'progresso.json';
+function mergeProg(a, b){
+  const m = { done: { ...(a.done || {}) }, code: { ...(a.code || {}) }, last: { ...(b.last || {}), ...(a.last || {}) }, track: a.track || b.track };
+  for (const [k, v] of Object.entries(b.done || {})) m.done[k] = m.done[k] ? Math.min(m.done[k], v) : v;
+  for (const [k, v] of Object.entries(b.code || {})) if (!m.code[k] || (v && v.t > m.code[k].t)) m.code[k] = v;
+  return m;
+}
+async function syncProgress(remote){
+  const rs = remote.get(PROG_PATH); remote.delete(PROG_PATH);
+  let merged = prog;
+  if (rs && rs !== ghBase[PROG_PATH]) { try { merged = mergeProg(prog, JSON.parse(dec8(await getBlob(rs)))); } catch {} }
+  const bytes = enc8(JSON.stringify(merged)); const ls = await gitSha(bytes);
+  if (ls !== rs) ghBase[PROG_PATH] = await putFile(PROG_PATH, bytes, rs || null, 'Atualiza progresso dos exercícios');
+  else ghBase[PROG_PATH] = rs;
+  if (merged !== prog) { prog = merged; try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch {} if ($('#trilha')) renderTrail(); }
+}
+
 /* ---------------- Início ---------------- */
 (async () => {
   setAppHeight();
   await loadLocal();
   renderLearn(); renderAll();
   if (state.active) openFile(state.active, {silent:true, stay:true}); else showEditor(false);
+  renderTrail(); setLearnTab('ex');
   applyView(); setPtab('term');
   termLine('Luna Studio — Python 3.12 + SQLite', 'info');
   termLine('Toque em ▶ Executar para rodar o arquivo aberto. Aqui embaixo você também pode digitar comandos.', 'dim');
