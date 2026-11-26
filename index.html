@@ -691,7 +691,17 @@ body.touch.edfocus #editbar.enabled + #keybar{border-top:0}
 .exed .CodeMirror-scroll{min-height:150px;padding-bottom:20px}
 .exacts{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .exacts .btn{height:46px}
-#exCheckBtn{flex:1;min-width:150px;font-size:16px}
+#exCheckBtn,#exRunBtn{flex:1;min-width:140px;font-size:16px}
+@media (max-width:440px){ #exCheckBtn svg{display:none} #exCheckBtn,#exRunBtn{font-size:15px;padding:0 10px} }
+#exCheckBtn,#exRunBtn{white-space:nowrap}
+.btn.runx{background:transparent;color:#e9d5ff;border:2px solid rgba(178,108,255,.6)}
+.btn.runx:active{background:var(--accent-bg)}
+#exRunBtn.busy,#exCheckBtn.busy{opacity:.7}
+.exacts2{margin-top:-4px}
+.fb.run{background:#120f18;border:1px solid var(--line2)}
+.fb.run .fb-t{font-size:14px;color:var(--fg2);font-weight:700}
+.fb.run img{max-width:100%;background:#fff;border-radius:10px;margin:8px 0}
+.fb.run .html{overflow-x:auto}
 #exCheckBtn.busy{opacity:.7}
 .fb{position:relative;padding:14px;border-radius:14px;margin-bottom:10px;font-size:15px;line-height:1.55;overflow:hidden}
 .fb-t{font-weight:800;font-size:17px;margin-bottom:6px}
@@ -1007,7 +1017,10 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
           <div class="excard task" id="exTask"></div>
           <div class="exed"><div id="exEditor"></div></div>
           <div class="exacts">
-            <button class="btn grad" id="exCheckBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Verificar</span></button>
+            <button class="btn runx" id="exRunBtn" title="Executar sem corrigir (Ctrl+Enter)"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span>Executar</span></button>
+            <button class="btn grad" id="exCheckBtn" title="Enviar para correção (Ctrl+Shift+Enter)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Verificar resposta</span></button>
+          </div>
+          <div class="exacts exacts2">
             <button class="btn sec2" id="exHint">💡 Dica</button>
             <button class="btn sec2" id="exSol">🔑 Solução</button>
             <button class="ibtn" id="exReset" title="Recomeçar exercício"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></svg></button>
@@ -1891,7 +1904,7 @@ function clearErrLine(){ if (errMark !== null) { try { cm.removeLineClass(errMar
 function markErrLine(n){ clearErrLine(); if (n < 0 || n >= cm.lineCount()) return; errMark = cm.addLineClass(n, 'background', 'cm-errline'); }
 
 let activeCM = cm;
-const runActive = () => (activeCM === cm ? run() : exCheck());
+const runActive = () => (activeCM === cm ? run() : exRun());
 /* Barra de símbolos */
 const KEYS = [['⇥','tab','w'],['(','('],[')',')'],[':',':'],['=','='],['"','"'],["'","'"],['[','['],[']',']'],['{','{'],['}','}'],['_','_'],['.','.'],[',',','],['#','#'],['<','<'],['>','>'],['+','+'],['-','-'],['*','*'],['/','/'],[';',';'],['%','%'],['←','left','w'],['→','right','w'],['↑','up','w'],['↓','down','w']];
 $('#keybar').innerHTML = $('#exKeybar').innerHTML = KEYS.map(k => `<button class="${k[2]||''}" data-k="${esc(k[1])}">${esc(k[0])}</button>`).join('');
@@ -2298,7 +2311,8 @@ function termWrite(text, cls='out'){
   scrollTerm();
 }
 function termLine(text, cls='out'){ openLine = null; termWrite(text + '\n', cls); }
-function termNode(node){ openLine = null; $('#term').appendChild(node); scrollTerm(); }
+let exOutTarget = null;
+function termNode(node){ if (exOutTarget) { exOutTarget.appendChild(node); return; } openLine = null; $('#term').appendChild(node); scrollTerm(); }
 let scrollRaf; function scrollTerm(){ cancelAnimationFrame(scrollRaf); scrollRaf = requestAnimationFrame(() => { const b = $('#pb-term'); b.scrollTop = b.scrollHeight; }); }
 function flagOut(){ if (!isDesk() && view !== 'out') { const b = $('#outBadge'); b.textContent = '•'; b.classList.add('on'); } }
 
@@ -3695,7 +3709,7 @@ const exCM = CodeMirror(document.getElementById('exEditor'), {
   value: '', theme: 'vsdark', lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
   matchBrackets: true, autoCloseBrackets: true, lineWrapping: true, viewportMargin: Infinity,
   inputStyle: isTouch ? 'contenteditable' : 'textarea', spellcheck: false, autocorrect: false, autocapitalize: false,
-  extraKeys: { 'Ctrl-Enter': () => exCheck(), 'Cmd-Enter': () => exCheck(), 'Tab': c => c.somethingSelected() ? c.execCommand('indentMore') : c.replaceSelection(' '.repeat(4 - (c.getCursor().ch % 4))), 'Shift-Tab': 'indentLess', 'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment' },
+  extraKeys: { 'Ctrl-Enter': () => exRun(), 'Cmd-Enter': () => exRun(), 'Shift-Ctrl-Enter': () => exCheck(), 'Shift-Cmd-Enter': () => exCheck(), 'Tab': c => c.somethingSelected() ? c.execCommand('indentMore') : c.replaceSelection(' '.repeat(4 - (c.getCursor().ch % 4))), 'Shift-Tab': 'indentLess', 'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment' },
 });
 exCM.on('focus', () => { activeCM = exCM; body.classList.add('edfocus'); });
 exCM.on('blur', () => { setTimeout(() => { if (!exCM.hasFocus() && !cm.hasFocus()) body.classList.remove('edfocus'); }, 120); });
@@ -3746,19 +3760,76 @@ $('#exReset').onclick = async () => { if (!curEx) return; if (!await confirmBox(
 $('#exCheckBtn').onclick = () => exCheck();
 function scrollFb(){ setTimeout(() => { const f = $('#exFeedback'); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50); }
 
+
+/* ---------- Executar (sem corrigir) ---------- */
+let exRunning = false;
+async function exRun(){
+  if (!curEx || exRunning || exChecking) return;
+  const e = curEx; const code = exCM.getValue();
+  if (!code.trim()) { toast('Escreva algum código primeiro'); return; }
+  exRunning = true; const btn = $('#exRunBtn'); btn.classList.add('busy'); btn.querySelector('span').textContent = 'Executando…';
+  if (isTouch) { try { exCM.getInputField().blur(); } catch {} }
+  const fb = $('#exFeedback');
+  if (e.track !== 'sql' && !py) fb.innerHTML = `<div class="fb wait"><div class="fb-t">⏳ Preparando o Python…</div><div>Na primeira vez leva alguns segundos.</div></div>`;
+  const t0 = performance.now();
+  try {
+    if (e.track === 'sql') {
+      const bytes = await exDbBytes(); const db = new SQL.Database(bytes); let h = '';
+      try {
+        let n = 0;
+        for (const st of db.iterateStatements(code)) {
+          const q = st.getSQL().replace(/^(\s|--[^\n]*\n?|\/\*[\s\S]*?\*\/)+/, ''); const cols = st.getColumnNames(); const rows = []; while (st.step()) rows.push(st.get()); n++;
+          if (cols.length) h += `<div class="fb-sub">${esc(q.replace(/\s+/g, ' ').slice(0, 90))} — ${rows.length} linha${rows.length === 1 ? '' : 's'}</div><div class="rwrap">${tableHTML(cols, rows, 200)}</div>`;
+          else { const k = (q.match(/^\w+/) || [''])[0].toUpperCase(); const m = db.getRowsModified(); h += `<div class="fb-sub" style="color:var(--green)">✓ ${esc(k)}${/INSERT|UPDATE|DELETE/.test(k) ? ` — ${m} linha${m === 1 ? '' : 's'} afetada${m === 1 ? '' : 's'}` : ' executado'}</div>`; }
+        }
+        if (!n) h = '<div>Nenhuma instrução SQL para executar.</div>';
+        fb.innerHTML = `<div class="fb run"><div class="fb-t">▶ Resultado (não corrigido)</div>${h}<div class="fb-sub">Quando estiver satisfeita, toque em <b>Verificar resposta</b>.</div></div>`;
+      } catch (err) {
+        fb.innerHTML = `<div class="fb run"><div class="fb-t">▶ Resultado (não corrigido)</div>${h}<div class="fb-sub">Erro:</div><pre class="err">${esc(err.message)}</pre></div>`;
+      } finally { db.close(); }
+    } else {
+      const p = await getPy(); await needSQL();
+      p.FS.writeFile(`${HOME}/loja.db`, await exDbBytes()); try { p.FS.chdir(HOME); } catch {}
+      try {
+        if (/\b(sqlite3|pandas|read_sql)\b/.test(code)) await p.loadPackage('sqlite3', { messageCallback: () => {} });
+        if (/as_frame|get_dummies/.test(code)) await p.loadPackage('pandas', { messageCallback: () => {} });
+        await p.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} });
+      } catch {}
+      if (/matplotlib/.test(code)) { try { p.globals.get('__cs_patch_mpl')(); } catch {} }
+      const box = document.createElement('div'); box.className = 'fb run';
+      box.innerHTML = '<div class="fb-t">▶ Saída (não corrigida)</div>';
+      const inputs = p.toPy(e.inputs || []);
+      exOutTarget = box; let r;
+      try { r = JSON.parse(p.globals.get('__cs_check')(code, '', inputs, 'exercicio.py')); try { p.globals.get('__cs_flush_figs')(); } catch {} }
+      finally { exOutTarget = null; inputs.destroy(); }
+      const pre = document.createElement('div');
+      pre.innerHTML = (r.out ? `<pre class="out">${esc(r.out)}</pre>` : (r.err ? '' : '<div class="fb-sub">(o programa não mostrou nada — use print() para ver valores)</div>'))
+        + (r.err ? `<div class="fb-sub">Erro:</div><pre class="err">${esc(r.err)}</pre>` : '')
+        + `<div class="fb-sub">${((performance.now() - t0) / 1000).toFixed(2)} s · Quando estiver satisfeita, toque em <b>Verificar resposta</b>.</div>`;
+      box.insertBefore(pre, box.children[1] || null);
+      fb.innerHTML = ''; fb.appendChild(box);
+    }
+  } catch (err) {
+    fb.innerHTML = `<div class="fb run"><div class="fb-t">▶ Saída</div><pre class="err">${esc(err.message || err)}</pre></div>`;
+  }
+  exRunning = false; btn.classList.remove('busy'); btn.querySelector('span').textContent = 'Executar';
+  scrollFb();
+}
+$('#exRunBtn').onclick = () => exRun();
+
 /* ---------- Corretor ---------- */
 let exChecking = false;
 async function exCheck(){
   if (!curEx || exChecking) return;
   const e = curEx; const code = exCM.getValue();
-  if (!code.trim() || code.trim() === (e.start || '').trim()) { $('#exFeedback').innerHTML = `<div class="fb bad"><div class="fb-t">Escreva seu código primeiro ✍️</div><div>Complete o editor acima e toque em <b>Verificar</b>.</div></div>`; scrollFb(); return; }
+  if (!code.trim() || code.trim() === (e.start || '').trim()) { $('#exFeedback').innerHTML = `<div class="fb bad"><div class="fb-t">Escreva seu código primeiro ✍️</div><div>Complete o editor acima e toque em <b>Verificar resposta</b>.</div></div>`; scrollFb(); return; }
   exChecking = true; const btn = $('#exCheckBtn'); btn.classList.add('busy'); btn.querySelector('span').textContent = 'Verificando…';
   if (isTouch) { try { exCM.getInputField().blur(); } catch {} }
   if (e.track !== 'sql' && !py) $('#exFeedback').innerHTML = `<div class="fb wait"><div class="fb-t">⏳ Preparando o Python…</div><div>Na primeira vez leva alguns segundos.</div></div>`;
   let res;
   try { res = e.track === 'sql' ? await checkSQL(e, code) : await checkPy(e, code); }
   catch (err) { res = { ok:false, msg: 'Erro inesperado: ' + (err.message || err) }; }
-  exChecking = false; btn.classList.remove('busy'); btn.querySelector('span').textContent = 'Verificar';
+  exChecking = false; btn.classList.remove('busy'); btn.querySelector('span').textContent = 'Verificar resposta';
   showVerdict(e, res);
 }
 function showVerdict(e, res){
