@@ -767,6 +767,68 @@ body.touch.edfocus #exEditbar.enabled + #exKeybar{border-top:0}
 pre.rep{max-height:48vh;overflow:auto;background:#0f0c14;border-radius:10px;padding:12px;font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre-wrap;color:#e6e6e6;margin:0 0 6px}
 .fbadge.int{background:rgba(227,179,65,.14);color:var(--yellow)}
 
+
+/* ===== Estudo: Inglês e Concursos ===== */
+#app[data-view=study] #v-study{display:flex}
+#app[data-view=study] #topbar .t-code{display:none}
+.lseg button{font-size:12.5px;padding:0 2px}
+#v-study{background:var(--bg)}
+#stHead{flex:none;display:flex;align-items:center;gap:4px;padding:6px;border-bottom:1px solid var(--line)}
+#stSub{font-size:12px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stTitle{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stBody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.stwrap{max-width:820px;margin:0 auto;padding:12px 12px 48px}
+.hero.eng{background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(168,85,247,.14));border-color:rgba(96,165,250,.35)}
+.hero.conc{background:linear-gradient(135deg,rgba(227,179,65,.16),rgba(236,72,153,.12));border-color:rgba(227,179,65,.35)}
+.slow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px;cursor:pointer}
+.stcard{display:flex;align-items:center;gap:12px;width:calc(100% - 12px);margin:0 6px 8px;padding:12px;border-radius:14px;background:var(--surface);text-align:left}
+.stcard:active,.stcard:hover{background:var(--surface3)}
+.lvl{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(96,165,250,.16);color:#93c5fd;flex:none}
+.lvl.g{background:rgba(178,108,255,.18);color:#d4a5ff}.lvl.c{background:rgba(227,179,65,.14);font-size:19px}
+.st-t{flex:1;min-width:0}.st-t b{display:block;font-size:15px}.st-t small{color:var(--fg2);font-size:12.5px}
+.stcard .go{color:var(--fg3);font-size:22px}
+.readbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.readbar .btn{flex:1;min-width:150px}
+.reader{background:var(--surface);border-radius:16px;padding:16px}
+.para{margin-bottom:14px}.para:last-child{margin-bottom:0}
+.para .en{font-size:19px;line-height:1.75;margin:0 0 6px;font-family:Georgia,"Times New Roman",serif}
+.para .pt{font-size:15px;line-height:1.6;color:#c4b5fd;margin:6px 0 0;padding:10px 12px;border-left:3px solid #a855f7;background:rgba(168,85,247,.08);border-radius:0 10px 10px 0}
+.w{cursor:pointer;border-radius:4px;padding:0 1px;transition:background .15s}
+.w:hover,.w:active{background:rgba(178,108,255,.3)}
+.sent.reading{background:rgba(236,72,153,.18);border-radius:4px}
+.trbtn{font-size:13px;color:#d4a5ff;font-weight:600;padding:4px 0}
+.wordcard .wc-w{display:flex;align-items:center;gap:6px;font-size:26px;font-weight:800;font-family:Georgia,serif}
+.wordcard .wc-tr{font-size:18px;margin:6px 0 2px;color:#e9d5ff}
+.wordcard .wc-sub{font-size:13px;color:var(--fg2)}
+.wc-link{display:inline-block;margin-top:8px;color:#93c5fd}
+.qz{background:var(--surface);border-radius:14px;padding:14px;margin-bottom:10px}
+.qz-n{font-size:12px;color:var(--fg2);font-weight:700;margin-bottom:6px}
+.qz-q{font-size:16px;line-height:1.5;margin-bottom:10px}
+.qz-play{margin-bottom:10px}
+.qz-opts{display:flex;flex-direction:column;gap:8px}
+.qz-o{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;background:#1a1622;border:1px solid var(--line2);text-align:left;font-size:15px;line-height:1.4}
+.qz-o:active{background:var(--surface3)}
+.qz-l{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.07);font-weight:800;font-size:13px;flex:none}
+.qz-o.sel{border-color:#a855f7;background:rgba(168,85,247,.12)}
+.qz-o.right{border-color:rgba(126,231,135,.7);background:rgba(46,160,67,.15)}.qz-o.right .qz-l{background:var(--green);color:#0e0c12}
+.qz-o.wrong{border-color:rgba(244,135,113,.7);background:rgba(244,135,113,.12)}.qz-o.wrong .qz-l{background:var(--red);color:#0e0c12}
+.qz-exp{margin-top:8px;font-size:14.5px;line-height:1.55}.qz-exp .ok{color:var(--green);font-weight:800}.qz-exp .no{color:var(--red);font-weight:800}
+.exsay{display:flex;align-items:center;gap:10px;width:100%;padding:12px;margin-bottom:6px;border-radius:12px;background:var(--surface);text-align:left;font-size:16px;font-family:Georgia,serif}
+.flash{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(168,85,247,.12));border:1px solid rgba(96,165,250,.3);border-radius:20px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fl-n{font-size:12.5px;color:var(--fg2)}.fl-w{font-size:34px;font-weight:800;font-family:Georgia,serif}.fl-tr{font-size:20px;color:#e9d5ff;min-height:28px}
+.fl-acts{display:flex;gap:10px;width:100%}.fl-acts .btn{flex:1}
+.cq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--fg2);margin-bottom:8px}
+.cq-tag{padding:3px 9px;border-radius:9px;background:rgba(227,179,65,.15);color:var(--yellow)}.cq-tag.t{background:var(--surface);color:var(--fg2)}
+.cq-top .bn-timer{margin-left:auto}
+.cq-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:12px}.cq-bar i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#ec4899)}
+.cq-q{background:var(--surface);font-size:16.5px}
+.cq-opts{margin-bottom:12px}
+.cq-e{margin-top:6px;line-height:1.6}
+.cq-nav{display:flex;gap:10px;margin-top:6px}.cq-nav .btn{flex:1}
+.cr{background:var(--surface);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.cr summary{display:flex;gap:10px;padding:12px;cursor:pointer;font-size:14px;list-style:none}
+.cr summary span:first-child{font-weight:800;width:18px;flex:none}.cr.ok summary span:first-child{color:var(--green)}.cr.no summary span:first-child{color:var(--red)}
+.cr-q{color:var(--fg2)}.cr-b{padding:0 12px 12px;font-size:14.5px;line-height:1.55}.cr-a{margin:8px 0;color:var(--fg2)}
+
 /* Sheets, diálogos, toast */
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
 #overlay.on{display:flex}
@@ -825,6 +887,8 @@ pre.rep{max-height:48vh;overflow:auto;background:#0f0c14;border-radius:10px;padd
   #v-code{grid-area:code;display:flex !important}
   #app.ex-open #v-code,#app.ex-open #v-out{display:none !important}
   #app.ex-open #v-ex{display:flex !important;grid-column:3;grid-row:2 / 4}
+  #app.study-open #v-code,#app.study-open #v-out,#app.study-open #v-ex{display:none !important}
+  #app.study-open #v-study{display:flex !important;grid-column:3;grid-row:2 / 4}
   #v-out{grid-area:out;display:flex !important;border-top:1px solid var(--line2)}
   .pane-b{padding:0 4px 20px}
   .row{min-height:30px;border-radius:4px;gap:8px;padding:0 4px 0 10px}
@@ -970,9 +1034,11 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
       </div>
       <div class="pane" id="pane-learn">
         <div class="pane-h"><span class="t">Aprender</span><button class="ibtn sm sidecollapse" title="Recolher painel (Ctrl+B)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></div>
-        <div class="seg lseg" id="learnSeg"><button data-lt="ex" class="on">Exercícios</button><button data-lt="exemplos">Exemplos</button></div>
+        <div class="seg lseg" id="learnSeg"><button data-lt="ex" class="on">Código</button><button data-lt="eng">Inglês</button><button data-lt="conc">Concursos</button><button data-lt="exemplos">Exemplos</button></div>
         <div class="pane-b" id="trilha"></div>
         <div class="pane-b" id="learnlist" style="display:none"></div>
+        <div class="pane-b" id="engHome" style="display:none"></div>
+        <div class="pane-b" id="concHome" style="display:none"></div>
       </div>
       <div class="pane" id="pane-settings">
         <div class="pane-h"><span class="t">Ajustes</span><button class="ibtn sm sidecollapse" title="Recolher painel (Ctrl+B)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></div>
@@ -1032,6 +1098,15 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
       </div>
     </section>
 
+
+    <!-- ================= Estudo (Inglês / Concursos) ================= -->
+    <section class="view" id="v-study">
+      <div id="stHead">
+        <button class="ibtn" id="stBack" title="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="exmeta"><div id="stSub"></div><div id="stTitle"></div></div>
+      </div>
+      <div id="stBody"></div>
+    </section>
     <!-- ================= Exercício ================= -->
     <section class="view" id="v-ex">
       <div id="exHead">
@@ -2052,7 +2127,7 @@ function restoreScroll(){
 
 /* ---------------- Navegação entre telas ---------------- */
 let view = 'code', sideView = 'files', sideOpen = (() => { try { return localStorage.getItem('codestudio:side') !== '0'; } catch { return true; } })(), outMin = false;
-const TITLES = { files:'Arquivos', db:'Banco de dados', learn:'Aprender', settings:'Ajustes', out:'Saída', ex:'Exercício' };
+const TITLES = { files:'Arquivos', db:'Banco de dados', learn:'Aprender', settings:'Ajustes', out:'Saída', ex:'Exercício', study:'Estudo' };
 function setView(v){
   if (isDesk()) {
     if (v === 'code') { cm.focus(); }
@@ -2072,7 +2147,7 @@ function applyView(){
   appEl.dataset.view = view; appEl.dataset.side = sideView;
   appEl.classList.toggle('side-closed', isDesk() && !sideOpen);
   appEl.classList.toggle('out-min', isDesk() && outMin);
-  $$('.nb').forEach(b => b.classList.toggle('on', isDesk() ? (sideOpen && b.dataset.v === sideView) : b.dataset.v === (view === 'ex' ? 'learn' : view)));
+  $$('.nb').forEach(b => b.classList.toggle('on', isDesk() ? (sideOpen && b.dataset.v === sideView) : b.dataset.v === (view === 'ex' || view === 'study' ? 'learn' : view)));
   $('#vtitle').textContent = TITLES[view] || '';
   if (isDesk() || view === 'code') restoreScroll(); else setTimeout(() => cm.refresh(), 30);
 }
@@ -2096,7 +2171,7 @@ function openFile(id, {silent=false, stay=false}={}){
   updateHints(); renderTabs(); renderFiles(); renderChrome();
   if (!silent) touchWs();
   if (extOf(f.name) === 'py') schedulePyPreload();
-  if (!stay) appEl.classList.remove('ex-open');
+  if (!stay) { appEl.classList.remove('ex-open'); appEl.classList.remove('study-open'); }
   if (!isDesk() && !stay && view !== 'code') setView('code');
   else restoreScroll();
 }
@@ -3836,7 +3911,8 @@ async function exDbBytes(){ await needSQL(); if (!exBytesCache) { const d = new 
 
 /* ---------- Trilha (painel Aprender) ---------- */
 let learnTab = 'ex';
-function setLearnTab(t){ learnTab = t; $$('#learnSeg button').forEach(b => b.classList.toggle('on', b.dataset.lt === t)); $('#trilha').style.display = t === 'ex' ? '' : 'none'; $('#learnlist').style.display = t === 'ex' ? 'none' : ''; }
+function setLearnTab(t){ learnTab = t; $$('#learnSeg button').forEach(b => b.classList.toggle('on', b.dataset.lt === t)); const m = { ex:'#trilha', eng:'#engHome', conc:'#concHome', exemplos:'#learnlist' }; for (const k in m) { const el = $(m[k]); if (el) el.style.display = k === t ? '' : 'none'; } if (t === 'eng' && typeof renderEngHome === 'function') renderEngHome(); if (t === 'conc' && typeof renderConcHome === 'function') renderConcHome(); devLearnTab(t); }
+function devLearnTab(t){ try { localStorage.setItem('codestudio:learntab', t); } catch {} }
 $$('#learnSeg button').forEach(b => b.onclick = () => setLearnTab(b.dataset.lt));
 function renderTrail(){
   const T = TRACKS[exTrack]; const [d, n] = trackCount(exTrack); const nx = nextEx(exTrack);
@@ -3956,7 +4032,7 @@ function openEx(id){
   exCM.clearHistory();
   $('#exFeedback').innerHTML = '';
   $('#exPrev').disabled = !!sess || e.idx === 0; $('#exNext').disabled = !!sess || e.idx === T.ex.length - 1;
-  appEl.classList.add('ex-open');
+  appEl.classList.add('ex-open'); appEl.classList.remove('study-open');
   if (!isDesk()) { view = 'ex'; applyView(); } else applyView();
   $('#exBody').scrollTop = 0;
   // cronômetro
@@ -4295,6 +4371,20 @@ function buildReport(){
   if (errs.length) { lines.push('## Caderno de erros (pendentes)'); errs.slice(0, 15).forEach(id => { const e = EX_BY_ID[id], r = prog.errs[id]; lines.push(`- **${TRACKS[e.track].name} › ${e.t}** — ${r.n} erro${r.n === 1 ? '' : 's'}${r.msg ? `. Último: "${r.msg}"` : ''}`); }); lines.push(''); }
   const ints = TRACKS.int.ex.filter(e => isDone(e.id));
   if (ints.length) { lines.push('## Entrevista técnica'); ints.forEach(e => { const a = prog.att[e.id] || {}; lines.push(`- ${e.t}: ${a.time ? `${Math.floor(a.time / 60)}min${a.time % 60}s` : '—'} (meta ${e.min} min)${a.fail ? `, ${a.fail} tentativa${a.fail === 1 ? '' : 's'} errada${a.fail === 1 ? '' : 's'}` : ', de primeira'}`); }); lines.push(''); }
+  if (typeof EN_TEXTS !== 'undefined') {
+    const er = Object.values(prog.eng.read), eg = Object.values(prog.eng.gram);
+    const sc = arr => { const t = arr.reduce((s, r) => s + r.total, 0); return t ? Math.round(arr.reduce((s, r) => s + r.score, 0) / t * 100) : 0; };
+    lines.push('## Inglês', `- Textos lidos: ${er.length}/${EN_TEXTS.length} (acerto nos exercícios: ${sc(er)}%)`, `- Gramática: ${eg.length}/${EN_GRAMMAR.length} lições (acerto: ${sc(eg)}%)`, `- Vocabulário salvo: ${Object.keys(prog.eng.words).length} palavras`);
+    const weakG = EN_GRAMMAR.filter(g => prog.eng.gram[g.id] && prog.eng.gram[g.id].score < prog.eng.gram[g.id].total).map(g => g.title);
+    if (weakG.length) lines.push(`- Gramática para revisar: ${weakG.join(', ')}`);
+    lines.push('');
+    const cAll = CONC_Q.filter(q => prog.conc[q.id]);
+    if (cAll.length) {
+      lines.push('## Concursos de TI', `- Questões respondidas: ${cAll.length}/${CONC_Q.length} · acerto (última tentativa): ${Math.round(cAll.filter(q => prog.conc[q.id].ok).length / cAll.length * 100)}%`, '', '| Assunto | Respondidas | Acerto |', '|---|---|---|');
+      for (const t of CONC_TOPICS) { const qq = CONC_Q.filter(q => q.topic === t.id && prog.conc[q.id]); if (qq.length) lines.push(`| ${t.t} | ${qq.length} | ${Math.round(qq.filter(q => prog.conc[q.id].ok).length / qq.length * 100)}% |`); }
+      lines.push('');
+    }
+  }
   const next = ['py', 'sql', 'ia'].map(k => nextEx(k)).filter(Boolean);
   if (next.length) { lines.push('## Próximos conteúdos da trilha'); next.forEach(e => lines.push(`- ${TRACKS[e.track].name}: ${exModInfo(e).m.t} › ${e.t}`)); lines.push(''); }
   lines.push('---', '**Pedido para o Master Course:** com base neste relatório, analise meus pontos de atenção, explique os conceitos em que mais errei com exemplos simples e me proponha um plano de estudos para a próxima semana, com exercícios focados nas minhas dificuldades.');
@@ -4315,6 +4405,9 @@ function mergeProg(a, b){
   for (const k of ['done', 'chal']) { m[k] = { ...(a[k] || {}) }; for (const [id, v] of Object.entries(b[k] || {})) m[k][id] = m[k][id] ? Math.min(m[k][id], v) : v; }
   for (const k of ['code', 'att', 'errs', 'srs']) { m[k] = { ...(a[k] || {}) }; for (const [id, v] of Object.entries(b[k] || {})) if (!m[k][id] || (v && (v.t || 0) > (m[k][id].t || 0))) m[k][id] = v; }
   m.last = { ...(b.last || {}), ...(a.last || {}) };
+  const mm = (x, y) => { const r = { ...(x || {}) }; for (const [id, v] of Object.entries(y || {})) if (!r[id] || (v && (v.t || 0) > (r[id].t || 0))) r[id] = v; return r; };
+  m.conc = mm(a.conc, b.conc);
+  m.eng = { read: mm((a.eng || {}).read, (b.eng || {}).read), gram: mm((a.eng || {}).gram, (b.eng || {}).gram), words: mm((a.eng || {}).words, (b.eng || {}).words) };
   return m;
 }
 async function syncProgress(remote){
@@ -4327,13 +4420,575 @@ async function syncProgress(remote){
   if (merged !== prog) { prog = merged; try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch {} if ($('#trilha')) renderTrail(); }
 }
 
+/* =====================================================================
+   INGLÊS — textos de tecnologia (originais), gramática e dicionário
+   ===================================================================== */
+// Dicionário geral (palavras comuns). Os textos têm glossário próprio que tem prioridade.
+const EN_DICT = {
+  "a":"um, uma","an":"um, uma","one":"um, uma (número 1)","two":"dois","three":"três","four":"quatro","five":"cinco","ten":"dez","hundred":"cem","thousand":"mil","million":"milhão","the":"o, a, os, as","and":"e","or":"ou","but":"mas","so":"então, por isso","because":"porque","if":"se","than":"do que","that":"que, aquele","this":"este, esta, isto","these":"estes, estas","those":"aqueles","there":"lá; (there is = há)","here":"aqui","when":"quando","while":"enquanto","where":"onde","what":"o que, qual","which":"que, qual","who":"quem, que","why":"por que","how":"como","also":"também","too":"também; demais","very":"muito","more":"mais","most":"a maioria; o mais","many":"muitos","much":"muito","some":"alguns, algum","any":"qualquer, algum","all":"todos, tudo","every":"cada, todo","each":"cada","other":"outro","others":"outros","another":"outro","same":"mesmo","only":"apenas, só","just":"apenas; acabou de","even":"até, mesmo","still":"ainda","already":"já","yet":"ainda; já","never":"nunca","always":"sempre","often":"frequentemente","usually":"geralmente","sometimes":"às vezes","now":"agora","today":"hoje","then":"então, depois","before":"antes","after":"depois","again":"de novo","soon":"em breve","not":"não","no":"não; nenhum","yes":"sim","well":"bem","better":"melhor","best":"o melhor","good":"bom","bad":"ruim","new":"novo","old":"velho, antigo","big":"grande","small":"pequeno","large":"grande","fast":"rápido","slow":"lento","easy":"fácil","hard":"difícil; duro","simple":"simples","important":"importante","different":"diferente","possible":"possível","real":"real","true":"verdadeiro","false":"falso","right":"certo; direito","wrong":"errado","free":"livre; grátis","safe":"seguro","secure":"seguro","popular":"popular","common":"comum","useful":"útil","powerful":"poderoso","modern":"moderno","whole":"inteiro","own":"próprio","main":"principal","first":"primeiro","second":"segundo","last":"último","next":"próximo","few":"poucos","less":"menos","enough":"suficiente",
+  "i":"eu","you":"você","he":"ele","she":"ela","it":"ele, ela (coisa)","we":"nós","they":"eles, elas","me":"me, mim","him":"o, ele","her":"a, ela; dela","us":"nos, nós","them":"os, as, eles","my":"meu, minha","your":"seu, sua","his":"dele","its":"seu, sua (de coisa)","our":"nosso","their":"deles","mine":"meu","yours":"seu","myself":"eu mesmo","itself":"si mesmo","themselves":"eles mesmos","someone":"alguém","something":"algo","anything":"qualquer coisa","nothing":"nada","everything":"tudo","everyone":"todos","people":"pessoas","person":"pessoa",
+  "in":"em, dentro de","on":"em, sobre","at":"em, às","to":"para, a","from":"de, desde","of":"de","for":"para, por","with":"com","without":"sem","by":"por, até","about":"sobre, a respeito de","into":"para dentro de","through":"através de","over":"sobre; mais de","under":"sob, embaixo","between":"entre","during":"durante","like":"como; gostar","as":"como, enquanto","up":"para cima","down":"para baixo","out":"fora","off":"desligado, fora","around":"ao redor, cerca de","across":"através, por todo","against":"contra","until":"até","since":"desde","per":"por","via":"via, por meio de","instead":"em vez disso","within":"dentro de",
+  "be":"ser, estar","is":"é, está","are":"são, estão","am":"sou, estou","was":"era, estava, foi","were":"eram, estavam, foram","been":"sido, estado","being":"sendo","have":"ter","has":"tem","had":"tinha, teve","do":"fazer; (auxiliar)","does":"faz; (auxiliar)","did":"fez; (auxiliar do passado)","done":"feito","will":"(futuro) vai","would":"(condicional) -ria","can":"pode, consegue","could":"poderia, podia","should":"deveria","must":"deve, precisa","may":"pode (possibilidade)","might":"poderia (talvez)","shall":"(futuro formal)","don't":"não (auxiliar)","doesn't":"não (auxiliar)","didn't":"não (passado)","won't":"não vai","can't":"não pode","isn't":"não é","aren't":"não são","wasn't":"não era","it's":"é, está (it is)","they're":"eles são","we're":"nós somos","you're":"você é","there's":"há, existe","let's":"vamos",
+  "make":"fazer, criar","made":"fez, feito","get":"obter, conseguir; ficar","got":"obteve","go":"ir","goes":"vai","went":"foi","gone":"ido","come":"vir","came":"veio","take":"pegar, levar","took":"pegou, levou","taken":"levado","give":"dar","gave":"deu","given":"dado","see":"ver","saw":"viu","seen":"visto","know":"saber, conhecer","knew":"sabia","known":"conhecido","think":"pensar, achar","thought":"pensou","say":"dizer","said":"disse","tell":"contar, dizer","told":"contou","ask":"perguntar, pedir","use":"usar; uso","used":"usado, usou","using":"usando","work":"trabalhar; trabalho","help":"ajudar; ajuda","need":"precisar; necessidade","want":"querer","try":"tentar","find":"encontrar","found":"encontrou","keep":"manter, guardar","kept":"manteve","let":"deixar, permitir","put":"colocar","run":"executar; correr","runs":"executa","ran":"executou","write":"escrever","wrote":"escreveu","written":"escrito","read":"ler","learn":"aprender","learned":"aprendeu","learns":"aprende","learning":"aprendizado; aprendendo","study":"estudar","start":"começar","started":"começou","stop":"parar","change":"mudar; mudança","show":"mostrar","call":"chamar; ligação","look":"olhar","seem":"parecer","become":"tornar-se","became":"tornou-se","build":"construir","built":"construiu","send":"enviar","sent":"enviou","receive":"receber","open":"abrir; aberto","close":"fechar","save":"salvar, poupar","store":"armazenar; loja","share":"compartilhar","grow":"crescer","grew":"cresceu","pay":"pagar","buy":"comprar","sell":"vender","check":"verificar","create":"criar","created":"criou","allow":"permitir","allows":"permite","mean":"significar","means":"significa; meios","happen":"acontecer","follow":"seguir","include":"incluir","includes":"inclui","protect":"proteger","answer":"responder; resposta","understand":"entender","explain":"explicar","solve":"resolver","choose":"escolher","decide":"decidir","depend":"depender","contain":"conter","access":"acesso; acessar","replace":"substituir","improve":"melhorar","reduce":"reduzir","increase":"aumentar","lose":"perder","lost":"perdeu, perdido","win":"ganhar","finish":"terminar","move":"mover","live":"viver; ao vivo","feel":"sentir","believe":"acreditar","like":"gostar; como","love":"amar","hope":"esperar (ter esperança)","wait":"esperar","plan":"planejar; plano","test":"testar; teste","fix":"corrigir","click":"clicar","type":"digitar; tipo","download":"baixar","upload":"enviar (para a nuvem)","install":"instalar","update":"atualizar; atualização","connect":"conectar","search":"pesquisar; busca","play":"tocar, jogar","speak":"falar","talk":"conversar",
+  "day":"dia","days":"dias","week":"semana","month":"mês","year":"ano","years":"anos","time":"tempo; vez","times":"vezes","hour":"hora","minute":"minuto","morning":"manhã","night":"noite","world":"mundo","life":"vida","way":"jeito, caminho","thing":"coisa","things":"coisas","part":"parte","place":"lugar","home":"casa, lar","office":"escritório","company":"empresa","companies":"empresas","business":"negócio, empresa","job":"emprego, trabalho","team":"equipe","teams":"equipes","worker":"trabalhador","workers":"trabalhadores","user":"usuário","users":"usuários","customer":"cliente","customers":"clientes","friend":"amigo","family":"família","money":"dinheiro","number":"número","problem":"problema","problems":"problemas","question":"pergunta","idea":"ideia","example":"exemplo","information":"informação","news":"notícias","word":"palavra","words":"palavras","language":"língua, linguagem","languages":"linguagens","name":"nome","list":"lista","result":"resultado","results":"resultados","level":"nível","task":"tarefa","tasks":"tarefas","tool":"ferramenta","tools":"ferramentas","system":"sistema","systems":"sistemas","computer":"computador","computers":"computadores","phone":"celular, telefone","phones":"celulares","internet":"internet","online":"online, na internet","website":"site","app":"aplicativo","apps":"aplicativos","software":"software, programa","program":"programa","programs":"programas","file":"arquivo","files":"arquivos","code":"código","data":"dados","email":"e-mail","emails":"e-mails","password":"senha","passwords":"senhas","account":"conta","link":"link","message":"mensagem","messages":"mensagens","screen":"tela","digital":"digital","technology":"tecnologia","tech":"tecnologia","future":"futuro","school":"escola","student":"estudante","students":"estudantes","teacher":"professor","book":"livro","city":"cidade","country":"país",
+};
+
+const EN_TEXTS = [
+{ id:'t1', level:'A2', topic:'IA', title:'AI Assistants at Work',
+  paras:[
+    { en:'Many companies now use AI assistants. These tools can write emails, summarize long documents and answer questions in seconds.', pt:'Muitas empresas agora usam assistentes de IA. Essas ferramentas conseguem escrever e-mails, resumir documentos longos e responder perguntas em segundos.' },
+    { en:'Workers say the assistants save time, but they also make mistakes. That is why people still need to check the results.', pt:'Os trabalhadores dizem que os assistentes economizam tempo, mas eles também cometem erros. É por isso que as pessoas ainda precisam verificar os resultados.' },
+    { en:'Experts believe the best results come from a team: a human who thinks carefully and a machine that works fast.', pt:'Especialistas acreditam que os melhores resultados vêm de uma equipe: um humano que pensa com cuidado e uma máquina que trabalha rápido.' },
+  ],
+  gloss:{ "ai":"IA (inteligência artificial)","assistants":"assistentes","assistant":"assistente","summarize":"resumir","long":"longo","documents":"documentos","seconds":"segundos","mistakes":"erros","experts":"especialistas","human":"humano","carefully":"com cuidado","machine":"máquina","save":"economizar","make":"cometer (erros); fazer","come":"vêm" },
+  qs:[
+    { q:'What can AI assistants do, according to the text?', opts:['Only translate texts','Write emails, summarize documents and answer questions','Replace all workers','Fix computers'], a:1, exp:'O 1º parágrafo diz: "write emails, summarize long documents and answer questions".' },
+    { q:'Why do people still need to check the results?', opts:['Because the tools are slow','Because the tools are expensive','Because the assistants make mistakes','Because companies do not use them'], a:2, exp:'"they also make mistakes. That is why people still need to check the results."' },
+    { q:'"Save time" means:', opts:['perder tempo','economizar tempo','marcar um horário','salvar um arquivo'], a:1, exp:'"Save" pode ser salvar (arquivo), mas com "time" significa economizar tempo.' },
+    { type:'listen', say:'a human who thinks carefully', opts:['a human who thinks carefully','a human who drinks coffee','a machine that works fast','a team that thinks fast'], a:0, exp:'Você ouviu: "a human who thinks carefully" (um humano que pensa com cuidado).' },
+  ]},
+{ id:'t2', level:'A2', topic:'Cloud', title:'What Is the Cloud?',
+  paras:[
+    { en:'When people talk about "the cloud", they mean computers in big data centers. You do not see these computers, but you use them every day.', pt:'Quando as pessoas falam sobre "a nuvem", elas querem dizer computadores em grandes centros de dados. Você não vê esses computadores, mas os usa todos os dias.' },
+    { en:'Your photos, emails and music are often stored in the cloud. This means you can access your files from your phone, your laptop or any other device.', pt:'Suas fotos, e-mails e músicas muitas vezes ficam armazenados na nuvem. Isso significa que você pode acessar seus arquivos do celular, do notebook ou de qualquer outro dispositivo.' },
+    { en:'Companies like the cloud because they pay only for what they use and can grow quickly.', pt:'As empresas gostam da nuvem porque pagam apenas pelo que usam e podem crescer rapidamente.' },
+  ],
+  gloss:{ "cloud":"nuvem","mean":"querem dizer, significam","centers":"centros","photos":"fotos","music":"música","stored":"armazenados","laptop":"notebook","device":"dispositivo","quickly":"rapidamente","like":"gostam de","data":"dados" },
+  qs:[
+    { q:'What is "the cloud", according to the text?', opts:['The sky','Computers in big data centers','A new phone','A type of email'], a:1, exp:'"they mean computers in big data centers".' },
+    { q:'Why do companies like the cloud?', opts:['It is always free','They pay only for what they use and can grow quickly','It has no computers','It is slower'], a:1, exp:'Último parágrafo: "they pay only for what they use and can grow quickly".' },
+    { q:'Complete: "You can ___ your files from any device."', opts:['access','accessing','accessed','accesses'], a:0, exp:'Depois de "can" o verbo fica na forma base: "can access".' },
+    { type:'listen', say:'you use them every day', opts:['you use them every day','you see them every day','you use it every week','you lose them every day'], a:0, exp:'"you use them every day" — você os usa todos os dias.' },
+  ]},
+{ id:'t3', level:'B1', topic:'Segurança', title:'Phishing: Do Not Take the Bait',
+  paras:[
+    { en:'Phishing is one of the most common online attacks. Criminals send fake messages that look like they come from a bank, a store or even your boss.', pt:'Phishing é um dos ataques online mais comuns. Criminosos enviam mensagens falsas que parecem vir de um banco, uma loja ou até do seu chefe.' },
+    { en:'The message usually asks you to click a link and type your password. If you do it, the attackers can steal your account.', pt:'A mensagem geralmente pede que você clique em um link e digite sua senha. Se você fizer isso, os atacantes podem roubar sua conta.' },
+    { en:'To stay safe, check the sender, never share passwords and turn on two-factor authentication whenever possible.', pt:'Para ficar seguro, verifique o remetente, nunca compartilhe senhas e ative a autenticação de dois fatores sempre que possível.' },
+  ],
+  gloss:{ "phishing":"phishing (golpe de pescaria de dados)","bait":"isca","take":"morder (a isca); pegar","attacks":"ataques","criminals":"criminosos","fake":"falso","look":"parecem","bank":"banco","boss":"chefe","attackers":"atacantes","steal":"roubar","stay":"ficar, permanecer","sender":"remetente","turn":"ligar (turn on)","two-factor":"dois fatores","authentication":"autenticação","whenever":"sempre que","asks":"pede","online":"online" },
+  qs:[
+    { q:'What do criminals send in a phishing attack?', opts:['Real money','Fake messages','New phones','Software updates'], a:1, exp:'"Criminals send fake messages".' },
+    { q:'Which is NOT a tip from the text?', opts:['Check the sender','Never share passwords','Turn on two-factor authentication','Click every link quickly'], a:3, exp:'O texto manda verificar o remetente, não compartilhar senhas e usar 2FA. Clicar em todo link é o contrário!' },
+    { q:'"Steal" means:', opts:['vender','roubar','salvar','parar'], a:1, exp:'"Steal your account" = roubar sua conta.' },
+    { q:'"Turn on" means:', opts:['ligar / ativar','virar','desligar','girar'], a:0, exp:'Phrasal verb: turn on = ligar, ativar. O contrário é turn off.' },
+  ]},
+{ id:'t4', level:'B1', topic:'Programação', title:'Why Is Python So Popular?',
+  paras:[
+    { en:'Python is a programming language that many beginners choose. Its code is easy to read, almost like English, so new programmers can focus on solving problems.', pt:'Python é uma linguagem de programação que muitos iniciantes escolhem. Seu código é fácil de ler, quase como inglês, então novos programadores podem se concentrar em resolver problemas.' },
+    { en:'But Python is not only for beginners. Scientists use it to analyze data, and companies use it to build websites and artificial intelligence.', pt:'Mas Python não é só para iniciantes. Cientistas o usam para analisar dados, e empresas o usam para construir sites e inteligência artificial.' },
+    { en:'The community has created thousands of free libraries, so you rarely need to start from zero.', pt:'A comunidade criou milhares de bibliotecas gratuitas, então você raramente precisa começar do zero.' },
+  ],
+  gloss:{ "python":"Python","programming":"programação","beginners":"iniciantes","almost":"quase","english":"inglês","programmers":"programadores","focus":"concentrar-se, focar","solving":"resolver","scientists":"cientistas","analyze":"analisar","artificial":"artificial","intelligence":"inteligência","community":"comunidade","thousands":"milhares","libraries":"bibliotecas","rarely":"raramente","zero":"zero","choose":"escolhem" },
+  qs:[
+    { q:'Why do many beginners choose Python?', opts:['It is the oldest language','Its code is easy to read','It only works on phones','It has no libraries'], a:1, exp:'"Its code is easy to read, almost like English".' },
+    { q:'Who uses Python, according to the text?', opts:['Only beginners','Scientists and companies (and beginners)','Only teachers','Nobody'], a:1, exp:'O 2º parágrafo cita cientistas e empresas.' },
+    { q:'"Libraries", in programming, means:', opts:['livrarias (lojas)','bibliotecas (de código)','livros','escolas'], a:1, exp:'Falso cognato! Library = biblioteca. Livraria em inglês é "bookstore".' },
+    { type:'listen', say:'you rarely need to start from zero', opts:['you rarely need to start from zero','you really need to start from zero','you never need to stop at zero','you rarely need to sort the rows'], a:0, exp:'"rarely" (raramente) e "really" (realmente) soam parecido — atenção!' },
+  ]},
+{ id:'t5', level:'B1', topic:'Banco de dados', title:'How Databases Keep Data Safe',
+  paras:[
+    { en:'Every time you buy something online, a database records the order. If two people buy the last item at the same time, the database must decide who gets it.', pt:'Toda vez que você compra algo online, um banco de dados registra o pedido. Se duas pessoas compram o último item ao mesmo tempo, o banco de dados precisa decidir quem fica com ele.' },
+    { en:'To avoid errors, databases use transactions. A transaction is a group of steps that either all succeed or all fail together.', pt:'Para evitar erros, os bancos de dados usam transações. Uma transação é um grupo de passos que ou dão todos certo ou falham todos juntos.' },
+    { en:'Developers often describe this with the word ACID: atomicity, consistency, isolation and durability.', pt:'Os desenvolvedores costumam descrever isso com a palavra ACID: atomicidade, consistência, isolamento e durabilidade.' },
+  ],
+  gloss:{ "databases":"bancos de dados","database":"banco de dados","records":"registra","order":"pedido","item":"item","gets":"fica com, recebe","avoid":"evitar","errors":"erros","transactions":"transações","transaction":"transação","group":"grupo","steps":"passos","either":"ou (either...or = ou...ou)","succeed":"ter sucesso, dar certo","fail":"falhar","together":"juntos","developers":"desenvolvedores","describe":"descrever","acid":"ACID","atomicity":"atomicidade","consistency":"consistência","isolation":"isolamento","durability":"durabilidade","safe":"seguros" },
+  qs:[
+    { q:'What is a transaction?', opts:['A type of computer','A group of steps that all succeed or all fail together','An online store','A password'], a:1, exp:'"A transaction is a group of steps that either all succeed or all fail together."' },
+    { q:'In ACID, what does the "I" stand for?', opts:['Information','Isolation','Internet','Item'], a:1, exp:'ACID = Atomicity, Consistency, Isolation, Durability.' },
+    { q:'"Either ... or" means:', opts:['nem... nem','ou... ou','e... e','se... então'], a:1, exp:'"either all succeed or all fail" = ou todos dão certo, ou todos falham.' },
+    { q:'Complete: "If two people ___ the last item..."', opts:['buys','buy','buying','to buy'], a:1, exp:'"Two people" é plural, então no presente simples fica "buy" (sem -s).' },
+  ]},
+{ id:'t6', level:'B2', topic:'IA', title:'Machine Learning in Plain Words',
+  paras:[
+    { en:'Traditional programs follow rules that a programmer writes. Machine learning works differently: instead of writing the rules, we show the computer thousands of examples and let it find the patterns by itself.', pt:'Programas tradicionais seguem regras que um programador escreve. O aprendizado de máquina funciona de outro jeito: em vez de escrever as regras, mostramos ao computador milhares de exemplos e deixamos que ele encontre os padrões sozinho.' },
+    { en:'For instance, to detect spam, a model is trained on emails that have already been labeled as spam or not spam. After training, it can predict the label of new emails it has never seen.', pt:'Por exemplo, para detectar spam, um modelo é treinado com e-mails que já foram rotulados como spam ou não spam. Depois do treinamento, ele consegue prever o rótulo de e-mails novos que nunca viu.' },
+    { en:'However, a model is only as good as its data. If the examples are biased, the predictions will be biased too.', pt:'No entanto, um modelo é tão bom quanto seus dados. Se os exemplos forem enviesados, as previsões também serão enviesadas.' },
+  ],
+  gloss:{ "machine":"máquina","plain":"simples (plain words = palavras simples)","traditional":"tradicionais","rules":"regras","programmer":"programador","differently":"de outro jeito","instead":"em vez","patterns":"padrões","itself":"si mesmo (by itself = sozinho)","instance":"exemplo (for instance = por exemplo)","detect":"detectar","spam":"spam","model":"modelo","trained":"treinado","labeled":"rotulados","label":"rótulo","training":"treinamento","predict":"prever","however":"no entanto","biased":"enviesados, tendenciosos","predictions":"previsões","examples":"exemplos","learning":"aprendizado","thousands":"milhares","show":"mostramos" },
+  qs:[
+    { q:'What is the main difference between traditional programs and machine learning?', opts:['ML uses no computers','In ML, the computer finds the patterns from examples instead of following written rules','Traditional programs are faster','ML only works with spam'], a:1, exp:'"instead of writing the rules, we show the computer thousands of examples and let it find the patterns".' },
+    { q:'"For instance" means:', opts:['por instância','por exemplo','no entanto','imediatamente'], a:1, exp:'For instance = for example = por exemplo.' },
+    { q:'What happens if the examples are biased?', opts:['The model becomes faster','The predictions will be biased too','Nothing changes','The model stops working'], a:1, exp:'Último parágrafo.' },
+    { q:'"Emails that have already been labeled" is in the:', opts:['Simple present','Present perfect passive','Future','Simple past active'], a:1, exp:'"have been labeled" = present perfect na voz passiva (já foram rotulados).' },
+  ]},
+{ id:'t7', level:'B1', topic:'Carreira', title:'The Rise of Remote Developers',
+  paras:[
+    { en:'Since 2020, more developers work from home. Companies hire talent from other cities and even other countries, and teams talk through video calls and chat tools.', pt:'Desde 2020, mais desenvolvedores trabalham de casa. Empresas contratam talentos de outras cidades e até de outros países, e as equipes conversam por chamadas de vídeo e ferramentas de chat.' },
+    { en:'Remote work has advantages, like no traffic and more flexible hours. On the other hand, some people feel lonely and find it harder to separate work and personal life.', pt:'O trabalho remoto tem vantagens, como não ter trânsito e horários mais flexíveis. Por outro lado, algumas pessoas se sentem sozinhas e acham mais difícil separar o trabalho da vida pessoal.' },
+    { en:'Good communication is the key skill: writing clear messages is now as important as writing clean code.', pt:'Uma boa comunicação é a habilidade-chave: escrever mensagens claras agora é tão importante quanto escrever código limpo.' },
+  ],
+  gloss:{ "rise":"ascensão, crescimento","remote":"remoto","developers":"desenvolvedores","hire":"contratam","talent":"talentos","cities":"cidades","countries":"países","video":"vídeo","calls":"chamadas","chat":"chat, bate-papo","advantages":"vantagens","traffic":"trânsito","flexible":"flexíveis","hours":"horários, horas","hand":"mão (on the other hand = por outro lado)","lonely":"sozinho, solitário","harder":"mais difícil","separate":"separar","personal":"pessoal","communication":"comunicação","key":"chave, principal","skill":"habilidade","clear":"claro","clean":"limpo","2020":"2020","find":"acham" },
+  qs:[
+    { q:'Which is an advantage of remote work mentioned in the text?', opts:['Higher salaries','No traffic and more flexible hours','Free computers','More meetings'], a:1, exp:'"advantages, like no traffic and more flexible hours".' },
+    { q:'"On the other hand" introduces:', opts:['uma conclusão','um contraste (por outro lado)','um exemplo','uma data'], a:1, exp:'Expressão de contraste: por outro lado.' },
+    { q:'According to the text, the key skill is:', opts:['Typing fast','Good communication','Speaking many languages','Drawing'], a:1, exp:'"Good communication is the key skill".' },
+    { q:'"As important as" means:', opts:['mais importante que','tão importante quanto','menos importante que','o mais importante'], a:1, exp:'"as ... as" = tão ... quanto (comparação de igualdade).' },
+  ]},
+{ id:'t8', level:'B2', topic:'Dados', title:'Data Privacy Is Everyone\'s Business',
+  paras:[
+    { en:'Apps collect huge amounts of personal data: where we go, what we buy and who we talk to. In many countries, laws now require companies to explain what they collect and why.', pt:'Aplicativos coletam enormes quantidades de dados pessoais: aonde vamos, o que compramos e com quem conversamos. Em muitos países, leis agora exigem que as empresas expliquem o que coletam e por quê.' },
+    { en:'In Brazil, the LGPD gives citizens the right to know how their data is used and to ask for it to be deleted. Companies that break the rules can be fined.', pt:'No Brasil, a LGPD dá aos cidadãos o direito de saber como seus dados são usados e de pedir que sejam apagados. Empresas que descumprem as regras podem ser multadas.' },
+    { en:'Privacy is not only a legal issue; it is also about trust. Customers are more likely to stay with companies that treat their information with respect.', pt:'Privacidade não é só uma questão jurídica; é também sobre confiança. Os clientes têm mais probabilidade de permanecer com empresas que tratam suas informações com respeito.' },
+  ],
+  gloss:{ "privacy":"privacidade","everyone's":"de todos","business":"assunto, negócio (is everyone's business = diz respeito a todos)","collect":"coletam","huge":"enormes","amounts":"quantidades","personal":"pessoais","laws":"leis","require":"exigem","brazil":"Brasil","lgpd":"LGPD (Lei Geral de Proteção de Dados)","citizens":"cidadãos","right":"direito","deleted":"apagados","break":"descumprir, quebrar","rules":"regras","fined":"multadas","legal":"jurídico, legal","issue":"questão","trust":"confiança","likely":"provável (more likely = mais propensos)","stay":"permanecer","treat":"tratam","respect":"respeito","go":"vamos","talk":"conversamos" },
+  qs:[
+    { q:'What does the LGPD give citizens?', opts:['Free internet','The right to know how their data is used and to ask for deletion','A new phone','Lower taxes'], a:1, exp:'"gives citizens the right to know how their data is used and to ask for it to be deleted".' },
+    { q:'"Fined" means:', opts:['encontradas','multadas','finalizadas','bem tratadas'], a:1, exp:'To fine = multar; a fine = uma multa. (Não confunda com "find" = encontrar.)' },
+    { q:'According to the last paragraph, privacy is also about:', opts:['speed','trust','money only','design'], a:1, exp:'"it is also about trust".' },
+    { type:'listen', say:'companies that break the rules can be fined', opts:['companies that break the rules can be fined','companies that make the rules can be found','computers that break the rules can be fixed','companies that bring the tools can be fine'], a:0, exp:'"break the rules" = descumprir as regras; "be fined" = ser multado.' },
+  ]},
+];
+
+const EN_GRAMMAR = [
+{ id:'g1', title:'Simple Present', sub:'rotinas, fatos e verdades',
+  html:`<p>Usamos o <b>Simple Present</b> para rotinas, hábitos e fatos.</p><p>• Afirmativa: <code>I work</code> / <code>She work<b>s</b></code> (he/she/it ganha <b>-s</b>)<br>• Negativa: <code>I <b>don't</b> work</code> / <code>She <b>doesn't</b> work</code><br>• Pergunta: <code><b>Do</b> you work?</code> / <code><b>Does</b> she work?</code></p><p>Depois de <code>doesn't</code> e <code>does</code>, o verbo volta para a forma base (sem -s).</p>`,
+  ex:['Python runs on many computers.','She doesn\'t use Windows.','Do you write code every day?'],
+  qs:[
+    { q:'The server ___ every night at 2 a.m.', opts:['restart','restarts','restarting','is restart'], a:1, exp:'"The server" = it → verbo com -s: restarts.' },
+    { q:'They ___ use passwords like "123456".', opts:['doesn\'t','don\'t','isn\'t','not'], a:1, exp:'They → don\'t.' },
+    { q:'___ your company use the cloud?', opts:['Do','Is','Does','Are'], a:2, exp:'"your company" = it → Does.' },
+    { q:'She doesn\'t ___ SQL yet.', opts:['knows','know','knowing','knew'], a:1, exp:'Depois de doesn\'t o verbo fica na forma base: know.' },
+    { type:'listen', say:'He checks his email every morning', opts:['He checks his email every morning','He checked his email this morning','He chicks his email every morning','He checks the mail every morning'], a:0, exp:'"checks" com -s porque o sujeito é "he".' },
+  ]},
+{ id:'g2', title:'Present Continuous', sub:'ações acontecendo agora',
+  html:`<p>Para ações <b>acontecendo agora</b> ou temporárias: <code>am/is/are + verbo-ing</code>.</p><p><code>I am learning Python.</code> · <code>The tests are running.</code> · <code>Is she working from home?</code></p><p>Verbos de estado (know, like, want, need) normalmente <b>não</b> vão para o -ing: <code>I know</code> (não "I am knowing").</p>`,
+  ex:['I am learning SQL this month.','The app is downloading an update.','Are you using the new version?'],
+  qs:[
+    { q:'Look! The build ___ right now.', opts:['fails','is failing','fail','failed'], a:1, exp:'"right now" pede o present continuous: is failing.' },
+    { q:'We ___ on a new feature this week.', opts:['are working','works','is working','working'], a:0, exp:'We → are working.' },
+    { q:'Which sentence is correct?', opts:['I am knowing the answer.','I know the answer.','I knowing the answer.','I am know the answer.'], a:1, exp:'"know" é verbo de estado: não usa -ing.' },
+    { q:'___ they testing the app now?', opts:['Is','Do','Are','Does'], a:2, exp:'They → Are they ...ing?' },
+  ]},
+{ id:'g3', title:'Simple Past', sub:'ações terminadas no passado',
+  html:`<p>Para ações <b>concluídas</b> no passado. Verbos regulares ganham <b>-ed</b>: <code>work → worked</code>. Muitos são irregulares: <code>build → built</code>, <code>write → wrote</code>, <code>go → went</code>.</p><p>Negativa e pergunta usam <b>did</b> + forma base: <code>I didn't find the bug.</code> · <code>Did you save the file?</code></p>`,
+  ex:['Yesterday the system crashed.','She wrote the documentation last week.','Did you deploy the new version?'],
+  qs:[
+    { q:'Last year, the company ___ a new app.', opts:['launch','launched','launches','launching'], a:1, exp:'"Last year" = passado: launched.' },
+    { q:'I ___ the bug yesterday. (find)', opts:['finded','found','find','founded'], a:1, exp:'find é irregular: found.' },
+    { q:'They didn\'t ___ the file.', opts:['saved','save','saves','saving'], a:1, exp:'Depois de didn\'t, forma base: save.' },
+    { q:'___ you test the code before the deploy?', opts:['Do','Were','Did','Does'], a:2, exp:'Pergunta no passado: Did.' },
+    { type:'listen', say:'We built the first version in two weeks', opts:['We built the first version in two weeks','We build the first version in two weeks','We bought the first version in two weeks','We built the fast version in two weeks'], a:0, exp:'"built" é o passado de "build".' },
+  ]},
+{ id:'g4', title:'Present Perfect', sub:'experiências e resultados até agora',
+  html:`<p><code>have/has + particípio</code>. Usamos para experiências (sem dizer quando) e ações com resultado no presente.</p><p><code>I have used Python.</code> · <code>She has fixed the bug.</code> · <code>Have you ever worked remotely?</code></p><p>Palavras comuns: <b>ever, never, already, yet, just, since, for</b>. Se disser <i>quando</i> (yesterday, in 2020), use o Simple Past.</p>`,
+  ex:['I have never seen this error before.','The team has just released the update.','Have you finished the report yet?'],
+  qs:[
+    { q:'She ___ already ___ the tests.', opts:['has / run','have / ran','has / ran','is / running'], a:0, exp:'She → has + particípio de run = run.' },
+    { q:'I ___ this error yesterday.', opts:['have seen','saw','has seen','see'], a:1, exp:'"yesterday" diz quando → Simple Past (saw).' },
+    { q:'___ you ever ___ a database from zero?', opts:['Did / create','Have / created','Has / created','Are / creating'], a:1, exp:'Experiência com "ever": Have you ever + particípio.' },
+    { q:'We have worked here ___ 2021.', opts:['for','since','ago','during'], a:1, exp:'since + ponto no tempo (2021); for + período (for 3 years).' },
+  ]},
+{ id:'g5', title:'Futuro: will e going to', sub:'previsões, decisões e planos',
+  html:`<p><b>will</b>: decisões na hora, promessas e previsões. <code>I'll fix it now.</code> · <code>AI will change many jobs.</code></p><p><b>going to</b>: planos já decididos e previsões com evidência. <code>We are going to migrate to the cloud next month.</code> · <code>Look at the logs: the server is going to crash.</code></p>`,
+  ex:['I will send you the link.','We are going to launch the app in March.','It will probably rain tomorrow.'],
+  qs:[
+    { q:'The phone is ringing. — OK, I ___ answer it.', opts:['am going to','will','going to','answer'], a:1, exp:'Decisão na hora: will.' },
+    { q:'We have a plan: we ___ hire two developers next year.', opts:['will to','are going to','going','are go to'], a:1, exp:'Plano já decidido: are going to.' },
+    { q:'Choose the correct sentence:', opts:['She will goes to the meeting.','She will go to the meeting.','She wills go to the meeting.','She will to go to the meeting.'], a:1, exp:'Depois de will, forma base sem "to": will go.' },
+  ]},
+{ id:'g6', title:'Modais: can, should, must', sub:'habilidade, conselho e obrigação',
+  html:`<p><b>can</b> = poder/conseguir · <b>should</b> = deveria (conselho) · <b>must</b> = precisa/deve (obrigação forte) · <b>might</b> = talvez.</p><p>Depois de um modal, sempre a <b>forma base</b> sem "to": <code>You should update your apps.</code> · <code>Users must change their passwords.</code></p>`,
+  ex:['You can run Python in the browser.','You should back up your files.','Passwords must have at least eight characters.'],
+  qs:[
+    { q:'Your password is weak. You ___ change it.', opts:['should','can\'t','might not','should to'], a:0, exp:'Conselho: should.' },
+    { q:'Employees ___ wear a badge in the building. It is the rule.', opts:['might','must','can','could'], a:1, exp:'Obrigação forte (regra): must.' },
+    { q:'Choose the correct sentence:', opts:['She can speaks English.','She can to speak English.','She can speak English.','She cans speak English.'], a:2, exp:'Modal + forma base: can speak.' },
+    { q:'"It might be a network problem" expresses:', opts:['certeza','obrigação','possibilidade','habilidade'], a:2, exp:'might = talvez, possibilidade.' },
+  ]},
+{ id:'g7', title:'Comparativos e superlativos', sub:'faster, more secure, the best',
+  html:`<p>Adjetivos curtos: <code>fast → faster → the fastest</code>. Longos: <code>secure → more secure → the most secure</code>.</p><p>Irregulares: <code>good → better → the best</code> · <code>bad → worse → the worst</code>. Comparação de igualdade: <code>as fast as</code>.</p>`,
+  ex:['SSDs are faster than hard drives.','This is the most popular language.','Python is as easy as JavaScript for beginners?'],
+  qs:[
+    { q:'The new laptop is ___ than the old one.', opts:['fast','more fast','faster','fastest'], a:2, exp:'Adjetivo curto: faster than.' },
+    { q:'This is the ___ secure option.', opts:['more','most','much','best'], a:1, exp:'Superlativo de adjetivo longo: the most secure.' },
+    { q:'This version is ___ than the previous one. It has more bugs.', opts:['good','better','worse','worst'], a:2, exp:'bad → worse (comparativo).' },
+  ]},
+{ id:'g8', title:'Voz passiva', sub:'muito usada em textos técnicos',
+  html:`<p>Na voz passiva o foco é na <b>ação</b>, não em quem faz: <code>be + particípio</code>.</p><p><code>The data <b>is stored</b> in the cloud.</code> · <code>The bug <b>was fixed</b> yesterday.</code> · <code>The model <b>has been trained</b>.</code> · Quem fez aparece com <b>by</b>: <code>written by a student</code>.</p>`,
+  ex:['The files are encrypted.','The app was developed by a small team.','New features will be released next week.'],
+  qs:[
+    { q:'All passwords ___ encrypted.', opts:['is','are','be','been'], a:1, exp:'"passwords" plural → are encrypted.' },
+    { q:'The website ___ by hackers last year.', opts:['attacked','was attacked','is attacking','has attack'], a:1, exp:'Passado na passiva: was attacked.' },
+    { q:'Turn into passive: "The team tests the code."', opts:['The code is tested by the team.','The code tests the team.','The code was test by the team.','The team is tested by the code.'], a:0, exp:'Objeto (the code) vira sujeito + is tested + by the team.' },
+  ]},
+{ id:'g9', title:'Condicionais (if)', sub:'zero, first e second conditional',
+  html:`<p><b>Zero</b> (fatos): <code>If you heat water to 100°C, it boils.</code><br><b>First</b> (possível no futuro): <code>If the test fails, we will fix it.</code><br><b>Second</b> (hipotético): <code>If I had more time, I would learn Rust.</code></p>`,
+  ex:['If you click here, the file opens.','If it rains, I will work from home.','If I were you, I would back up everything.'],
+  qs:[
+    { q:'If the server goes down, we ___ the backup.', opts:['use','will use','would use','used'], a:1, exp:'First conditional: if + presente, will + verbo.' },
+    { q:'If I ___ rich, I would buy a new computer.', opts:['am','will be','were','be'], a:2, exp:'Second conditional: if + passado (were), would + verbo.' },
+    { q:'If you ___ Ctrl+S, the file is saved.', opts:['press','will press','pressed','would press'], a:0, exp:'Zero conditional (fato): presente nas duas partes.' },
+  ]},
+{ id:'g10', title:'Phrasal verbs de tecnologia', sub:'log in, set up, back up...',
+  html:`<p>Verbos + partícula que mudam de sentido:</p><p><code>log in / log out</code> entrar / sair · <code>set up</code> configurar · <code>back up</code> fazer backup · <code>turn on / off</code> ligar / desligar · <code>sign up</code> cadastrar-se · <code>shut down</code> desligar (sistema) · <code>look up</code> pesquisar · <code>figure out</code> descobrir, entender · <code>roll back</code> reverter.</p>`,
+  ex:['Please log in with your email.','We need to set up the new server.','Always back up your data.'],
+  qs:[
+    { q:'Before installing the update, ___ your files.', opts:['back up','back down','log out','turn up'], a:0, exp:'back up = fazer backup.' },
+    { q:'I can\'t ___ why the test fails.', opts:['set up','figure out','sign up','shut down'], a:1, exp:'figure out = descobrir, entender.' },
+    { q:'"Sign up" means:', opts:['assinar embaixo','cadastrar-se','sair','desligar'], a:1, exp:'sign up = criar conta, cadastrar-se. (sign in = entrar)' },
+    { q:'The deploy broke the site, so we had to ___ to the previous version.', opts:['roll back','look up','turn on','log in'], a:0, exp:'roll back = reverter.' },
+  ]},
+];
+
+/* =====================================================================
+   CONCURSOS DE TI — questões originais no estilo das bancas, com explicação
+   type 'ce' = Certo/Errado (estilo CESPE/Cebraspe) · 'mc' = múltipla escolha
+   ===================================================================== */
+const CONC_TOPICS = [
+  { id:'redes', t:'Redes de computadores', ic:'🌐' },
+  { id:'bd', t:'Banco de dados', ic:'🗄️' },
+  { id:'seg', t:'Segurança da informação', ic:'🔐' },
+  { id:'es', t:'Engenharia de software e ágil', ic:'🧩' },
+  { id:'gov', t:'Governança de TI (ITIL e COBIT)', ic:'🏛️' },
+  { id:'prog', t:'Programação e algoritmos', ic:'💻' },
+  { id:'so', t:'Sistemas operacionais e Linux', ic:'🐧' },
+  { id:'lgpd', t:'LGPD e proteção de dados', ic:'⚖️' },
+  { id:'cloud', t:'Nuvem e arquitetura', ic:'☁️' },
+  { id:'bi', t:'BI, Data Warehouse e dados', ic:'📊' },
+];
+const CONC_Q = [
+/* ---------- Redes ---------- */
+{ id:'c-r1', topic:'redes', banca:'CESPE', type:'ce', q:'No modelo OSI, a camada de transporte é responsável pelo roteamento de pacotes entre redes distintas.', a:false, exp:'Errado. O roteamento é função da camada de <b>rede</b> (camada 3, ex.: IP). A camada de transporte (4) cuida da comunicação fim a fim, como TCP e UDP (segmentação, controle de fluxo, portas).' },
+{ id:'c-r2', topic:'redes', banca:'FCC', type:'mc', q:'O protocolo da camada de transporte que oferece entrega confiável, ordenada e orientada à conexão é o', opts:['UDP','IP','TCP','ICMP','ARP'], a:2, exp:'O <b>TCP</b> estabelece conexão (three-way handshake), garante ordem e retransmite segmentos perdidos. O UDP não é orientado à conexão; IP, ICMP e ARP não são de transporte.' },
+{ id:'c-r3', topic:'redes', banca:'CESPE', type:'ce', q:'O serviço DNS tem como função principal traduzir nomes de domínio em endereços IP.', a:true, exp:'Certo. O DNS (Domain Name System) resolve nomes como <code>www.exemplo.gov.br</code> para endereços IP. Usa a porta 53 (UDP e TCP).' },
+{ id:'c-r4', topic:'redes', banca:'FGV', type:'mc', q:'Uma rede com máscara 255.255.255.192 (/26) permite, em cada sub-rede, quantos endereços de hosts utilizáveis?', opts:['30','62','64','126','254'], a:1, exp:'/26 deixa 32 − 26 = 6 bits para hosts: 2⁶ = 64 endereços, menos o de rede e o de broadcast = <b>62</b> hosts.' },
+{ id:'c-r5', topic:'redes', banca:'VUNESP', type:'mc', q:'O protocolo responsável por atribuir automaticamente endereços IP aos dispositivos de uma rede é o', opts:['DNS','DHCP','FTP','SMTP','SNMP'], a:1, exp:'O <b>DHCP</b> (Dynamic Host Configuration Protocol) distribui IP, máscara, gateway e DNS automaticamente.' },
+{ id:'c-r6', topic:'redes', banca:'CESPE', type:'ce', q:'O endereço IPv6 possui 128 bits, enquanto o IPv4 possui 32 bits.', a:true, exp:'Certo. IPv4 = 32 bits (≈4,3 bilhões de endereços); IPv6 = 128 bits, representado em 8 grupos hexadecimais.' },
+{ id:'c-r7', topic:'redes', banca:'FCC', type:'mc', q:'As portas padrão dos protocolos HTTP e HTTPS são, respectivamente,', opts:['21 e 22','80 e 443','25 e 110','53 e 80','8080 e 8443'], a:1, exp:'HTTP = <b>80</b>; HTTPS = <b>443</b>. (21 = FTP, 22 = SSH, 25 = SMTP, 110 = POP3, 53 = DNS.)' },
+{ id:'c-r8', topic:'redes', banca:'CESPE', type:'ce', q:'Um switch opera tipicamente na camada de enlace do modelo OSI, encaminhando quadros com base nos endereços MAC.', a:true, exp:'Certo. O switch (camada 2) aprende os endereços MAC de cada porta. Switches "layer 3" também roteiam, mas o funcionamento típico é na camada de enlace.' },
+
+/* ---------- Banco de dados ---------- */
+{ id:'c-b1', topic:'bd', banca:'CESPE', type:'ce', q:'Uma relação está na segunda forma normal (2FN) se estiver na 1FN e todo atributo não chave depender totalmente da chave primária.', a:true, exp:'Certo. A 2FN elimina <b>dependências parciais</b> (atributo que depende só de parte de uma chave composta). A 3FN elimina dependências transitivas.' },
+{ id:'c-b2', topic:'bd', banca:'FCC', type:'mc', q:'Em SQL, a cláusula utilizada para filtrar grupos formados por GROUP BY é', opts:['WHERE','ORDER BY','HAVING','DISTINCT','LIMIT'], a:2, exp:'<b>HAVING</b> filtra grupos após a agregação. WHERE filtra linhas <i>antes</i> do agrupamento.' },
+{ id:'c-b3', topic:'bd', banca:'CESPE', type:'ce', q:'Na propriedade de atomicidade das transações, ou todas as operações são efetivadas ou nenhuma delas é.', a:true, exp:'Certo. Atomicidade = "tudo ou nada". Se uma parte falha, o SGBD desfaz (rollback) as demais.' },
+{ id:'c-b4', topic:'bd', banca:'FGV', type:'mc', q:'Uma chave estrangeira (foreign key) tem como principal objetivo', opts:['acelerar consultas com índice','garantir a integridade referencial entre tabelas','impedir valores duplicados na tabela','criptografar os dados','definir a ordem física dos registros'], a:1, exp:'A FK garante que o valor referenciado <b>exista</b> na tabela relacionada (integridade referencial). Unicidade é papel da PK/UNIQUE.' },
+{ id:'c-b5', topic:'bd', banca:'CESPE', type:'ce', q:'O comando TRUNCATE TABLE, assim como o DELETE sem WHERE, é um comando DML que pode ter cláusula WHERE para remover apenas algumas linhas.', a:false, exp:'Errado. TRUNCATE remove <b>todas</b> as linhas e não aceita WHERE; na maioria dos SGBDs é considerado DDL. Para remover algumas linhas use DELETE ... WHERE.' },
+{ id:'c-b6', topic:'bd', banca:'FCC', type:'mc', q:'Considere as tabelas A(10 linhas) e B(5 linhas). O resultado de um CROSS JOIN entre A e B terá', opts:['5 linhas','10 linhas','15 linhas','50 linhas','0 linhas'], a:3, exp:'CROSS JOIN é o produto cartesiano: 10 × 5 = <b>50</b> linhas.' },
+{ id:'c-b7', topic:'bd', banca:'CESPE', type:'ce', q:'Bancos de dados NoSQL do tipo chave-valor são adequados para consultas complexas com múltiplas junções entre entidades.', a:false, exp:'Errado. Chave-valor (ex.: Redis) é ótimo para acessos simples por chave e alta performance. Junções complexas são o ponto forte de bancos <b>relacionais</b>.' },
+{ id:'c-b8', topic:'bd', banca:'FGV', type:'mc', q:'Para garantir que dois valores de uma coluna nunca se repitam, sem que ela seja a chave primária, utiliza-se a restrição', opts:['CHECK','DEFAULT','UNIQUE','NOT NULL','FOREIGN KEY'], a:2, exp:'<b>UNIQUE</b> impede duplicidade. CHECK valida uma condição; NOT NULL impede vazio.' },
+
+/* ---------- Segurança ---------- */
+{ id:'c-s1', topic:'seg', banca:'CESPE', type:'ce', q:'Na criptografia assimétrica, a chave privada é compartilhada com todos os usuários, e a chave pública é mantida em segredo pelo dono.', a:false, exp:'Errado — é o inverso. A chave <b>pública</b> é divulgada; a <b>privada</b> fica só com o dono. Ex.: RSA.' },
+{ id:'c-s2', topic:'seg', banca:'FCC', type:'mc', q:'O princípio da segurança da informação que garante que a informação não foi alterada de forma indevida é a', opts:['confidencialidade','disponibilidade','integridade','autenticidade','irretratabilidade'], a:2, exp:'<b>Integridade</b> = a informação está completa e sem alterações indevidas. Confidencialidade = só quem pode acessa; disponibilidade = acessível quando necessário.' },
+{ id:'c-s3', topic:'seg', banca:'CESPE', type:'ce', q:'Funções de hash, como SHA-256, são utilizadas para verificar integridade, pois pequenas alterações na mensagem produzem resumos muito diferentes.', a:true, exp:'Certo. O hash é unidirecional e sensível a qualquer mudança (efeito avalanche). Por isso é usado para verificar integridade e para armazenar senhas (com salt).' },
+{ id:'c-s4', topic:'seg', banca:'FGV', type:'mc', q:'O malware que criptografa os arquivos da vítima e exige pagamento para liberá-los é o', opts:['spyware','worm','ransomware','adware','rootkit'], a:2, exp:'<b>Ransomware</b> ("sequestro de dados"). Worm se propaga sozinho; spyware espiona; rootkit se esconde no sistema.' },
+{ id:'c-s5', topic:'seg', banca:'CESPE', type:'ce', q:'O backup diferencial copia apenas os arquivos alterados desde o último backup incremental.', a:false, exp:'Errado. O <b>diferencial</b> copia o que mudou desde o último backup <b>completo</b> (full). O <b>incremental</b> copia o que mudou desde o último backup de qualquer tipo.' },
+{ id:'c-s6', topic:'seg', banca:'VUNESP', type:'mc', q:'A autenticação que combina "algo que você sabe" (senha) com "algo que você tem" (celular com código) é chamada de', opts:['autenticação biométrica','autenticação de dois fatores','single sign-on','criptografia simétrica','certificado digital A1'], a:1, exp:'<b>Autenticação de dois fatores (2FA/MFA)</b>: dois tipos diferentes de fator (saber, ter, ser).' },
+{ id:'c-s7', topic:'seg', banca:'CESPE', type:'ce', q:'A técnica de phishing busca obter dados sensíveis do usuário por meio de mensagens e páginas falsas que se passam por instituições confiáveis.', a:true, exp:'Certo. Phishing é engenharia social: a vítima é induzida a entregar senhas ou dados em sites/mensagens falsas.' },
+{ id:'c-s8', topic:'seg', banca:'FCC', type:'mc', q:'Em um ataque de SQL Injection, a medida de prevenção mais eficaz é', opts:['usar consultas parametrizadas (prepared statements)','aumentar a memória do servidor','usar senhas longas no banco','desativar o firewall','compactar o banco de dados'], a:0, exp:'<b>Consultas parametrizadas</b> separam código de dados, impedindo que a entrada do usuário seja executada como SQL.' },
+
+/* ---------- Engenharia de software ---------- */
+{ id:'c-e1', topic:'es', banca:'CESPE', type:'ce', q:'No Scrum, o Product Owner é o responsável por maximizar o valor do produto e gerenciar o Product Backlog.', a:true, exp:'Certo (Guia do Scrum). O PO ordena e mantém o Product Backlog. O Scrum Master cuida da eficácia do time; os Developers constroem o incremento.' },
+{ id:'c-e2', topic:'es', banca:'FGV', type:'mc', q:'No Scrum, o evento em que o time inspeciona o Incremento com os stakeholders ao final da Sprint é a', opts:['Daily Scrum','Sprint Planning','Sprint Review','Sprint Retrospective','Refinamento'], a:2, exp:'<b>Sprint Review</b>: inspeção do resultado com stakeholders. A Retrospective trata de como o time trabalhou (pessoas, processos, ferramentas).' },
+{ id:'c-e3', topic:'es', banca:'CESPE', type:'ce', q:'Requisitos não funcionais descrevem as funções que o sistema deve executar, como "cadastrar cliente" e "emitir boleto".', a:false, exp:'Errado. Essas são <b>funcionais</b> (o que o sistema faz). Não funcionais tratam de qualidades e restrições: desempenho, segurança, usabilidade, disponibilidade.' },
+{ id:'c-e4', topic:'es', banca:'FCC', type:'mc', q:'O teste que verifica o funcionamento de uma pequena parte isolada do código, como uma função, é o teste', opts:['de aceitação','de integração','unitário','de sistema','de carga'], a:2, exp:'<b>Teste unitário</b>: menor unidade testável, isolada. Integração testa a comunicação entre partes.' },
+{ id:'c-e5', topic:'es', banca:'CESPE', type:'ce', q:'O Kanban limita a quantidade de trabalho em progresso (WIP) para melhorar o fluxo e expor gargalos.', a:true, exp:'Certo. Limitar o WIP é um dos princípios centrais do Kanban, junto com visualizar o fluxo e gerenciá-lo.' },
+{ id:'c-e6', topic:'es', banca:'FGV', type:'mc', q:'O diagrama UML que representa as funcionalidades do sistema do ponto de vista dos atores é o diagrama de', opts:['classes','sequência','casos de uso','atividades','implantação'], a:2, exp:'<b>Casos de uso</b> mostram atores e o que eles fazem com o sistema. Classes mostra estrutura; sequência mostra troca de mensagens no tempo.' },
+{ id:'c-e7', topic:'es', banca:'CESPE', type:'ce', q:'O padrão de projeto Singleton garante que uma classe tenha apenas uma instância e fornece um ponto global de acesso a ela.', a:true, exp:'Certo. Singleton é um padrão criacional (GoF).' },
+
+/* ---------- Governança ---------- */
+{ id:'c-g1', topic:'gov', banca:'CESPE', type:'ce', q:'No ITIL 4, o sistema de valor de serviço (SVS) descreve como os componentes e atividades da organização trabalham juntos para facilitar a criação de valor.', a:true, exp:'Certo. O SVS inclui: princípios orientadores, governança, cadeia de valor de serviço, práticas e melhoria contínua.' },
+{ id:'c-g2', topic:'gov', banca:'FGV', type:'mc', q:'No ITIL, o objetivo do gerenciamento de incidentes é', opts:['identificar a causa raiz de problemas recorrentes','restaurar a operação normal do serviço o mais rápido possível','aprovar mudanças na infraestrutura','definir o catálogo de serviços','negociar contratos com fornecedores'], a:1, exp:'Incidente → <b>restaurar o serviço rápido</b> e minimizar o impacto. A causa raiz é tratada no gerenciamento de <b>problemas</b>.' },
+{ id:'c-g3', topic:'gov', banca:'CESPE', type:'ce', q:'O COBIT distingue governança de gestão: a governança avalia, direciona e monitora, enquanto a gestão planeja, constrói, executa e monitora.', a:true, exp:'Certo. Domínio de governança EDM (Evaluate, Direct, Monitor) e de gestão APO, BAI, DSS, MEA.' },
+{ id:'c-g4', topic:'gov', banca:'FCC', type:'mc', q:'Um acordo entre o provedor de serviços de TI e o cliente, que define os níveis de serviço esperados (como disponibilidade de 99,9%), é o', opts:['OLA','SLA','UC','RFC','KPI'], a:1, exp:'<b>SLA</b> (Service Level Agreement) — com o cliente. OLA é interno entre equipes; UC (contrato de apoio) é com fornecedores externos.' },
+{ id:'c-g5', topic:'gov', banca:'CESPE', type:'ce', q:'No ITIL 4, um problema é definido como a causa, ou causa potencial, de um ou mais incidentes.', a:true, exp:'Certo. Por isso o gerenciamento de problemas busca a causa raiz e soluções de contorno (workarounds).' },
+
+/* ---------- Programação ---------- */
+{ id:'c-p1', topic:'prog', banca:'CESPE', type:'ce', q:'A busca binária em um vetor ordenado tem complexidade O(log n) no pior caso.', a:true, exp:'Certo. A cada passo o intervalo é dividido pela metade.' },
+{ id:'c-p2', topic:'prog', banca:'FCC', type:'mc', q:'A estrutura de dados em que o último elemento inserido é o primeiro a ser removido (LIFO) é a', opts:['fila','pilha','lista duplamente encadeada','árvore binária','tabela hash'], a:1, exp:'<b>Pilha</b> = LIFO (last in, first out). Fila = FIFO.' },
+{ id:'c-p3', topic:'prog', banca:'FGV', type:'mc', q:'Considere o código Python: <code>x = [1, 2, 3]; y = x; y.append(4); print(len(x))</code>. A saída é', opts:['3','4','erro','None','[1, 2, 3, 4]'], a:1, exp:'<code>y = x</code> não copia a lista: as duas variáveis apontam para o <b>mesmo objeto</b>. Após o append, x também tem 4 elementos.' },
+{ id:'c-p4', topic:'prog', banca:'CESPE', type:'ce', q:'Em programação orientada a objetos, polimorfismo é a capacidade de objetos de classes diferentes responderem à mesma mensagem (método) de formas diferentes.', a:true, exp:'Certo. Ex.: <code>forma.area()</code> funciona para Circulo e Quadrado, cada um com seu cálculo.' },
+{ id:'c-p5', topic:'prog', banca:'FCC', type:'mc', q:'O algoritmo de ordenação com complexidade O(n log n) no pior caso é o', opts:['Bubble Sort','Insertion Sort','Selection Sort','Merge Sort','Quick Sort (implementação simples)'], a:3, exp:'<b>Merge Sort</b> é O(n log n) sempre. Quick Sort é O(n log n) em média, mas O(n²) no pior caso. Os demais são O(n²).' },
+{ id:'c-p6', topic:'prog', banca:'CESPE', type:'ce', q:'Em Python, tuplas são mutáveis, permitindo alterar seus elementos após a criação.', a:false, exp:'Errado. Tuplas são <b>imutáveis</b>. Listas é que são mutáveis.' },
+{ id:'c-p7', topic:'prog', banca:'VUNESP', type:'mc', q:'Em Python, o resultado de <code>7 // 2 + 7 % 2</code> é', opts:['3','3.5','4','4.5','5'], a:2, exp:'7 // 2 = 3 (divisão inteira) e 7 % 2 = 1 (resto). 3 + 1 = <b>4</b>.' },
+
+/* ---------- SO e Linux ---------- */
+{ id:'c-o1', topic:'so', banca:'CESPE', type:'ce', q:'No Linux, o comando chmod 754 arquivo concede permissão total ao dono, leitura e execução ao grupo e somente leitura aos demais.', a:true, exp:'Certo. 7 = rwx (dono), 5 = r-x (grupo), 4 = r-- (outros). r=4, w=2, x=1.' },
+{ id:'c-o2', topic:'so', banca:'FCC', type:'mc', q:'O comando Linux usado para exibir os processos em execução é', opts:['ls','ps','cd','mv','df'], a:1, exp:'<b>ps</b> lista processos (ex.: <code>ps aux</code>). ls lista arquivos; df mostra uso de disco.' },
+{ id:'c-o3', topic:'so', banca:'CESPE', type:'ce', q:'Deadlock é a situação em que dois ou mais processos ficam bloqueados indefinidamente, cada um esperando um recurso que está com o outro.', a:true, exp:'Certo. Condições de Coffman: exclusão mútua, posse e espera, não preempção e espera circular.' },
+{ id:'c-o4', topic:'so', banca:'FGV', type:'mc', q:'A memória virtual permite que', opts:['o processador execute mais rápido sem cache','processos usem um espaço de endereçamento maior que a memória física, usando o disco como extensão','o disco funcione sem sistema de arquivos','a CPU não precise de registradores','a rede seja mais rápida'], a:1, exp:'A memória virtual usa paginação/swap para dar a cada processo um espaço de endereçamento próprio, maior que a RAM física.' },
+{ id:'c-o5', topic:'so', banca:'CESPE', type:'ce', q:'No Linux, o diretório /etc armazena principalmente os arquivos de configuração do sistema.', a:true, exp:'Certo. Ex.: /etc/passwd, /etc/hosts, /etc/fstab.' },
+
+/* ---------- LGPD ---------- */
+{ id:'c-l1', topic:'lgpd', banca:'CESPE', type:'ce', q:'Segundo a LGPD, dado pessoal sensível inclui informações sobre origem racial ou étnica, convicção religiosa, opinião política, saúde e dado genético ou biométrico.', a:true, exp:'Certo (art. 5º, II). Dados sensíveis têm regras de tratamento mais restritas (art. 11).' },
+{ id:'c-l2', topic:'lgpd', banca:'FGV', type:'mc', q:'Na LGPD, a pessoa natural ou jurídica a quem competem as decisões sobre o tratamento de dados pessoais é o', opts:['operador','encarregado','controlador','titular','ANPD'], a:2, exp:'<b>Controlador</b> decide. O <b>operador</b> trata em nome do controlador; o <b>encarregado (DPO)</b> é o canal de comunicação; o <b>titular</b> é a pessoa a quem os dados se referem.' },
+{ id:'c-l3', topic:'lgpd', banca:'CESPE', type:'ce', q:'O consentimento é a única base legal que autoriza o tratamento de dados pessoais pela LGPD.', a:false, exp:'Errado. O art. 7º traz dez bases legais, como cumprimento de obrigação legal, execução de contrato, legítimo interesse, proteção do crédito e execução de políticas públicas.' },
+{ id:'c-l4', topic:'lgpd', banca:'FCC', type:'mc', q:'O órgão responsável por fiscalizar e aplicar sanções relativas à LGPD é a', opts:['ANATEL','ANPD','CGU','Receita Federal','ABNT'], a:1, exp:'<b>ANPD</b> — Autoridade Nacional de Proteção de Dados.' },
+{ id:'c-l5', topic:'lgpd', banca:'CESPE', type:'ce', q:'Dado anonimizado, em regra, não é considerado dado pessoal para fins da LGPD, salvo quando o processo de anonimização puder ser revertido com esforços razoáveis.', a:true, exp:'Certo (art. 12). Se a anonimização puder ser revertida com meios razoáveis, o dado volta a ser pessoal.' },
+
+/* ---------- Nuvem ---------- */
+{ id:'c-n1', topic:'cloud', banca:'CESPE', type:'ce', q:'No modelo SaaS, o cliente gerencia o sistema operacional e o middleware, enquanto o provedor gerencia apenas o hardware.', a:false, exp:'Errado. Isso descreve o <b>IaaS</b>. No <b>SaaS</b> o cliente só usa a aplicação pronta (ex.: e-mail web); o provedor gerencia tudo.' },
+{ id:'c-n2', topic:'cloud', banca:'FGV', type:'mc', q:'Contêineres, como os do Docker, diferenciam-se de máquinas virtuais tradicionais principalmente por', opts:['exigirem um hipervisor completo com SO convidado em cada instância','compartilharem o kernel do sistema operacional do host, sendo mais leves','só funcionarem em nuvem pública','não permitirem isolamento','serem exclusivos do Windows'], a:1, exp:'Contêineres <b>compartilham o kernel</b> do host e empacotam só a aplicação e dependências — por isso iniciam rápido e ocupam pouco.' },
+{ id:'c-n3', topic:'cloud', banca:'CESPE', type:'ce', q:'Na arquitetura de microsserviços, a aplicação é dividida em serviços pequenos e independentes, que podem ser implantados e escalados separadamente.', a:true, exp:'Certo. Em contraste com o monólito, cada microsserviço tem responsabilidade própria e se comunica por APIs.' },
+{ id:'c-n4', topic:'cloud', banca:'FCC', type:'mc', q:'A característica da computação em nuvem que permite aumentar ou reduzir recursos automaticamente conforme a demanda é a', opts:['multilocação','elasticidade','virtualização de rede','alta latência','replicação síncrona'], a:1, exp:'<b>Elasticidade</b> (rápida e automática). É uma das características essenciais do NIST.' },
+{ id:'c-n5', topic:'cloud', banca:'CESPE', type:'ce', q:'Uma API REST utiliza tipicamente os métodos HTTP, como GET para obter recursos e POST para criá-los.', a:true, exp:'Certo. GET (ler), POST (criar), PUT/PATCH (atualizar), DELETE (remover).' },
+
+/* ---------- BI ---------- */
+{ id:'c-d1', topic:'bi', banca:'CESPE', type:'ce', q:'Em um Data Warehouse, os dados são tipicamente orientados a assunto, integrados, não voláteis e variantes no tempo.', a:true, exp:'Certo. É a definição clássica de Inmon.' },
+{ id:'c-d2', topic:'bi', banca:'FGV', type:'mc', q:'No modelo dimensional, a tabela que armazena as métricas numéricas do negócio, como valor e quantidade vendida, é a tabela', opts:['dimensão','fato','agregada de staging','de log','de metadados'], a:1, exp:'<b>Fato</b> = métricas + chaves para as dimensões. <b>Dimensões</b> descrevem o contexto (tempo, produto, cliente).' },
+{ id:'c-d3', topic:'bi', banca:'CESPE', type:'ce', q:'A operação OLAP drill down permite navegar de um nível mais detalhado para um nível mais agregado dos dados.', a:false, exp:'Errado — é o contrário. <b>Drill down</b> vai do agregado para o <b>detalhe</b> (ano → mês → dia). Do detalhe para o agregado é <b>roll up</b>.' },
+{ id:'c-d4', topic:'bi', banca:'FCC', type:'mc', q:'O processo que extrai dados das fontes, aplica limpezas e regras e carrega no Data Warehouse é conhecido como', opts:['OLTP','ETL','CRUD','DNS','RAID'], a:1, exp:'<b>ETL</b> = Extract, Transform, Load. (No ELT, a transformação ocorre depois da carga.)' },
+{ id:'c-d5', topic:'bi', banca:'CESPE', type:'ce', q:'O esquema estrela (star schema) caracteriza-se por uma tabela fato central ligada a tabelas de dimensão desnormalizadas.', a:true, exp:'Certo. No <b>floco de neve</b> (snowflake) as dimensões são normalizadas em várias tabelas.' },
+{ id:'c-d6', topic:'bi', banca:'FGV', type:'mc', q:'Em mineração de dados, a técnica que agrupa registros semelhantes sem rótulos predefinidos é a', opts:['classificação','regressão','clusterização','associação supervisionada','validação cruzada'], a:2, exp:'<b>Clusterização</b> (agrupamento) é não supervisionada — ex.: K-means. Classificação e regressão são supervisionadas.' },
+];
+
+/* =====================================================================
+   ÁREAS DE ESTUDO: INGLÊS e CONCURSOS DE TI
+   ===================================================================== */
+prog.eng = prog.eng || {}; for (const k of ['read', 'gram', 'words']) prog.eng[k] = prog.eng[k] || {};
+prog.conc = prog.conc || {};
+const devS = (() => { try { return JSON.parse(lsGet0('codestudio:study')) || {}; } catch { return {}; } })();
+const saveDevS = () => { try { localStorage.setItem('codestudio:study', JSON.stringify(devS)); } catch {} };
+
+/* ---------- Tela de estudo (página inteira) ---------- */
+let studyBack = null;
+function openStudy(title, sub, html, back){
+  $('#stTitle').textContent = title; $('#stSub').textContent = sub || '';
+  $('#stBody').innerHTML = `<div class="stwrap">${html}</div>`; $('#stBody').scrollTop = 0;
+  studyBack = back || null;
+  appEl.classList.add('study-open'); appEl.classList.remove('ex-open');
+  if (!isDesk()) { view = 'study'; } applyView();
+}
+function closeStudy(){
+  stopSpeak(); appEl.classList.remove('study-open');
+  if (!isDesk()) { view = 'learn'; sideView = 'learn'; }
+  applyView(); renderEngHome(); renderConcHome();
+  if (studyBack) { const f = studyBack; studyBack = null; f(); }
+}
+$('#stBack').onclick = () => closeStudy();
+
+/* ---------- Áudio (voz do aparelho) ---------- */
+let enVoice = null;
+function pickVoice(){ try { const vs = speechSynthesis.getVoices(); enVoice = vs.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google|Natural|Aria|Jenny/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch {} }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const speakRate = () => devS.slow ? 0.7 : 0.95;
+function speak(text, opts={}){
+  if (!('speechSynthesis' in window)) { toast('Seu navegador não tem voz disponível', true); return null; }
+  if (!opts.queue) speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (enVoice) u.voice = enVoice; u.rate = opts.rate || speakRate();
+  if (opts.onstart) u.onstart = opts.onstart; if (opts.onend) u.onend = opts.onend;
+  speechSynthesis.speak(u); return u;
+}
+function stopSpeak(){ try { speechSynthesis.cancel(); } catch {} $$('.sent.reading').forEach(s => s.classList.remove('reading')); const b = $('#readAll'); if (b) b.textContent = '🔊 Ouvir texto'; reading = false; }
+let reading = false;
+
+/* ---------- Dicionário palavra por palavra ---------- */
+function enLookup(raw, gloss){
+  const w = raw.toLowerCase().replace(/[’]/g, "'").replace(/^[^a-z0-9']+|[^a-z0-9'-]+$/g, '');
+  if (!w) return null;
+  const G = gloss || {};
+  const tryW = x => G[x] ? { base:x, tr:G[x] } : (EN_DICT[x] ? { base:x, tr:EN_DICT[x] } : null);
+  let r = tryW(w); if (r) return { ...r, word:w };
+  const c = [];
+  if (w.endsWith("'s")) c.push(w.slice(0, -2));
+  if (w.endsWith('ies')) c.push(w.slice(0, -3) + 'y');
+  if (w.endsWith('es')) c.push(w.slice(0, -2));
+  if (w.endsWith('s')) c.push(w.slice(0, -1));
+  if (w.endsWith('ied')) c.push(w.slice(0, -3) + 'y');
+  if (w.endsWith('ed')) { c.push(w.slice(0, -2)); c.push(w.slice(0, -1)); if (/(.)\1ed$/.test(w)) c.push(w.slice(0, -3)); }
+  if (w.endsWith('ing')) { c.push(w.slice(0, -3)); c.push(w.slice(0, -3) + 'e'); if (/(.)\1ing$/.test(w)) c.push(w.slice(0, -4)); }
+  if (w.endsWith('ly')) c.push(w.slice(0, -2));
+  if (w.endsWith('er')) c.push(w.slice(0, -2));
+  for (const x of c) { r = tryW(x); if (r) return { ...r, word:w, form:true }; }
+  if (w.includes('-')) { const parts = w.split('-').map(p => tryW(p)); if (parts.every(Boolean)) return { base:w, tr: parts.map(p => p.tr.split(',')[0]).join(' + '), word:w }; }
+  if (/^\d+$/.test(w)) return { base:w, tr:w, word:w };
+  return null;
+}
+function wordsHTML(sentence){
+  return sentence.split(/(\s+)/).map(tok => /^\s+$/.test(tok) ? tok : `<span class="w">${esc(tok)}</span>`).join('');
+}
+function showWord(raw, gloss){
+  const r = enLookup(raw, gloss); const clean = raw.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9'-]+$/g, '');
+  speak(clean, { rate: 0.85 });
+  const saved = r && prog.eng.words[r.base];
+  overlay(`<div class="sheet"><div class="dlg wordcard"><div class="wc-w">${esc(clean)} <button class="ibtn" id="wcSay" title="Ouvir">🔊</button></div>
+    ${r ? `<div class="wc-tr">${esc(r.tr)}</div>${r.form && r.base !== r.word ? `<div class="wc-sub">forma de <b>${esc(r.base)}</b></div>` : ''}` : `<div class="wc-tr" style="color:var(--fg2)">Tradução não encontrada no glossário.</div><a class="wc-link" href="https://translate.google.com/?sl=en&tl=pt&text=${encodeURIComponent(clean)}" target="_blank" rel="noopener">Abrir no Google Tradutor ↗</a>`}
+    <div class="acts">${r ? `<button class="btn ${saved ? 'sec2' : 'grad'}" id="wcSave">${saved ? '✓ Salva no vocabulário' : '⭐ Salvar palavra'}</button>` : ''}<button class="btn sec2" id="wcClose">Fechar</button></div></div></div>`, (o, close) => {
+    o.querySelector('#wcSay').onclick = () => speak(clean, { rate: 0.75 });
+    o.querySelector('#wcClose').onclick = close;
+    const sv = o.querySelector('#wcSave');
+    if (sv && !saved) sv.onclick = () => { prog.eng.words[r.base] = { tr: r.tr, box: 0, due: Date.now(), t: Date.now() }; saveProg(); sv.textContent = '✓ Salva no vocabulário'; sv.className = 'btn sec2'; };
+  });
+}
+
+/* ---------- Questionário genérico (múltipla escolha / ouvir) ---------- */
+function renderQuiz(box, qs, onDone){
+  let answered = 0, right = 0;
+  box.innerHTML = qs.map((q, i) => `<div class="qz" data-i="${i}"><div class="qz-n">Questão ${i + 1} de ${qs.length}${q.type === 'listen' ? ' · 🎧 ouvir' : ''}</div>
+    ${q.type === 'listen' ? `<div class="qz-q">Ouça e escolha o que foi dito:</div><button class="btn sec2 qz-play" data-say="${esc(q.say)}">🔊 Tocar áudio</button>` : `<div class="qz-q">${q.q}</div>`}
+    <div class="qz-opts">${q.opts.map((o, j) => `<button class="qz-o" data-j="${j}"><span class="qz-l">${'ABCDE'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="qz-exp"></div></div>`).join('') + `<div class="qz-end"></div>`;
+  box.querySelectorAll('.qz-play').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: devS.slow ? 0.7 : 0.9 }));
+  box.querySelectorAll('.qz').forEach(el => {
+    const q = qs[+el.dataset.i];
+    el.querySelectorAll('.qz-o').forEach(b => b.onclick = () => {
+      if (el.classList.contains('done')) return; el.classList.add('done');
+      const j = +b.dataset.j; const ok = j === q.a; answered++; if (ok) right++;
+      el.querySelectorAll('.qz-o').forEach(x => { const k = +x.dataset.j; if (k === q.a) x.classList.add('right'); else if (k === j) x.classList.add('wrong'); });
+      el.querySelector('.qz-exp').innerHTML = `<div class="${ok ? 'ok' : 'no'}">${ok ? '✓ Correto!' : '✗ Não foi dessa vez.'}</div><div>${q.exp}</div>`;
+      if (answered === qs.length) { const end = box.querySelector('.qz-end'); end.innerHTML = `<div class="fb ${right === qs.length ? 'good' : 'run'}"><div class="fb-t">${right === qs.length ? '🎉 ' : ''}Você acertou ${right} de ${qs.length}</div></div>`; onDone && onDone(right, qs.length); }
+    });
+  });
+}
+
+/* ---------- Inglês: tela inicial ---------- */
+function renderEngHome(){
+  const el = $('#engHome'); if (!el) return;
+  const readN = EN_TEXTS.filter(t => prog.eng.read[t.id]).length, gramN = EN_GRAMMAR.filter(g => prog.eng.gram[g.id]).length;
+  const words = Object.keys(prog.eng.words); const due = words.filter(w => prog.eng.words[w].due <= endOfToday() && !prog.eng.words[w].mastered);
+  el.innerHTML = `<div class="hero eng">
+      <div class="hero-top"><div><div class="hero-t">🇺🇸 Inglês para tecnologia</div><div class="hero-s">${readN}/${EN_TEXTS.length} textos · ${gramN}/${EN_GRAMMAR.length} lições de gramática · ${words.length} palavra${words.length === 1 ? '' : 's'} salva${words.length === 1 ? '' : 's'}</div></div></div>
+      <button class="btn full ${due.length ? 'grad' : 'sec2'}" id="vocabBtn">🗂️ Revisar vocabulário${due.length ? ` (${due.length} hoje)` : ''}</button>
+      <label class="slow"><span>🐢 Áudio mais lento</span><span class="switch"><input type="checkbox" id="slowT" ${devS.slow ? 'checked' : ''}><span></span></span></label>
+    </div>
+    <div class="sec" style="cursor:default">📰 Leitura — textos de tecnologia</div>
+    ${EN_TEXTS.map(t => { const r = prog.eng.read[t.id]; return `<button class="stcard" data-text="${t.id}"><span class="lvl">${t.level}</span><span class="st-t"><b>${esc(t.title)}</b><small>${esc(t.topic)} · ${t.qs.length} exercícios</small></span>${r ? `<span class="okpill">✓ ${r.score}/${r.total}</span>` : '<span class="go">›</span>'}</button>`; }).join('')}
+    <div class="sec" style="cursor:default;margin-top:14px">📘 Gramática</div>
+    ${EN_GRAMMAR.map((g, i) => { const r = prog.eng.gram[g.id]; return `<button class="stcard" data-gram="${g.id}"><span class="lvl g">${i + 1}</span><span class="st-t"><b>${esc(g.title)}</b><small>${esc(g.sub)}</small></span>${r ? `<span class="okpill">✓ ${r.score}/${r.total}</span>` : '<span class="go">›</span>'}</button>`; }).join('')}
+    <div class="card">Dica: nos textos, <b>toque em qualquer palavra</b> para ver a tradução, ouvir a pronúncia e salvar no seu vocabulário.</div>`;
+  $('#slowT').onchange = e => { devS.slow = e.target.checked; saveDevS(); };
+  $('#vocabBtn').onclick = () => openVocab();
+}
+$('#engHome') && $('#engHome').addEventListener('click', e => {
+  const t = e.target.closest('[data-text]'); if (t) openText(t.dataset.text);
+  const g = e.target.closest('[data-gram]'); if (g) openGrammar(g.dataset.gram);
+});
+function openText(id){
+  const t = EN_TEXTS.find(x => x.id === id); if (!t) return;
+  let si = 0;
+  const parasHTML = t.paras.map((p, pi) => {
+    const sents = p.en.split(/(?<=[.!?])\s+/);
+    return `<div class="para"><p class="en">${sents.map(s => `<span class="sent" data-s="${si++}">${wordsHTML(s)}</span>`).join(' ')}</p>
+      <button class="trbtn" data-p="${pi}">🇧🇷 Ver tradução</button><p class="pt" style="display:none">${esc(p.pt)}</p></div>`;
+  }).join('');
+  openStudy(t.title, `Inglês · ${t.level} · ${t.topic}`, `
+    <div class="readbar"><button class="btn grad" id="readAll">🔊 Ouvir texto</button><button class="btn sec2" id="allTr">🇧🇷 Tradução completa</button></div>
+    <div class="reader">${parasHTML}</div>
+    <div class="sec" style="cursor:default;margin-top:18px">✏️ Exercícios</div><div id="txQuiz"></div>`);
+  const body = $('#stBody');
+  body.querySelectorAll('.w').forEach(w => w.onclick = () => showWord(w.textContent, t.gloss));
+  body.querySelectorAll('.trbtn').forEach(b => b.onclick = () => { const p = b.nextElementSibling; const on = p.style.display === 'none'; p.style.display = on ? '' : 'none'; b.textContent = on ? '🇧🇷 Esconder tradução' : '🇧🇷 Ver tradução'; });
+  $('#allTr').onclick = () => { const ps = body.querySelectorAll('.pt'); const on = [...ps].some(p => p.style.display === 'none'); ps.forEach(p => p.style.display = on ? '' : 'none'); body.querySelectorAll('.trbtn').forEach(b => b.textContent = on ? '🇧🇷 Esconder tradução' : '🇧🇷 Ver tradução'); };
+  $('#readAll').onclick = () => {
+    if (reading) { stopSpeak(); return; }
+    reading = true; $('#readAll').textContent = '⏹ Parar'; speechSynthesis.cancel();
+    const sents = [...body.querySelectorAll('.sent')];
+    sents.forEach((s, i) => speak(s.textContent, { queue: true, onstart: () => { sents.forEach(x => x.classList.remove('reading')); s.classList.add('reading'); s.scrollIntoView({ behavior:'smooth', block:'center' }); }, onend: () => { if (i === sents.length - 1) stopSpeak(); } }));
+  };
+  renderQuiz($('#txQuiz'), t.qs, (r, n) => { const prev = prog.eng.read[id]; prog.eng.read[id] = { score: Math.max(r, prev ? prev.score : 0), total: n, t: Date.now() }; saveProg(); });
+}
+function openGrammar(id){
+  const g = EN_GRAMMAR.find(x => x.id === id); if (!g) return;
+  openStudy(g.title, `Gramática · ${g.sub}`, `<div class="excard lesson">${g.html}</div>
+    <div class="sec" style="cursor:default">🔊 Exemplos (toque para ouvir)</div>
+    ${g.ex.map(s => `<button class="exsay" data-say="${esc(s)}"><span>🔊</span><span>${esc(s)}</span></button>`).join('')}
+    <div class="sec" style="cursor:default;margin-top:16px">✏️ Pratique</div><div id="grQuiz"></div>`);
+  $('#stBody').querySelectorAll('.exsay').forEach(b => b.onclick = () => speak(b.dataset.say));
+  renderQuiz($('#grQuiz'), g.qs, (r, n) => { const prev = prog.eng.gram[id]; prog.eng.gram[id] = { score: Math.max(r, prev ? prev.score : 0), total: n, t: Date.now() }; saveProg(); });
+}
+function openVocab(){
+  const words = Object.entries(prog.eng.words);
+  if (!words.length) { toast('Toque nas palavras dos textos e salve para revisar aqui ⭐'); return; }
+  let queue = words.filter(([, v]) => v.due <= endOfToday() && !v.mastered).map(([w]) => w);
+  const all = !queue.length; if (all) queue = words.map(([w]) => w);
+  let i = 0, ok = 0;
+  const show = () => {
+    if (i >= queue.length) { $('#stBody').innerHTML = `<div class="stwrap"><div class="fb good"><div class="fb-t">🎉 Revisão concluída</div><div>Você lembrou ${ok} de ${queue.length} palavras.</div><button class="btn full grad" id="vcEnd" style="margin-top:12px">Voltar</button></div></div>`; $('#vcEnd').onclick = closeStudy; return; }
+    const w = queue[i], v = prog.eng.words[w];
+    $('#stBody').innerHTML = `<div class="stwrap"><div class="flash" id="flash"><div class="fl-n">${i + 1} de ${queue.length}${all ? ' (revisão livre)' : ''}</div><div class="fl-w">${esc(w)}</div><button class="btn sec2" id="flSay">🔊 Ouvir</button><div class="fl-tr" id="flTr" style="visibility:hidden">${esc(v.tr)}</div><button class="btn full grad" id="flShow">Mostrar tradução</button>
+      <div class="fl-acts" id="flActs" style="display:none"><button class="btn sec2" id="flNo">😕 Não lembrei</button><button class="btn grad" id="flYes">✓ Lembrei</button></div></div>
+      <button class="chipbtn" id="flDel" style="margin-top:12px">Remover palavra do vocabulário</button></div>`;
+    speak(w, { rate: 0.85 });
+    $('#flSay').onclick = () => speak(w, { rate: 0.8 });
+    $('#flShow').onclick = () => { $('#flTr').style.visibility = 'visible'; $('#flShow').style.display = 'none'; $('#flActs').style.display = ''; };
+    const rate = good => { const now = Date.now(); if (good) { ok++; v.box = (v.box || 0) + 1; if (v.box > SRS_DAYS.length) v.mastered = true; else v.due = now + SRS_DAYS[v.box - 1] * DAY; } else { v.box = 0; v.due = now + DAY; } v.t = now; saveProg(); i++; show(); };
+    $('#flYes').onclick = () => rate(true); $('#flNo').onclick = () => rate(false);
+    $('#flDel').onclick = () => { delete prog.eng.words[w]; saveProg(); queue.splice(i, 1); show(); };
+  };
+  openStudy('Vocabulário', `${words.length} palavra${words.length === 1 ? '' : 's'} salva${words.length === 1 ? '' : 's'} · revisão espaçada`, '');
+  show();
+}
+
+/* ---------- Concursos ---------- */
+const concStats = ids => { const ans = ids.filter(id => prog.conc[id]); const ok = ans.filter(id => prog.conc[id].ok).length; return { ans: ans.length, ok, pct: ans.length ? Math.round(ok / ans.length * 100) : 0 }; };
+const concErrors = () => CONC_Q.filter(q => prog.conc[q.id] && !prog.conc[q.id].ok).map(q => q.id);
+function renderConcHome(){
+  const el = $('#concHome'); if (!el) return;
+  const s = concStats(CONC_Q.map(q => q.id)); const errs = concErrors();
+  el.innerHTML = `<div class="hero conc">
+      <div class="hero-top"><div><div class="hero-t">🏛️ Concursos de TI</div><div class="hero-s">${s.ans}/${CONC_Q.length} questões respondidas · ${s.pct}% de acerto</div></div><div class="ring" style="--p:${s.pct}"><span>${s.pct}%</span></div></div>
+      <button class="btn full grad" id="cSim">⏱️ Simulado (20 questões, 40 min)</button>
+      <div class="tr-grid" style="margin-top:8px"><button id="cRand"><span>🔀</span><b>Questões aleatórias</b><small>treino livre com correção</small></button><button id="cErr"><span>📕</span><b>Refazer erradas</b><small>${errs.length} ${errs.length === 1 ? 'questão' : 'questões'}</small></button></div>
+    </div>
+    <div class="sec" style="cursor:default">📚 Por assunto</div>
+    ${CONC_TOPICS.map(t => { const ids = CONC_Q.filter(q => q.topic === t.id).map(q => q.id); const st = concStats(ids); return `<button class="stcard" data-topic="${t.id}"><span class="lvl c">${t.ic}</span><span class="st-t"><b>${esc(t.t)}</b><small>${st.ans}/${ids.length} respondidas${st.ans ? ` · ${st.pct}% de acerto` : ''}</small></span><span class="go">›</span></button>`; }).join('')}
+    <div class="card">Questões originais no estilo das bancas (Cebraspe/CESPE, FCC, FGV, VUNESP), com explicação de cada resposta.</div>`;
+  $('#cSim').onclick = () => startConc(shuffle(CONC_Q.map(q => q.id)).slice(0, 20), 'sim');
+  $('#cRand').onclick = () => startConc(shuffle(CONC_Q.map(q => q.id)), 'free');
+  $('#cErr').onclick = () => { const e = concErrors(); if (!e.length) { toast('Nenhuma questão errada pendente 🎉'); return; } startConc(shuffle(e), 'err'); };
+}
+$('#concHome') && $('#concHome').addEventListener('click', e => { const t = e.target.closest('[data-topic]'); if (t) startConc(CONC_Q.filter(q => q.topic === t.dataset.topic).map(q => q.id), 'topic', t.dataset.topic); });
+function shuffle(a){ const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+let cs = null, csTimer = null;
+function startConc(ids, mode, topic){
+  cs = { ids, mode, i: 0, answers: {}, start: Date.now(), topic };
+  const title = mode === 'sim' ? 'Simulado' : mode === 'err' ? 'Refazer erradas' : mode === 'topic' ? CONC_TOPICS.find(t => t.id === topic).t : 'Questões aleatórias';
+  openStudy(title, `Concursos de TI · ${ids.length} questões`, '');
+  clearInterval(csTimer);
+  if (mode === 'sim') csTimer = setInterval(() => { const el = $('#csTime'); if (!el || !cs) return clearInterval(csTimer); const s = Math.floor((Date.now() - cs.start) / 1000), left = 40 * 60 - s; el.textContent = left > 0 ? `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '⏱ tempo esgotado'; el.classList.toggle('over', left <= 0); }, 1000);
+  showConcQ();
+}
+function recordConc(q, ok){ const r = prog.conc[q.id] || { n:0, nOk:0 }; r.n++; if (ok) r.nOk++; r.ok = ok; r.t = Date.now(); prog.conc[q.id] = r; saveProg(); }
+function showConcQ(){
+  const q = EX_Q(cs.ids[cs.i]); const sim = cs.mode === 'sim'; const topic = CONC_TOPICS.find(t => t.id === q.topic);
+  const prev = cs.answers[q.id];
+  const opts = q.type === 'ce' ? ['Certo', 'Errado'] : q.opts;
+  $('#stBody').innerHTML = `<div class="stwrap">
+    <div class="cq-top"><span>${cs.i + 1}/${cs.ids.length}</span><span class="cq-tag">${esc(q.banca)}${q.type === 'ce' ? ' · Certo/Errado' : ''}</span><span class="cq-tag t">${topic.ic} ${esc(topic.t)}</span>${sim ? '<span class="bn-timer" id="csTime">⏱</span>' : ''}</div>
+    <div class="cq-bar"><i style="width:${Math.round((cs.i) / cs.ids.length * 100)}%"></i></div>
+    <div class="excard cq-q">${q.q}</div>
+    <div class="qz-opts cq-opts">${opts.map((o, j) => `<button class="qz-o ${prev && prev.j === j ? 'sel' : ''}" data-j="${j}"><span class="qz-l">${q.type === 'ce' ? (j ? 'E' : 'C') : 'ABCDE'[j]}</span><span>${q.type === 'ce' ? o : o}</span></button>`).join('')}</div>
+    <div id="cqExp"></div>
+    <div class="cq-nav"><button class="btn sec2" id="cqPrev" ${cs.i === 0 ? 'disabled' : ''}>‹ Anterior</button><button class="btn grad" id="cqNext">${cs.i === cs.ids.length - 1 ? (sim ? 'Entregar simulado' : 'Concluir') : 'Próxima ›'}</button></div></div>`;
+  const correctJ = q.type === 'ce' ? (q.a ? 0 : 1) : q.a;
+  const reveal = (j) => {
+    $$('.cq-opts .qz-o').forEach(b => { const k = +b.dataset.j; b.classList.remove('sel'); if (k === correctJ) b.classList.add('right'); else if (k === j) b.classList.add('wrong'); });
+    const ok = j === correctJ;
+    $('#cqExp').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}"><div class="fb-t">${ok ? '✓ Correto!' : '✗ Errado'} — gabarito: ${q.type === 'ce' ? (q.a ? 'CERTO' : 'ERRADO') : 'ABCDE'[q.a]}</div><div class="cq-e">${q.exp}</div></div>`;
+  };
+  if (!sim && prev) reveal(prev.j);
+  $$('.cq-opts .qz-o').forEach(b => b.onclick = () => {
+    const j = +b.dataset.j;
+    if (sim) { cs.answers[q.id] = { j }; $$('.cq-opts .qz-o').forEach(x => x.classList.toggle('sel', x === b)); return; }
+    if (cs.answers[q.id]) return;
+    cs.answers[q.id] = { j }; recordConc(q, j === correctJ); reveal(j); setTimeout(() => $('#cqExp').scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+  });
+  $('#cqPrev').onclick = () => { if (cs.i > 0) { cs.i--; showConcQ(); } };
+  $('#cqNext').onclick = () => { if (cs.i < cs.ids.length - 1) { cs.i++; showConcQ(); $('#stBody').scrollTop = 0; } else finishConc(); };
+}
+const EX_Q = id => CONC_Q.find(q => q.id === id);
+function finishConc(){
+  clearInterval(csTimer);
+  const sim = cs.mode === 'sim'; let ok = 0;
+  const rows = cs.ids.map((id, i) => { const q = EX_Q(id), a = cs.answers[id]; const cj = q.type === 'ce' ? (q.a ? 0 : 1) : q.a; const right = a && a.j === cj; if (right) ok++;
+    if (sim && a) recordConc(q, right);
+    const lbl = j => q.type === 'ce' ? (j ? 'E' : 'C') : 'ABCDE'[j];
+    return `<details class="cr ${right ? 'ok' : 'no'}"><summary><span>${right ? '✓' : a ? '✗' : '—'}</span><span class="cr-q">${i + 1}. ${q.q.replace(/<[^>]+>/g, '').slice(0, 90)}…</span></summary><div class="cr-b"><div>${q.q}</div><div class="cr-a">Sua resposta: <b>${a ? lbl(a.j) : 'em branco'}</b> · Gabarito: <b>${lbl(cj)}</b></div><div class="cq-e">${q.exp}</div></div></details>`; }).join('');
+  const mins = Math.round((Date.now() - cs.start) / 60000);
+  const pct = Math.round(ok / cs.ids.length * 100);
+  $('#stBody').innerHTML = `<div class="stwrap"><div class="fb ${pct >= 70 ? 'good' : 'run'}"><div class="fb-t">${pct >= 70 ? '🎉 ' : ''}${ok} de ${cs.ids.length} (${pct}%)</div><div>${sim ? `Tempo: ${mins} min. ` : ''}${pct >= 80 ? 'Excelente desempenho!' : pct >= 60 ? 'Bom! Revise as erradas abaixo.' : 'Continue treinando — veja as explicações abaixo.'}</div></div>
+    <div class="sec" style="cursor:default">Correção (toque para ver a explicação)</div>${rows}
+    <button class="btn full grad" id="crEnd" style="margin-top:14px">Voltar aos concursos</button></div>`;
+  $('#crEnd').onclick = closeStudy; cs = null; saveProg();
+}
+
 /* ---------------- Início ---------------- */
 (async () => {
   setAppHeight();
   await loadLocal();
   renderLearn(); renderAll();
   if (state.active) openFile(state.active, {silent:true, stay:true}); else showEditor(false);
-  renderTrail(); setLearnTab('ex');
+  renderTrail(); renderEngHome(); renderConcHome(); setLearnTab((() => { try { return localStorage.getItem('codestudio:learntab') || 'ex'; } catch { return 'ex'; } })());
   applyView(); setPtab('term');
   termLine('Luna Studio — Python 3.12 + SQLite', 'info');
   termLine('Toque em ▶ Executar para rodar o arquivo aberto. Aqui embaixo você também pode digitar comandos.', 'dim');
