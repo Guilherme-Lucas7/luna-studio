@@ -738,6 +738,35 @@ body.touch.edfocus #exEditbar.enabled + #exKeybar{border-top:0}
 #exEditbar button.danger{color:#ff9db0}
 #exEditbar .sep{flex:none;width:1px;background:var(--line2);margin:6px 2px}
 
+
+/* ===== Treino ===== */
+.trainbox{margin:0 6px 12px;display:flex;flex-direction:column;gap:8px}
+.tr-main{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--surface);text-align:left;border:1px solid var(--line2)}
+.tr-main.hot{background:linear-gradient(135deg,rgba(236,72,153,.22),rgba(168,85,247,.18));border-color:rgba(236,72,153,.45)}
+.tr-ic{font-size:24px}
+.tr-tx{flex:1;min-width:0}.tr-tx b{display:block;font-size:15.5px}.tr-tx small{display:block;color:var(--fg2);font-size:12.5px;margin-top:2px}
+.tr-go{font-weight:800;color:#f9a8d4;white-space:nowrap}
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tr-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;background:var(--surface);text-align:left}
+.tr-grid button span{font-size:20px;margin-bottom:4px}.tr-grid b{font-size:14px}.tr-grid small{color:var(--fg2);font-size:12px}
+.tr-grid button:active,.tr-main:active{background:var(--surface3)}
+.chal{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--surface);cursor:pointer}
+.chal>span:first-child{font-size:20px}
+.trks{overflow-x:auto;scrollbar-width:none}.trks::-webkit-scrollbar{display:none}
+.trk{flex:0 0 auto;min-width:118px}
+.mini{font-size:12px;margin-left:2px}.mini.tm{color:var(--fg3);font-weight:600}
+#exBanner{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 12px;background:#18121f;border-bottom:1px solid var(--line);font-size:13px}
+.bn-s{font-weight:700;color:#f9a8d4}.bn-c{font-weight:700;color:#d4a5ff}
+.bn-skip{margin-left:auto;height:28px;padding:0 10px;border-radius:8px;background:var(--surface);font-size:12.5px;font-weight:600}
+.bn-skip+.bn-skip{margin-left:0}
+.bn-timer{margin-left:auto;font-family:var(--mono);font-weight:700;padding:3px 10px;border-radius:8px;background:var(--surface)}
+.bn-timer.over{background:rgba(244,135,113,.2);color:var(--red)}
+#exHint:disabled{opacity:.5}
+.sheet .eb{align-items:center}.eb-t{display:flex;flex-direction:column;min-width:0}.eb-t b{font-size:15px}.eb-t small{color:var(--fg2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70vw}
+.sheet.report{max-width:720px}
+pre.rep{max-height:48vh;overflow:auto;background:#0f0c14;border-radius:10px;padding:12px;font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre-wrap;color:#e6e6e6;margin:0 0 6px}
+.fbadge.int{background:rgba(227,179,65,.14);color:var(--yellow)}
+
 /* Sheets, diálogos, toast */
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
 #overlay.on{display:flex}
@@ -1011,9 +1040,10 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
         <button class="ibtn" id="exPrev" title="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="ibtn" id="exNext" title="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
+      <div id="exBanner" style="display:none"></div>
       <div id="exBody">
         <div class="exwrap">
-          <div class="excard lesson"><div class="lbl">📘 Lição</div><div id="exLesson"></div></div>
+          <div class="excard lesson" id="exLessonCard"></div>
           <div class="excard task" id="exTask"></div>
           <div class="exed"><div id="exEditor"></div></div>
           <div class="exacts">
@@ -2884,6 +2914,7 @@ const PY_EX = [
   start:``,
   sol:`nome = input("Nome: ")\nprint(f"Bem-vinda, {nome}!")`,
   test:`assert "Bem-vinda, Lwyza!" in __out__, 'Deve aparecer: Bem-vinda, Lwyza!'`,
+  cases:[{ inputs:['Maria'], test:`assert "Bem-vinda, Maria!" in __out__, 'Deve funcionar para qualquer nome digitado'` }],
   hint:`nome = input("Nome: ") e depois print(f"Bem-vinda, {nome}!")` },
 { id:'py-12', mod:'p3', t:'Convertendo para número',
   lesson:`<p>O <code>input()</code> sempre devolve <b>texto</b>. Para fazer contas, converta com <code>int()</code> ou <code>float()</code>.</p><pre>idade = int(input("Idade: "))\nprint(idade + 1)</pre>`,
@@ -2892,6 +2923,7 @@ const PY_EX = [
   start:`n = input("Número: ")\nprint(n * 2)  # isso não dá o dobro... por quê?\n`,
   sol:`n = int(input("Número: "))\nprint(n * 2)`,
   test:`assert _n(__out__).endswith("42"), 'O resultado mostrado deve ser 42 (converta com int)'`,
+  cases:[{ inputs:['7'], test:`assert _n(__out__).endswith("14"), 'Para 7 o resultado deve ser 14'` }, { inputs:['-5'], test:`assert _n(__out__).endswith("-10"), 'Para -5 o resultado deve ser -10'` }],
   hint:`Sem converter, "21" * 2 vira "2121". Use int(input(...)).` },
 { id:'py-13', mod:'p3', t:'Conta de restaurante',
   lesson:`<p>Você pode ler vários valores, um <code>input()</code> por vez.</p>`,
@@ -2900,6 +2932,7 @@ const PY_EX = [
   start:``,
   sol:`conta = float(input("Conta: "))\npessoas = int(input("Pessoas: "))\ncada = conta * 1.10 / pessoas\nprint(f"Cada pessoa paga R$ {cada:.2f}")`,
   test:`assert "Cada pessoa paga R$ 55.00" in __out__, 'Deve aparecer: Cada pessoa paga R$ 55.00'`,
+  cases:[{ inputs:['100','2'], test:`assert "Cada pessoa paga R$ 55.00" in __out__, 'Para conta 100 e 2 pessoas: R$ 55.00'` }, { inputs:['90','3'], test:`assert "Cada pessoa paga R$ 33.00" in __out__, 'Para conta 90 e 3 pessoas: R$ 33.00'` }],
   hint:`10% de serviço = multiplicar por 1.10. Depois divida pelo número de pessoas.` },
 
 /* ---------- 4. Decisões ---------- */
@@ -2908,21 +2941,21 @@ const PY_EX = [
   task:`Se <code>nota</code> for maior ou igual a 7, mostre <b>Aprovada</b>; senão, <b>Reprovada</b>.`,
   start:`nota = 8.5\n`,
   sol:`nota = 8.5\nif nota >= 7:\n    print("Aprovada")\nelse:\n    print("Reprovada")`,
-  test:`assert _n(__out__) == "Aprovada", 'Com nota 8.5 a saída deve ser Aprovada'\nimport re\nassert re.search(r"if\\s+nota", __src__), 'Use um if com a variável nota'`,
+  test:`assert _n(__out__) == "Aprovada", 'Com nota 8.5 a saída deve ser Aprovada'`,
   hint:`if nota >= 7: (com dois-pontos) e o print indentado na linha de baixo.` },
 { id:'py-15', mod:'p4', t:'elif',
   lesson:`<p>Use <code>elif</code> para testar várias condições em sequência. A primeira verdadeira é executada.</p><pre>if t > 30:\n    print("quente")\nelif t > 20:\n    print("agradável")\nelse:\n    print("frio")</pre>`,
   task:`Com <code>imc = 27.3</code>, mostre <b>Abaixo</b> (&lt; 18.5), <b>Normal</b> (&lt; 25), <b>Sobrepeso</b> (&lt; 30) ou <b>Obesidade</b>.`,
   start:`imc = 27.3\n`,
   sol:`imc = 27.3\nif imc < 18.5:\n    print("Abaixo")\nelif imc < 25:\n    print("Normal")\nelif imc < 30:\n    print("Sobrepeso")\nelse:\n    print("Obesidade")`,
-  test:`assert _n(__out__) == "Sobrepeso", 'Com imc 27.3 deve aparecer Sobrepeso'\nassert "elif" in __src__, 'Use elif'`,
+  test:`assert _n(__out__) == "Sobrepeso", 'Com imc 27.3 deve aparecer Sobrepeso'`,
   hint:`Teste do menor para o maior: if imc < 18.5 ... elif imc < 25 ... elif imc < 30 ... else` },
 { id:'py-16', mod:'p4', t:'and / or',
   lesson:`<p><code>and</code>: as duas condições precisam ser verdadeiras. <code>or</code>: basta uma. <code>not</code> inverte.</p><pre>if idade >= 18 and tem_cnh:\n    print("pode dirigir")</pre>`,
   task:`Um cliente ganha desconto se gastou mais de 500 <b>ou</b> se é <code>vip</code>. Mostre <b>Com desconto</b> ou <b>Sem desconto</b>.`,
   start:`gasto = 320\nvip = True\n`,
   sol:`gasto = 320\nvip = True\nif gasto > 500 or vip:\n    print("Com desconto")\nelse:\n    print("Sem desconto")`,
-  test:`assert _n(__out__) == "Com desconto", 'Como vip é True, deve aparecer Com desconto'\nassert " or " in __src__, 'Use o operador or'`,
+  test:`assert _n(__out__) == "Com desconto", 'Como vip é True, deve aparecer Com desconto'`,
   hint:`if gasto > 500 or vip:` },
 { id:'py-17', mod:'p4', t:'Par ou ímpar',
   lesson:`<p>Um número é par quando o resto da divisão por 2 é zero: <code>n % 2 == 0</code>.</p>`,
@@ -2931,13 +2964,14 @@ const PY_EX = [
   start:``,
   sol:`n = int(input("Número: "))\nif n % 2 == 0:\n    print("par")\nelse:\n    print("ímpar")`,
   test:`assert _n(__out__).endswith("ímpar"), 'Para 17 deve aparecer: ímpar'`,
+  cases:[{ inputs:['8'], test:`assert _n(__out__).split()[-1] == "par", 'Para 8 deve aparecer: par'` }, { inputs:['0'], test:`assert _n(__out__).split()[-1] == "par", 'Para 0 deve aparecer: par'` }],
   hint:`Use n % 2 == 0 na condição.` },
 { id:'py-18', mod:'p4', t:'Operador in',
   lesson:`<p><code>in</code> verifica se algo está dentro de um texto ou lista.</p><pre>if "a" in "casa":\n    print("tem a")</pre>`,
   task:`Se o <code>email</code> contiver <b>@</b>, mostre <b>E-mail válido</b>; senão, <b>E-mail inválido</b>.`,
   start:`email = "luna@studio.com"\n`,
   sol:`email = "luna@studio.com"\nif "@" in email:\n    print("E-mail válido")\nelse:\n    print("E-mail inválido")`,
-  test:`assert _n(__out__) == "E-mail válido", 'Deve aparecer: E-mail válido'\nassert " in email" in __src__, 'Use "@" in email'`,
+  test:`assert _n(__out__) == "E-mail válido", 'Deve aparecer: E-mail válido'`,
   hint:`if "@" in email:` },
 
 /* ---------- 5. Repetições ---------- */
@@ -2946,7 +2980,7 @@ const PY_EX = [
   task:`Mostre os números de <b>1 a 10</b>, um por linha.`,
   start:``,
   sol:`for i in range(1, 11):\n    print(i)`,
-  test:`assert _n(__out__) == "\\n".join(str(i) for i in range(1, 11)), 'Devem aparecer os números de 1 a 10, um por linha'\nassert "for" in __src__, 'Use um for'`,
+  test:`assert _n(__out__) == "\\n".join(str(i) for i in range(1, 11)), 'Devem aparecer os números de 1 a 10, um por linha'`,
   hint:`range(1, 11) vai de 1 até 10.` },
 { id:'py-20', mod:'p5', t:'Tabuada',
   lesson:`<p>Dentro do <code>for</code> você pode usar a variável do laço em contas e textos.</p>`,
@@ -2960,14 +2994,14 @@ const PY_EX = [
   task:`Calcule em <code>soma</code> a soma de todos os números de <b>1 a 100</b> e mostre o resultado.`,
   start:`soma = 0\n`,
   sol:`soma = 0\nfor i in range(1, 101):\n    soma += i\nprint(soma)`,
-  test:`assert soma == 5050, 'A soma de 1 a 100 é 5050'\nassert "for" in __src__ or "while" in __src__, 'Use um laço (for ou while)'`,
+  test:`assert soma == 5050, 'A soma de 1 a 100 é 5050'`,
   hint:`for i in range(1, 101): soma += i` },
 { id:'py-22', mod:'p5', t:'while',
   lesson:`<p><code>while</code> repete <b>enquanto</b> a condição for verdadeira. Cuidado para a condição mudar, senão o laço nunca para!</p><pre>x = 3\nwhile x > 0:\n    print(x)\n    x -= 1</pre>`,
   task:`Comece com <code>saldo = 1000</code>. A cada mês, ele rende 10%. Conte em <code>meses</code> quantos meses até o saldo passar de <b>2000</b> e mostre o número.`,
   start:`saldo = 1000\nmeses = 0\n`,
   sol:`saldo = 1000\nmeses = 0\nwhile saldo <= 2000:\n    saldo = saldo * 1.10\n    meses += 1\nprint(meses)`,
-  test:`assert meses == 8, 'São 8 meses até passar de 2000'\nassert "while" in __src__, 'Use while'`,
+  test:`assert meses == 8, 'São 8 meses até passar de 2000'`,
   hint:`while saldo <= 2000: multiplique o saldo por 1.10 e some 1 em meses.` },
 { id:'py-23', mod:'p5', t:'break',
   lesson:`<p><code>break</code> interrompe o laço na hora. <code>continue</code> pula para a próxima repetição.</p>`,
@@ -3117,7 +3151,7 @@ const PY_EX = [
   task:`Crie <code>converte(texto)</code> que retorna o número inteiro, ou <b>None</b> se o texto não for um número.`,
   start:``,
   sol:`def converte(texto):\n    try:\n        return int(texto)\n    except ValueError:\n        return None`,
-  test:`assert converte("42") == 42, 'converte("42") deve retornar 42'\nassert converte("abc") is None, 'converte("abc") deve retornar None'\nassert "try" in __src__, 'Use try/except'`,
+  test:`assert converte("42") == 42, 'converte("42") deve retornar 42'\nassert converte("abc") is None, 'converte("abc") deve retornar None'`,
   hint:`try: return int(texto) except ValueError: return None` },
 { id:'py-43', mod:'p10', t:'Divisão segura',
   lesson:`<p>Você pode tratar tipos diferentes de erro com vários <code>except</code>, e <code>raise</code> lança um erro de propósito.</p>`,
@@ -3648,25 +3682,153 @@ const IA_EX = [
 ];
 
 /* =====================================================================
-   EXERCÍCIOS — trilha, tela do exercício, corretor automático e progresso
+   Trilha ENTREVISTA TÉCNICA — problemas clássicos de processos seletivos
+   Testes ocultos com vários casos; qualquer solução correta é aceita.
+   ===================================================================== */
+const INT_MODULES = [
+  { id:'e1', t:'Aquecimento', d:'problemas curtos e muito cobrados' },
+  { id:'e2', t:'Listas e textos', d:'manipulação clássica de dados' },
+  { id:'e3', t:'Algoritmos', d:'busca, pilha, ótimo local' },
+  { id:'e4', t:'SQL de entrevista', d:'perguntas comuns para vagas de dados' },
+];
+const INT_INTRO = `<p>💼 <b>Modo entrevista:</b> sem lição e sem dica no começo. O cronômetro marca seu tempo. A correção usa <b>testes ocultos</b> com vários casos — qualquer solução correta é aceita.</p>`;
+const INT_EX = [
+{ id:'it-01', mod:'e1', lang:'py', min:10, t:'FizzBuzz',
+  task:`Crie <code>fizzbuzz(n)</code> que retorna uma <b>lista</b> de 1 até n onde: múltiplos de 3 viram <b>"Fizz"</b>, de 5 viram <b>"Buzz"</b>, de ambos <b>"FizzBuzz"</b>, e os outros números viram texto (ex.: <code>"1"</code>).`,
+  start:`def fizzbuzz(n):\n    pass\n`,
+  sol:`def fizzbuzz(n):\n    r = []\n    for i in range(1, n + 1):\n        if i % 15 == 0: r.append("FizzBuzz")\n        elif i % 3 == 0: r.append("Fizz")\n        elif i % 5 == 0: r.append("Buzz")\n        else: r.append(str(i))\n    return r`,
+  test:`assert fizzbuzz(5) == ["1", "2", "Fizz", "4", "Buzz"], 'fizzbuzz(5) deveria ser ["1", "2", "Fizz", "4", "Buzz"]'\nassert fizzbuzz(15)[-1] == "FizzBuzz", 'o 15 deve virar "FizzBuzz"'\nassert fizzbuzz(1) == ["1"], 'fizzbuzz(1) deveria ser ["1"]'\nassert fizzbuzz(0) == [], 'fizzbuzz(0) deveria ser []'\nassert len(fizzbuzz(100)) == 100 and fizzbuzz(100)[29] == "FizzBuzz", 'confira o caso do 30'`,
+  hint:`Teste o múltiplo de 15 primeiro (i % 15 == 0), depois 3, depois 5.` },
+{ id:'it-02', mod:'e1', lang:'py', min:10, t:'Palíndromo',
+  task:`Crie <code>eh_palindromo(texto)</code> que retorna True se o texto é igual de trás para frente, <b>ignorando espaços e maiúsculas/minúsculas</b>. Ex.: "Ame a ema" → True.`,
+  start:`def eh_palindromo(texto):\n    pass\n`,
+  sol:`def eh_palindromo(texto):\n    t = texto.replace(" ", "").lower()\n    return t == t[::-1]`,
+  test:`assert eh_palindromo("arara") is True, '"arara" é palíndromo'\nassert eh_palindromo("Ame a ema") is True, '"Ame a ema" é palíndromo (ignore espaços e maiúsculas)'\nassert eh_palindromo("python") is False, '"python" não é palíndromo'\nassert eh_palindromo("") is True, 'texto vazio conta como palíndromo'\nassert eh_palindromo("Socorram me subi no onibus em Marrocos") is True, 'frase longa também deve funcionar'`,
+  hint:`Tire os espaços, deixe tudo minúsculo e compare com o texto invertido ([::-1]).` },
+{ id:'it-03', mod:'e1', lang:'py', min:10, t:'Anagramas',
+  task:`Crie <code>sao_anagramas(a, b)</code> que retorna True se as duas palavras têm exatamente as mesmas letras (em qualquer ordem), ignorando maiúsculas.`,
+  start:`def sao_anagramas(a, b):\n    pass\n`,
+  sol:`def sao_anagramas(a, b):\n    return sorted(a.lower()) == sorted(b.lower())`,
+  test:`assert sao_anagramas("amor", "Roma") is True, '"amor" e "Roma" são anagramas'\nassert sao_anagramas("pedra", "perda") is True, '"pedra" e "perda" são anagramas'\nassert sao_anagramas("casa", "cassa") is False, 'quantidades de letras diferentes não são anagramas'\nassert sao_anagramas("abc", "abd") is False, '"abc" e "abd" não são anagramas'`,
+  hint:`Compare as letras ordenadas: sorted(a.lower()) == sorted(b.lower()).` },
+{ id:'it-04', mod:'e1', lang:'py', min:12, t:'Segundo maior',
+  task:`Crie <code>segundo_maior(nums)</code> que retorna o segundo <b>maior valor distinto</b> da lista, ou <b>None</b> se não existir.`,
+  start:`def segundo_maior(nums):\n    pass\n`,
+  sol:`def segundo_maior(nums):\n    distintos = sorted(set(nums), reverse=True)\n    return distintos[1] if len(distintos) >= 2 else None`,
+  test:`assert segundo_maior([3, 9, 5, 9]) == 5, 'segundo_maior([3, 9, 5, 9]) = 5 (o 9 repetido conta uma vez)'\nassert segundo_maior([1, 2]) == 1, 'segundo_maior([1, 2]) = 1'\nassert segundo_maior([7, 7, 7]) is None, 'sem segundo valor distinto → None'\nassert segundo_maior([]) is None, 'lista vazia → None'\nassert segundo_maior([-5, -2, -9]) == -5, 'funciona com negativos'`,
+  hint:`Use set() para tirar repetidos e ordene do maior para o menor.` },
+{ id:'it-05', mod:'e2', lang:'py', min:15, t:'Two Sum',
+  task:`Crie <code>dois_somam(nums, alvo)</code> que retorna os <b>índices</b> [i, j] (com i &lt; j) de dois números da lista que somam o alvo. Sempre existe exatamente uma resposta. Bônus: resolva percorrendo a lista uma vez só.`,
+  start:`def dois_somam(nums, alvo):\n    pass\n`,
+  sol:`def dois_somam(nums, alvo):\n    vistos = {}\n    for i, n in enumerate(nums):\n        if alvo - n in vistos:\n            return [vistos[alvo - n], i]\n        vistos[n] = i`,
+  test:`assert list(dois_somam([2, 7, 11, 15], 9)) == [0, 1], 'dois_somam([2, 7, 11, 15], 9) = [0, 1]'\nassert list(dois_somam([3, 2, 4], 6)) == [1, 2], 'dois_somam([3, 2, 4], 6) = [1, 2]'\nassert list(dois_somam([3, 3], 6)) == [0, 1], 'dois_somam([3, 3], 6) = [0, 1]'\nassert list(dois_somam([-1, 8, 4, 10], 9)) == [0, 3], 'funciona com negativos'\n_big = list(range(3000)); assert list(dois_somam(_big, 5997)) == [2998, 2999], 'deve funcionar em listas grandes'`,
+  hint:`Guarde num dicionário os números já vistos e seus índices; para cada n, veja se alvo - n já apareceu.` },
+{ id:'it-06', mod:'e2', lang:'py', min:12, t:'Primeiro caractere único',
+  task:`Crie <code>primeiro_unico(s)</code> que retorna o primeiro caractere que aparece <b>só uma vez</b> no texto, ou <b>None</b>.`,
+  start:`def primeiro_unico(s):\n    pass\n`,
+  sol:`def primeiro_unico(s):\n    cont = {}\n    for c in s:\n        cont[c] = cont.get(c, 0) + 1\n    for c in s:\n        if cont[c] == 1:\n            return c\n    return None`,
+  test:`assert primeiro_unico("abacate") == "b", 'primeiro_unico("abacate") = "b"'\nassert primeiro_unico("aabb") is None, 'sem caractere único → None'\nassert primeiro_unico("x") == "x", 'primeiro_unico("x") = "x"'\nassert primeiro_unico("swiss") == "w", 'primeiro_unico("swiss") = "w"'`,
+  hint:`Conte as ocorrências num dicionário e depois percorra o texto de novo procurando contagem 1.` },
+{ id:'it-07', mod:'e2', lang:'py', min:12, t:'Remover duplicados',
+  task:`Crie <code>unicos(lista)</code> que remove os repetidos <b>mantendo a ordem</b> da primeira aparição.`,
+  start:`def unicos(lista):\n    pass\n`,
+  sol:`def unicos(lista):\n    vistos = set()\n    r = []\n    for x in lista:\n        if x not in vistos:\n            vistos.add(x)\n            r.append(x)\n    return r`,
+  test:`assert unicos([3, 1, 3, 2, 1]) == [3, 1, 2], 'unicos([3, 1, 3, 2, 1]) = [3, 1, 2]'\nassert unicos(["b", "a", "b"]) == ["b", "a"], 'funciona com textos'\nassert unicos([]) == [], 'lista vazia → []'`,
+  hint:`Use um set para lembrar o que já apareceu e uma lista para manter a ordem.` },
+{ id:'it-08', mod:'e2', lang:'py', min:15, t:'Compressão de texto',
+  task:`Crie <code>comprimir(s)</code> que troca sequências repetidas pela letra + quantidade: <code>"aaabcc"</code> → <code>"a3b1c2"</code>. Texto vazio retorna "".`,
+  start:`def comprimir(s):\n    pass\n`,
+  sol:`def comprimir(s):\n    if not s:\n        return ""\n    r = []\n    atual, n = s[0], 1\n    for c in s[1:]:\n        if c == atual:\n            n += 1\n        else:\n            r.append(f"{atual}{n}")\n            atual, n = c, 1\n    r.append(f"{atual}{n}")\n    return "".join(r)`,
+  test:`assert comprimir("aaabcc") == "a3b1c2", 'comprimir("aaabcc") = "a3b1c2"'\nassert comprimir("") == "", 'texto vazio → ""'\nassert comprimir("a") == "a1", 'comprimir("a") = "a1"'\nassert comprimir("aabbaa") == "a2b2a2", 'comprimir("aabbaa") = "a2b2a2" (a volta conta de novo)'`,
+  hint:`Percorra guardando a letra atual e um contador; quando a letra mudar, registre e recomece.` },
+{ id:'it-09', mod:'e2', lang:'py', min:15, t:'Palavras mais frequentes',
+  task:`Crie <code>top_palavras(texto, k)</code> que retorna as <b>k palavras mais frequentes</b> (em minúsculas), da mais para a menos frequente. Em empate, ordem alfabética.`,
+  start:`def top_palavras(texto, k):\n    pass\n`,
+  sol:`def top_palavras(texto, k):\n    cont = {}\n    for p in texto.lower().split():\n        cont[p] = cont.get(p, 0) + 1\n    return [p for p, _ in sorted(cont.items(), key=lambda x: (-x[1], x[0]))[:k]]`,
+  test:`assert top_palavras("o gato e o cão e o rato", 2) == ["o", "e"], 'top_palavras("o gato e o cão e o rato", 2) = ["o", "e"]'\nassert top_palavras("B a b A c", 2) == ["a", "b"], 'empate → ordem alfabética, tudo minúsculo'\nassert top_palavras("um", 3) == ["um"], 'se houver menos palavras que k, retorne as que existem'`,
+  hint:`Conte num dicionário e ordene com key=lambda x: (-x[1], x[0]).` },
+{ id:'it-10', mod:'e3', lang:'py', min:15, t:'Parênteses balanceados',
+  task:`Crie <code>balanceado(s)</code> que retorna True se todos os <code>() [] {}</code> abrem e fecham na ordem certa. Ex.: <code>"([]{})"</code> → True, <code>"(]"</code> → False.`,
+  start:`def balanceado(s):\n    pass\n`,
+  sol:`def balanceado(s):\n    pares = {")": "(", "]": "[", "}": "{"}\n    pilha = []\n    for c in s:\n        if c in "([{":\n            pilha.append(c)\n        elif c in pares:\n            if not pilha or pilha.pop() != pares[c]:\n                return False\n    return not pilha`,
+  test:`assert balanceado("([]{})") is True, '"([]{})" é balanceado'\nassert balanceado("(]") is False, '"(]" não é balanceado'\nassert balanceado("((") is False, '"((" não fecha'\nassert balanceado("") is True, 'vazio é balanceado'\nassert balanceado("a(b[c]d)e") is True, 'ignore outros caracteres'\nassert balanceado("())(") is False, '"())(" não é balanceado'`,
+  hint:`Use uma pilha (lista): empilhe quem abre; ao fechar, o topo tem que ser o par correspondente.` },
+{ id:'it-11', mod:'e3', lang:'py', min:15, t:'Busca binária',
+  task:`Crie <code>busca_binaria(lista, alvo)</code> que, numa lista <b>ordenada</b>, retorna o índice do alvo ou <b>-1</b>. Não use <code>.index()</code> nem <code>in</code> — divida o intervalo ao meio a cada passo.`,
+  start:`def busca_binaria(lista, alvo):\n    pass\n`,
+  sol:`def busca_binaria(lista, alvo):\n    ini, fim = 0, len(lista) - 1\n    while ini <= fim:\n        meio = (ini + fim) // 2\n        if lista[meio] == alvo:\n            return meio\n        if lista[meio] < alvo:\n            ini = meio + 1\n        else:\n            fim = meio - 1\n    return -1`,
+  test:`assert busca_binaria([1, 3, 5, 7, 9], 7) == 3, 'busca_binaria([1, 3, 5, 7, 9], 7) = 3'\nassert busca_binaria([1, 3, 5, 7, 9], 4) == -1, 'alvo ausente → -1'\nassert busca_binaria([], 1) == -1, 'lista vazia → -1'\nassert busca_binaria(list(range(0, 2000, 2)), 1998) == 999, 'confira o último elemento'\nassert ".index(" not in __src__, 'não use .index()'`,
+  hint:`Mantenha ini e fim; olhe o meio; se o meio é menor que o alvo, descarte a metade esquerda.` },
+{ id:'it-12', mod:'e3', lang:'py', min:20, t:'Maior soma contínua',
+  task:`Crie <code>maior_soma(nums)</code> que retorna a <b>maior soma</b> de um trecho contínuo da lista (não vazia). Ex.: <code>[-2, 1, -3, 4, -1, 2, 1, -5, 4]</code> → 6 (trecho 4, -1, 2, 1).`,
+  start:`def maior_soma(nums):\n    pass\n`,
+  sol:`def maior_soma(nums):\n    melhor = atual = nums[0]\n    for n in nums[1:]:\n        atual = max(n, atual + n)\n        melhor = max(melhor, atual)\n    return melhor`,
+  test:`assert maior_soma([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6, 'resultado esperado: 6'\nassert maior_soma([5]) == 5, 'maior_soma([5]) = 5'\nassert maior_soma([-3, -1, -2]) == -1, 'só negativos → o maior deles (-1)'\nassert maior_soma([2, 3, -1, 4]) == 8, 'maior_soma([2, 3, -1, 4]) = 8'`,
+  hint:`Algoritmo de Kadane: em cada número decida se começa um trecho novo ou continua o atual: atual = max(n, atual + n).` },
+{ id:'it-13', mod:'e3', lang:'py', min:20, t:'Validar CPF',
+  task:`Crie <code>cpf_valido(cpf)</code> que recebe um CPF (com ou sem pontuação) e verifica os <b>dígitos verificadores</b>. CPFs com todos os dígitos iguais são inválidos.<br><small>Cálculo: multiplique os 9 primeiros dígitos por 10, 9, ..., 2; some; resto = soma × 10 % 11 (se der 10, vira 0) → 1º dígito. Repita com os 10 primeiros e pesos 11..2 → 2º dígito.</small>`,
+  start:`def cpf_valido(cpf):\n    pass\n`,
+  sol:`def cpf_valido(cpf):\n    d = [int(c) for c in cpf if c.isdigit()]\n    if len(d) != 11 or len(set(d)) == 1:\n        return False\n    for n in (9, 10):\n        soma = sum(d[i] * (n + 1 - i) for i in range(n))\n        dv = soma * 10 % 11 % 10\n        if dv != d[n]:\n            return False\n    return True`,
+  test:`assert cpf_valido("529.982.247-25") is True, '"529.982.247-25" é válido'\nassert cpf_valido("52998224725") is True, 'sem pontuação também deve funcionar'\nassert cpf_valido("529.982.247-26") is False, 'dígito errado → inválido'\nassert cpf_valido("111.111.111-11") is False, 'todos iguais → inválido'\nassert cpf_valido("123") is False, 'tamanho errado → inválido'`,
+  hint:`Extraia só os dígitos; calcule os dois verificadores com os pesos e compare com as posições 9 e 10.` },
+{ id:'it-14', mod:'e4', lang:'sql', min:10, t:'Segundo maior salário',
+  task:`Retorne o <b>segundo maior salário</b> distinto da tabela funcionarios (uma linha, uma coluna).`,
+  start:``, sol:`SELECT MAX(salario) FROM funcionarios WHERE salario < (SELECT MAX(salario) FROM funcionarios);`,
+  hint:`O maior salário entre os que são menores que o máximo — ou DISTINCT + ORDER BY + LIMIT 1 OFFSET 1.` },
+{ id:'it-15', mod:'e4', lang:'sql', min:12, t:'Acima da média do setor',
+  task:`Liste <b>nome</b>, <b>departamento</b> e <b>salario</b> dos funcionários que ganham <b>mais que a média do próprio departamento</b>.`,
+  start:``, sol:`SELECT f.nome, f.departamento, f.salario\nFROM funcionarios f\nWHERE f.salario > (SELECT AVG(salario) FROM funcionarios g WHERE g.departamento = f.departamento);`,
+  hint:`Subconsulta correlacionada: compare com AVG(salario) dos funcionários do mesmo departamento (g.departamento = f.departamento).` },
+{ id:'it-16', mod:'e4', lang:'sql', min:15, t:'Top 2 por categoria',
+  task:`Para cada <b>categoria</b>, mostre os <b>2 produtos mais caros</b>: categoria, nome e preco, ordenado por categoria e preço decrescente.`,
+  start:``, sol:`SELECT categoria, nome, preco FROM (\n  SELECT categoria, nome, preco,\n         ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY preco DESC) AS rn\n  FROM produtos\n) WHERE rn <= 2\nORDER BY categoria, preco DESC;`,
+  hint:`ROW_NUMBER() OVER (PARTITION BY categoria ORDER BY preco DESC) numa subconsulta, depois filtre rn <= 2.` },
+{ id:'it-17', mod:'e4', lang:'sql', min:15, t:'Taxa de cancelamento',
+  task:`Mostre em uma linha o <b>percentual de pedidos cancelados</b> (0 a 100), com 1 casa decimal.`,
+  start:``, sol:`SELECT ROUND(100.0 * SUM(CASE WHEN status = 'cancelado' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM pedidos;`,
+  hint:`SUM(CASE WHEN status = 'cancelado' THEN 1 ELSE 0 END) dividido por COUNT(*). Cuidado com divisão inteira: use 100.0.` },
+{ id:'it-18', mod:'e4', lang:'sql', min:20, t:'Receita mês a mês',
+  task:`Para cada <b>mês</b> (strftime('%Y-%m', data)), mostre a <b>receita</b> (soma de quantidade × preco_unitario, pedidos não cancelados, 2 casas) e a <b>variação %</b> em relação ao mês anterior (1 casa; NULL no primeiro mês). Ordene por mês.`,
+  start:``, sol:`WITH m AS (\n  SELECT strftime('%Y-%m', p.data) AS mes, SUM(i.quantidade * i.preco_unitario) AS receita\n  FROM pedidos p JOIN itens_pedido i ON i.pedido_id = p.id\n  WHERE p.status <> 'cancelado'\n  GROUP BY mes\n)\nSELECT mes, ROUND(receita, 2) AS receita,\n  ROUND(100.0 * (receita - LAG(receita) OVER (ORDER BY mes)) / LAG(receita) OVER (ORDER BY mes), 1) AS variacao\nFROM m ORDER BY mes;`,
+  hint:`Calcule a receita por mês num WITH e use LAG(receita) OVER (ORDER BY mes) para pegar o mês anterior.` },
+{ id:'it-19', mod:'e4', lang:'sql', min:15, t:'Clientes recorrentes',
+  task:`Liste o <b>nome</b> dos clientes que fizeram pedidos em <b>pelo menos 3 meses diferentes</b>, em ordem alfabética.`,
+  start:``, sol:`SELECT c.nome FROM clientes c JOIN pedidos p ON p.cliente_id = c.id\nGROUP BY c.id HAVING COUNT(DISTINCT strftime('%Y-%m', p.data)) >= 3\nORDER BY c.nome;`,
+  hint:`COUNT(DISTINCT strftime('%Y-%m', p.data)) no HAVING.` },
+];
+
+/* =====================================================================
+   EXERCÍCIOS — trilhas, treino (caderno de erros, revisão espaçada,
+   modo desafio, entrevista), corretor automático, relatório e progresso
    ===================================================================== */
 const TRACKS = {
   py:  { name:'Python', mods: PY_MODULES, ex: PY_EX, ext:'py' },
   sql: { name:'SQL', mods: SQL_MODULES, ex: SQL_EX, ext:'sql' },
   ia:  { name:'IA', mods: IA_MODULES, ex: IA_EX, ext:'ia' },
+  int: { name:'Entrevista', mods: INT_MODULES, ex: INT_EX, ext:'int' },
 };
-const TRK_LBL = { py:'PY', sql:'SQL', ia:'IA' };
+const TRK_LBL = { py:'PY', sql:'SQL', ia:'IA', int:'💼' };
 const EX_BY_ID = {}; for (const k in TRACKS) TRACKS[k].ex.forEach((e, i) => { e.track = k; e.idx = i; EX_BY_ID[e.id] = e; });
+const L = e => e.lang || (e.track === 'sql' ? 'sql' : 'py');
+const DAY = 86400000;
+const SRS_DAYS = [1, 3, 7, 15, 30];
 const PROG_KEY = 'codestudio:progress';
 let prog = (() => { try { return JSON.parse(lsGet0(PROG_KEY)) || {}; } catch { return {}; } })();
-prog.done = prog.done || {}; prog.code = prog.code || {}; prog.last = prog.last || {};
-let exTrack = prog.track || 'py';
+for (const k of ['done','code','last','att','errs','srs','chal']) prog[k] = prog[k] || {};
+let exTrack = TRACKS[prog.track] ? prog.track : 'py';
 let curEx = null;
+let sess = null;          // sessão de treino: { kind, queue, i, ok, fail, failed:Set }
+let exStartT = 0, exTimerI = null;
 const openMods = new Set();
 function saveProg(push=true){ try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch {} if (push) scheduleSync(); }
 const isDone = id => !!prog.done[id];
-function nextEx(track){ const list = TRACKS[track].ex; return list.find(e => !isDone(e.id)) || null; }
+const endOfToday = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); };
+function nextEx(track){ return TRACKS[track].ex.find(e => !isDone(e.id)) || null; }
 function trackCount(track){ const list = TRACKS[track].ex; return [list.filter(e => isDone(e.id)).length, list.length]; }
+const dueReviews = () => Object.entries(prog.srs).filter(([id, s]) => EX_BY_ID[id] && !s.mastered && s.due <= endOfToday()).sort((a, b) => a[1].due - b[1].due).map(([id]) => id);
+const openErrors = () => Object.entries(prog.errs).filter(([id, s]) => EX_BY_ID[id] && s.open).sort((a, b) => b[1].n - a[1].n).map(([id]) => id);
+const mastered = () => Object.values(prog.srs).filter(s => s.mastered).length;
+function att(id){ return prog.att[id] = prog.att[id] || { ok:0, fail:0, hint:0, sol:0, t:0 }; }
 
 /* ---------- Banco de exercícios (loja.db sempre novo) ---------- */
 let exBytesCache = null;
@@ -3679,11 +3841,23 @@ $$('#learnSeg button').forEach(b => b.onclick = () => setLearnTab(b.dataset.lt))
 function renderTrail(){
   const T = TRACKS[exTrack]; const [d, n] = trackCount(exTrack); const nx = nextEx(exTrack);
   const pct = Math.round(d / n * 100);
+  const due = dueReviews(), errs = openErrors();
   const chip = k => { const [a, b] = trackCount(k); return `<button class="trk ${k === exTrack ? 'on' : ''}" data-trk="${k}"><span class="fbadge ${TRACKS[k].ext}">${TRK_LBL[k]}</span><span><b>${TRACKS[k].name}</b><small>${a}/${b}</small></span></button>`; };
   if (!openMods.size && nx) openMods.add(nx.mod);
-  let h = `<div class="trks">${chip('py')}${chip('sql')}${chip('ia')}</div>
+  const dailyN = new Set([...due, ...errs]).size;
+  let h = `<div class="trainbox">
+    <button class="tr-main ${dailyN ? 'hot' : ''}" data-tr="daily"><span class="tr-ic">🔥</span><span class="tr-tx"><b>Treino do dia</b><small>${dailyN ? `${due.length} ${due.length === 1 ? 'revisão' : 'revisões'} · ${errs.length} do caderno de erros` : 'Tudo em dia! Continue a trilha abaixo.'}</small></span>${dailyN ? `<span class="tr-go">${dailyN} →</span>` : ''}</button>
+    <div class="tr-grid">
+      <button data-tr="errors"><span>📕</span><b>Caderno de erros</b><small>${errs.length} pendente${errs.length === 1 ? '' : 's'}</small></button>
+      <button data-tr="review"><span>🔁</span><b>Revisões</b><small>${due.length} hoje · ${mastered()} dominado${mastered() === 1 ? '' : 's'}</small></button>
+      <button data-tr="int"><span>💼</span><b>Entrevista técnica</b><small>${trackCount('int')[0]}/${trackCount('int')[1]} resolvidos</small></button>
+      <button data-tr="report"><span>📊</span><b>Relatório</b><small>exportar desempenho</small></button>
+    </div>
+    <label class="chal"><span>🎯</span><span class="tr-tx"><b>Modo desafio</b><small>sem lição, exemplos ou dicas</small></span><span class="switch"><input type="checkbox" id="chalToggle" ${prog.chalMode ? 'checked' : ''}><span></span></span></label>
+  </div>
+  <div class="trks">${chip('py')}${chip('sql')}${chip('ia')}${chip('int')}</div>
   <div class="hero">
-    <div class="hero-top"><div><div class="hero-t">${T.name}: ${pct}% concluído</div><div class="hero-s">${d} de ${n} exercícios${d === n ? ' — trilha completa! 🎉' : ''}</div></div><div class="ring" style="--p:${pct}"><span>${pct}%</span></div></div>
+    <div class="hero-top"><div><div class="hero-t">${T.name}: ${pct}% concluído</div><div class="hero-s">${d} de ${n} ${exTrack === 'int' ? 'problemas' : 'exercícios'}${d === n ? ' — trilha completa! 🎉' : ''}</div></div><div class="ring" style="--p:${pct}"><span>${pct}%</span></div></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${nx ? `<button class="btn full grad" id="contBtn">${d ? 'Continuar' : 'Começar'}: ${esc(nx.t)} →</button>` : `<button class="btn full sec2" id="contBtn">Revisar desde o início</button>`}
   </div>`;
@@ -3691,18 +3865,45 @@ function renderTrail(){
     const list = T.ex.filter(e => e.mod === m.id); const md = list.filter(e => isDone(e.id)).length; const open = openMods.has(m.id);
     const st = md === list.length ? 'ok' : md ? 'mid' : '';
     h += `<div class="mod ${open ? 'open' : ''}"><button class="mod-h" data-mod="${m.id}"><span class="mod-n ${st}">${md === list.length ? '✓' : mi + 1}</span><span class="mod-t"><b>${esc(m.t)}</b><small>${esc(m.d)} · ${md}/${list.length}</small></span><span class="exp ${open ? 'open' : ''}">${IC.chevR}</span></button>`;
-    if (open) h += `<div class="mod-b">` + list.map(e => { const dn = isDone(e.id); const nxt = nx && nx.id === e.id;
-      return `<button class="exrow ${dn ? 'done' : ''} ${nxt ? 'next' : ''}" data-ex="${e.id}"><span class="exst">${dn ? '✓' : nxt ? '▶' : ''}</span><span class="nm">${esc(e.t)}</span>${nxt ? '<span class="tag">próximo</span>' : ''}</button>`; }).join('') + `</div>`;
+    if (open) h += `<div class="mod-b">` + list.map(e => { const dn = isDone(e.id); const nxt = nx && nx.id === e.id; const er = prog.errs[e.id] && prog.errs[e.id].open; const s = prog.srs[e.id];
+      const tags = (prog.chal[e.id] ? '<span class="mini" title="Resolvido no modo desafio">🎯</span>' : '') + (s && s.mastered ? '<span class="mini" title="Dominado (revisões completas)">⭐</span>' : '') + (er ? '<span class="mini" title="No caderno de erros">📕</span>' : '') + (e.min ? `<span class="mini tm">${e.min} min</span>` : '');
+      return `<button class="exrow ${dn ? 'done' : ''} ${nxt ? 'next' : ''}" data-ex="${e.id}"><span class="exst">${dn ? '✓' : nxt ? '▶' : ''}</span><span class="nm">${esc(e.t)}</span>${tags}${nxt ? '<span class="tag">próximo</span>' : ''}</button>`; }).join('') + `</div>`;
     h += `</div>`;
   });
   $('#trilha').innerHTML = h;
+  const ct = $('#chalToggle'); if (ct) ct.onchange = () => { prog.chalMode = ct.checked; saveProg(); toast(ct.checked ? '🎯 Modo desafio ligado: sem lição nem dicas' : 'Modo desafio desligado'); };
 }
 $('#trilha').addEventListener('click', e => {
+  const tr = e.target.closest('[data-tr]'); if (tr) { trainAction(tr.dataset.tr); return; }
   const t = e.target.closest('[data-trk]'); if (t) { exTrack = t.dataset.trk; prog.track = exTrack; saveProg(false); openMods.clear(); renderTrail(); return; }
   const m = e.target.closest('[data-mod]'); if (m) { const id = m.dataset.mod; openMods.has(id) ? openMods.delete(id) : openMods.add(id); renderTrail(); return; }
-  const x = e.target.closest('[data-ex]'); if (x) { openEx(x.dataset.ex); return; }
-  if (e.target.closest('#contBtn')) { const nx = nextEx(exTrack) || TRACKS[exTrack].ex[0]; openEx(nx.id); }
+  const x = e.target.closest('[data-ex]'); if (x) { sess = null; openEx(x.dataset.ex); return; }
+  if (e.target.closest('#contBtn')) { sess = null; const nx = nextEx(exTrack) || TRACKS[exTrack].ex[0]; openEx(nx.id); }
 });
+
+/* ---------- Treino: sessões ---------- */
+const SESS_NAME = { daily:'Treino do dia', review:'Revisão', errors:'Caderno de erros' };
+function startSession(kind, ids){
+  if (!ids.length) return false;
+  sess = { kind, queue: ids.slice(0, 20), i: 0, ok: 0, fail: 0, failed: new Set(), passed: new Set() };
+  openEx(sess.queue[0]); return true;
+}
+function trainAction(k){
+  if (k === 'daily') { const ids = [...new Set([...dueReviews(), ...openErrors()])]; if (!startSession('daily', ids)) { toast('Nada pendente hoje 🎉 — siga na trilha!'); } return; }
+  if (k === 'review') { if (!startSession('review', dueReviews())) { const nxt = Object.values(prog.srs).filter(s => !s.mastered).map(s => s.due).sort((a, b) => a - b)[0]; toast(nxt ? `Nada para revisar hoje. Próxima revisão: ${new Date(nxt).toLocaleDateString('pt-BR')}` : 'Resolva exercícios para eles entrarem na revisão espaçada.'); } return; }
+  if (k === 'errors') { openErrorBook(); return; }
+  if (k === 'int') { exTrack = 'int'; prog.track = 'int'; saveProg(false); openMods.clear(); renderTrail(); $('#trilha').querySelector('.trks').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+  if (k === 'report') { showReport(); return; }
+}
+function openErrorBook(){
+  const ids = openErrors();
+  if (!ids.length) { toast('Caderno de erros vazio 🎉'); return; }
+  const rows = ids.map(id => { const e = EX_BY_ID[id], r = prog.errs[id]; return `<button class="mi eb" data-id="${id}"><span class="fbadge ${TRACKS[e.track].ext}">${TRK_LBL[e.track]}</span><span class="eb-t"><b>${esc(e.t)}</b><small>${r.n} erro${r.n === 1 ? '' : 's'}${r.msg ? ' · ' + esc(r.msg.slice(0, 70)) : ''}</small></span></button>`; }).join('');
+  overlay(`<div class="sheet"><div class="sh-t">📕 Caderno de erros <small style="margin-left:auto;color:var(--fg2);font-weight:500">${ids.length}</small></div><div style="padding:10px 16px"><button class="btn full grad" id="ebAll">Refazer todos (${ids.length}) →</button></div>${rows}<div class="card" style="margin:10px 16px">Um exercício sai do caderno quando você acerta de novo numa sessão de treino, começando do zero.</div></div>`, (o, close) => {
+    o.querySelector('#ebAll').onclick = () => { close(); startSession('errors', ids); };
+    o.querySelectorAll('.eb').forEach(b => b.onclick = () => { close(); startSession('errors', [b.dataset.id]); });
+  });
+}
 
 /* ---------- Editor do exercício ---------- */
 const exCM = CodeMirror(document.getElementById('exEditor'), {
@@ -3714,45 +3915,92 @@ const exCM = CodeMirror(document.getElementById('exEditor'), {
 exCM.on('focus', () => { activeCM = exCM; body.classList.add('edfocus'); });
 exCM.on('blur', () => { setTimeout(() => { if (!exCM.hasFocus() && !cm.hasFocus()) body.classList.remove('edfocus'); }, 120); });
 let exSaveT;
-exCM.on('changes', () => { if (!curEx) return; clearTimeout(exSaveT); exSaveT = setTimeout(() => { prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; saveProg(); }, 800); });
+exCM.on('changes', () => { if (!curEx || sess) return; clearTimeout(exSaveT); exSaveT = setTimeout(() => { prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; saveProg(); }, 800); });
 
 function exModInfo(e){ const T = TRACKS[e.track]; const mi = T.mods.findIndex(m => m.id === e.mod); const inMod = T.ex.filter(x => x.mod === e.mod); return { T, mi, m: T.mods[mi], pos: inMod.indexOf(e) + 1, tot: inMod.length }; }
+const isChallenge = e => e.track !== 'int' && !!prog.chalMode;
 function openEx(id){
   const e = EX_BY_ID[id]; if (!e) return;
-  if (curEx && curEx.id !== id) { clearTimeout(exSaveT); prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; }
-  curEx = e; exTrack = e.track; prog.track = e.track; prog.last[e.track] = id; saveProg(false);
+  if (curEx && curEx.id !== id && !sess) { clearTimeout(exSaveT); prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; }
+  curEx = e; if (!sess) { exTrack = e.track; prog.track = e.track; prog.last[e.track] = id; } saveProg(false);
   const { T, mi, m, pos, tot } = exModInfo(e);
   $('#exMod').textContent = `${T.name} · Módulo ${mi + 1}: ${m.t}`;
   $('#exTitle').innerHTML = `${esc(e.t)} <small>${pos}/${tot}</small>${isDone(e.id) ? ' <span class="okpill">✓ feito</span>' : ''}`;
-  $('#exLesson').innerHTML = e.lesson;
-  $('#exTask').innerHTML = `<div class="lbl">✏️ Sua tarefa</div><div>${e.task}</div>${e.track === 'sql' ? SCHEMA_HTML : ''}${e.inputs && e.inputs.length ? `<div class="inp">Respostas que o teste vai digitar no <code>input()</code>: ${e.inputs.map(x => `<code>${esc(x)}</code>`).join(', ')}</div>` : ''}`;
+  // banner de sessão / desafio / entrevista
+  let ban = '';
+  if (sess) ban += `<span class="bn-s">${sess.kind === 'errors' ? '📕' : sess.kind === 'review' ? '🔁' : '🔥'} ${SESS_NAME[sess.kind]} · ${sess.i + 1}/${sess.queue.length}</span><button class="bn-skip" id="sessSkip">Pular →</button><button class="bn-skip" id="sessEnd">Encerrar</button>`;
+  if (isChallenge(e)) ban += `<span class="bn-c">🎯 Modo desafio</span>`;
+  if (e.track === 'int') ban += `<span class="bn-c">💼 Entrevista</span><span class="bn-timer" id="exTimer">⏱ 0:00 / ${e.min}:00</span>`;
+  $('#exBanner').innerHTML = ban; $('#exBanner').style.display = ban ? '' : 'none';
+  if ($('#sessSkip')) $('#sessSkip').onclick = () => sessNext(false);
+  if ($('#sessEnd')) $('#sessEnd').onclick = () => endSession();
+  // lição
+  const hideLesson = isChallenge(e) || e.track === 'int';
+  const reviewing = !!sess;
+  const lessonHTML = e.track === 'int' ? INT_INTRO : e.lesson;
+  if (e.track === 'int') $('#exLessonCard').innerHTML = `<div class="lbl">💼 Entrevista técnica</div><div>${INT_INTRO}</div>`;
+  else if (isChallenge(e)) $('#exLessonCard').innerHTML = `<div class="lbl">🎯 Modo desafio</div><div>Sem lição, exemplos ou dicas. Resolva só com o que você já sabe!</div>`;
+  else if (reviewing) $('#exLessonCard').innerHTML = `<details><summary class="lbl" style="cursor:pointer">📘 Lição (tente primeiro sem olhar)</summary><div>${lessonHTML}</div></details>`;
+  else $('#exLessonCard').innerHTML = `<div class="lbl">📘 Lição</div><div>${lessonHTML}</div>`;
+  $('#exTask').innerHTML = `<div class="lbl">✏️ ${e.track === 'int' ? 'Problema' : 'Sua tarefa'}</div><div>${e.task}</div>${L(e) === 'sql' ? SCHEMA_HTML : ''}${e.inputs && e.inputs.length ? `<div class="inp">Respostas que o teste vai digitar no <code>input()</code>: ${e.inputs.map(x => `<code>${esc(x)}</code>`).join(', ')}${e.cases ? ' (e outros casos ocultos)' : ''}</div>` : ''}`;
+  // botões de ajuda
+  $('#exHint').style.display = isChallenge(e) ? 'none' : '';
+  $('#exSol').style.display = isChallenge(e) ? 'none' : '';
+  $('#exSol').textContent = e.track === 'int' ? '🏳️ Desistir' : '🔑 Solução';
+  updateHintBtn();
+  // editor
   const saved = prog.code[id];
-  exCM.setOption('mode', e.track === 'sql' ? 'text/x-sqlite' : 'python');
-  exCM.getWrapperElement().classList.toggle('py', e.track !== 'sql');
-  exCM.setValue(saved ? saved.c : (e.start || ''));
+  exCM.setOption('mode', L(e) === 'sql' ? 'text/x-sqlite' : 'python');
+  exCM.getWrapperElement().classList.toggle('py', L(e) !== 'sql');
+  exCM.setValue(sess ? (e.start || '') : (saved ? saved.c : (e.start || '')));
   exCM.clearHistory();
   $('#exFeedback').innerHTML = '';
-  $('#exPrev').disabled = e.idx === 0; $('#exNext').disabled = e.idx === T.ex.length - 1;
+  $('#exPrev').disabled = !!sess || e.idx === 0; $('#exNext').disabled = !!sess || e.idx === T.ex.length - 1;
   appEl.classList.add('ex-open');
   if (!isDesk()) { view = 'ex'; applyView(); } else applyView();
   $('#exBody').scrollTop = 0;
+  // cronômetro
+  clearInterval(exTimerI); exStartT = Date.now();
+  if (e.track === 'int') { const tick = () => { const s = Math.floor((Date.now() - exStartT) / 1000); const el = $('#exTimer'); if (!el) return clearInterval(exTimerI); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} / ${e.min}:00`; el.classList.toggle('over', s > e.min * 60); }; tick(); exTimerI = setInterval(tick, 1000); }
   setTimeout(() => { exCM.refresh(); exCM.setCursor(exCM.lineCount(), 0); }, 30);
-  if (e.track !== 'sql') schedulePyPreload();
+  if (L(e) !== 'sql') schedulePyPreload();
+}
+function updateHintBtn(){
+  const e = curEx; if (!e) return; const b = $('#exHint');
+  const locked = e.track === 'int' && (att(e.id).fail || 0) < 2 && !isDone(e.id);
+  b.disabled = locked; b.textContent = locked ? '💡 Dica (após 2 tentativas)' : '💡 Dica';
 }
 function closeEx(){
-  if (curEx) { clearTimeout(exSaveT); prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; saveProg(); }
+  if (curEx && !sess) { clearTimeout(exSaveT); prog.code[curEx.id] = { c: exCM.getValue(), t: Date.now() }; saveProg(); }
+  clearInterval(exTimerI); sess = null;
   appEl.classList.remove('ex-open');
   if (!isDesk()) { view = 'learn'; sideView = 'learn'; }
   setLearnTab('ex'); renderTrail(); applyView();
 }
-$('#exBack').onclick = closeEx;
+function sessNext(fromPass){
+  if (!sess) return;
+  if (!fromPass && !sess.passed.has(curEx.id)) sess.fail++;
+  sess.i++;
+  if (sess.i >= sess.queue.length) { endSession(); return; }
+  openEx(sess.queue[sess.i]);
+}
+function endSession(){
+  if (!sess) return closeEx();
+  const s = sess; const tot = s.queue.length;
+  closeEx();
+  overlay(`<div class="sheet"><div class="dlg"><h3>${s.kind === 'errors' ? '📕' : s.kind === 'review' ? '🔁' : '🔥'} ${SESS_NAME[s.kind]} concluído</h3><p>Você acertou <b>${s.passed.size} de ${tot}</b>${s.failed.size ? `. ${s.failed.size} voltaram para revisão amanhã` : ''}. ${s.passed.size === tot ? 'Perfeito! 🎉' : 'Continue praticando — a repetição é o que fixa o conteúdo.'}</p><div class="acts"><button class="btn grad" id="sxOk">Fechar</button></div></div></div>`, (o, close) => { o.querySelector('#sxOk').onclick = close; });
+}
+$('#exBack').onclick = () => sess ? endSession() : closeEx();
 $('#exPrev').onclick = () => { const T = TRACKS[curEx.track]; if (curEx.idx > 0) openEx(T.ex[curEx.idx - 1].id); };
 $('#exNext').onclick = () => { const T = TRACKS[curEx.track]; if (curEx.idx < T.ex.length - 1) openEx(T.ex[curEx.idx + 1].id); };
-$('#exHint').onclick = () => { if (!curEx) return; $('#exFeedback').innerHTML = `<div class="fb hint"><div class="fb-t">💡 Dica</div><div>${esc(curEx.hint || 'Releia a lição acima com calma.')}</div></div>`; scrollFb(); };
+$('#exHint').onclick = () => { if (!curEx) return; const a = att(curEx.id); a.hint++; a.t = Date.now(); saveProg(); $('#exFeedback').innerHTML = `<div class="fb hint"><div class="fb-t">💡 Dica</div><div>${esc(curEx.hint || 'Releia a lição acima com calma.')}</div></div>`; scrollFb(); };
 $('#exSol').onclick = async () => {
   if (!curEx) return;
-  if (!await confirmBox('Ver a solução?', 'Tente mais um pouco antes — errar faz parte do aprendizado! Se quiser mesmo, mostro a resposta.', 'Mostrar solução', false)) return;
-  $('#exFeedback').innerHTML = `<div class="fb sol"><div class="fb-t">🔑 Solução</div><pre>${esc(curEx.sol)}</pre><button class="btn sec2" id="useSol">Usar esta solução no editor</button></div>`;
+  const int = curEx.track === 'int';
+  if (!await confirmBox(int ? 'Desistir e ver a solução?' : 'Ver a solução?', int ? 'Numa entrevista real você explicaria seu raciocínio. Ver a solução conta como não resolvido — tente de novo depois!' : 'Tente mais um pouco antes — errar faz parte do aprendizado! Se quiser mesmo, mostro a resposta.', int ? 'Desistir' : 'Mostrar solução', false)) return;
+  const a = att(curEx.id); a.sol++; a.t = Date.now();
+  markError(curEx, 'Viu a solução'); saveProg();
+  $('#exFeedback').innerHTML = `<div class="fb sol"><div class="fb-t">🔑 Solução</div><pre>${esc(curEx.sol)}</pre><div class="fb-sub">Este exercício foi para o caderno de erros para você refazer depois.</div><button class="btn sec2" id="useSol">Usar esta solução no editor</button></div>`;
   $('#useSol').onclick = () => { exCM.setValue(curEx.sol); exCM.focus(); };
   scrollFb();
 };
@@ -3760,6 +4008,37 @@ $('#exReset').onclick = async () => { if (!curEx) return; if (!await confirmBox(
 $('#exCheckBtn').onclick = () => exCheck();
 function scrollFb(){ setTimeout(() => { const f = $('#exFeedback'); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50); }
 
+/* ---------- Registro de erros e revisões ---------- */
+function markError(e, msg){
+  const r = prog.errs[e.id] = prog.errs[e.id] || { n:0, open:true, t:0 };
+  r.n++; r.open = true; r.last = Date.now(); r.t = Date.now(); if (msg) r.msg = String(msg).slice(0, 160);
+}
+function onPass(e){
+  const now = Date.now();
+  const a = att(e.id); if (!a.ok && !a.fail && !a.sol) a.first = true; a.ok++; a.t = now;
+  if (e.track === 'int') { const s = Math.round((now - exStartT) / 1000); a.time = a.time ? Math.min(a.time, s) : s; }
+  const firstDone = !prog.done[e.id];
+  prog.done[e.id] = prog.done[e.id] || now;
+  if (isChallenge(e) || e.track === 'int') prog.chal[e.id] = prog.chal[e.id] || now;
+  const s = prog.srs[e.id];
+  if (sess) {
+    sess.passed.add(e.id);
+    if (!sess.failed.has(e.id)) {
+      if (s && !s.mastered) { s.st = (s.st || 0) + 1; if (s.st >= SRS_DAYS.length) { s.mastered = true; s.due = null; } else s.due = now + SRS_DAYS[s.st] * DAY; s.t = now; }
+      if (prog.errs[e.id]) { prog.errs[e.id].open = false; prog.errs[e.id].t = now; }
+    }
+    if (!s) prog.srs[e.id] = { st:0, due: now + SRS_DAYS[0] * DAY, t: now };
+  } else if (firstDone || !s) {
+    prog.srs[e.id] = { st:0, due: now + SRS_DAYS[0] * DAY, t: now };
+  }
+  saveProg();
+}
+function onFail(e, msg){
+  const a = att(e.id); a.fail++; a.t = Date.now();
+  markError(e, msg);
+  if (sess && !sess.failed.has(e.id)) { sess.failed.add(e.id); const s = prog.srs[e.id]; if (s) { s.st = 0; s.mastered = false; s.due = Date.now() + DAY; s.t = Date.now(); } }
+  saveProg(); updateHintBtn();
+}
 
 /* ---------- Executar (sem corrigir) ---------- */
 let exRunning = false;
@@ -3770,10 +4049,10 @@ async function exRun(){
   exRunning = true; const btn = $('#exRunBtn'); btn.classList.add('busy'); btn.querySelector('span').textContent = 'Executando…';
   if (isTouch) { try { exCM.getInputField().blur(); } catch {} }
   const fb = $('#exFeedback');
-  if (e.track !== 'sql' && !py) fb.innerHTML = `<div class="fb wait"><div class="fb-t">⏳ Preparando o Python…</div><div>Na primeira vez leva alguns segundos.</div></div>`;
+  if (L(e) !== 'sql' && !py) fb.innerHTML = `<div class="fb wait"><div class="fb-t">⏳ Preparando o Python…</div><div>Na primeira vez leva alguns segundos.</div></div>`;
   const t0 = performance.now();
   try {
-    if (e.track === 'sql') {
+    if (L(e) === 'sql') {
       const bytes = await exDbBytes(); const db = new SQL.Database(bytes); let h = '';
       try {
         let n = 0;
@@ -3788,14 +4067,7 @@ async function exRun(){
         fb.innerHTML = `<div class="fb run"><div class="fb-t">▶ Resultado (não corrigido)</div>${h}<div class="fb-sub">Erro:</div><pre class="err">${esc(err.message)}</pre></div>`;
       } finally { db.close(); }
     } else {
-      const p = await getPy(); await needSQL();
-      p.FS.writeFile(`${HOME}/loja.db`, await exDbBytes()); try { p.FS.chdir(HOME); } catch {}
-      try {
-        if (/\b(sqlite3|pandas|read_sql)\b/.test(code)) await p.loadPackage('sqlite3', { messageCallback: () => {} });
-        if (/as_frame|get_dummies/.test(code)) await p.loadPackage('pandas', { messageCallback: () => {} });
-        await p.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} });
-      } catch {}
-      if (/matplotlib/.test(code)) { try { p.globals.get('__cs_patch_mpl')(); } catch {} }
+      const p = await preparePy(code);
       const box = document.createElement('div'); box.className = 'fb run';
       box.innerHTML = '<div class="fb-t">▶ Saída (não corrigida)</div>';
       const inputs = p.toPy(e.inputs || []);
@@ -3820,14 +4092,14 @@ $('#exRunBtn').onclick = () => exRun();
 /* ---------- Corretor ---------- */
 let exChecking = false;
 async function exCheck(){
-  if (!curEx || exChecking) return;
+  if (!curEx || exChecking || exRunning) return;
   const e = curEx; const code = exCM.getValue();
   if (!code.trim() || code.trim() === (e.start || '').trim()) { $('#exFeedback').innerHTML = `<div class="fb bad"><div class="fb-t">Escreva seu código primeiro ✍️</div><div>Complete o editor acima e toque em <b>Verificar resposta</b>.</div></div>`; scrollFb(); return; }
   exChecking = true; const btn = $('#exCheckBtn'); btn.classList.add('busy'); btn.querySelector('span').textContent = 'Verificando…';
   if (isTouch) { try { exCM.getInputField().blur(); } catch {} }
-  if (e.track !== 'sql' && !py) $('#exFeedback').innerHTML = `<div class="fb wait"><div class="fb-t">⏳ Preparando o Python…</div><div>Na primeira vez leva alguns segundos.</div></div>`;
+  if (L(e) !== 'sql' && !py) $('#exFeedback').innerHTML = `<div class="fb wait"><div class="fb-t">⏳ Preparando o Python…</div><div>Na primeira vez leva alguns segundos.</div></div>`;
   let res;
-  try { res = e.track === 'sql' ? await checkSQL(e, code) : await checkPy(e, code); }
+  try { res = L(e) === 'sql' ? await checkSQL(e, code) : await checkPy(e, code); }
   catch (err) { res = { ok:false, msg: 'Erro inesperado: ' + (err.message || err) }; }
   exChecking = false; btn.classList.remove('busy'); btn.querySelector('span').textContent = 'Verificar resposta';
   showVerdict(e, res);
@@ -3836,26 +4108,39 @@ function showVerdict(e, res){
   let h = '';
   if (res.ok) {
     const first = !isDone(e.id);
-    prog.done[e.id] = prog.done[e.id] || Date.now(); prog.code[e.id] = { c: exCM.getValue(), t: Date.now() }; saveProg();
-    const T = TRACKS[e.track]; const nx = T.ex[e.idx + 1];
+    if (!sess) prog.code[e.id] = { c: exCM.getValue(), t: Date.now() };
+    onPass(e);
+    const T = TRACKS[e.track]; const nx = sess ? null : T.ex[e.idx + 1];
     const modDone = T.ex.filter(x => x.mod === e.mod).every(x => isDone(x.id));
     const praise = ['Mandou bem!', 'Perfeito!', 'Isso aí!', 'Arrasou!', 'Excelente!', 'Correto!'][Math.floor(Math.random() * 6)];
-    h += `<div class="fb good"><div class="fb-t">✓ ${praise}</div>${first && modDone ? `<div>🏅 Você concluiu o módulo <b>${esc(exModInfo(e).m.t)}</b>!</div>` : ''}${res.out ? `<div class="fb-sub">Saída do seu programa:</div><pre class="out">${esc(res.out)}</pre>` : ''}${res.table ? `<div class="fb-sub">Seu resultado:</div><div class="rwrap">${tableHTML(res.table.cols, res.table.rows, 50)}</div>` : ''}
-      ${nx ? `<button class="btn full grad" id="goNext">Próximo: ${esc(nx.t)} →</button>` : `<button class="btn full grad" id="goNext">Trilha de ${T.name} concluída! 🎉 Voltar</button>`}</div>`;
+    const s = prog.srs[e.id];
+    let extra = '';
+    if (e.track === 'int') { const sec = Math.round((Date.now() - exStartT) / 1000); extra += `<div>⏱ Tempo: <b>${Math.floor(sec / 60)} min ${sec % 60} s</b> (meta: ${e.min} min)${sec <= e.min * 60 ? ' — dentro do tempo! 💪' : ''}</div>`; clearInterval(exTimerI); }
+    if (sess && s) extra += `<div>${s.mastered ? '⭐ Conteúdo <b>dominado</b>: completou todas as revisões!' : `🔁 Próxima revisão em <b>${SRS_DAYS[s.st] || 1} dia${(SRS_DAYS[s.st] || 1) === 1 ? '' : 's'}</b>.`}</div>`;
+    else if (first && s) extra += `<div class="fb-sub">🔁 Entrou na revisão espaçada: volta amanhã para fixar.</div>`;
+    if (first && modDone && !sess) extra += `<div>🏅 Você concluiu o módulo <b>${esc(exModInfo(e).m.t)}</b>!</div>`;
+    let nextBtn;
+    if (sess) nextBtn = sess.i + 1 < sess.queue.length ? `<button class="btn full grad" id="goNext">Próximo (${sess.i + 2}/${sess.queue.length}) →</button>` : `<button class="btn full grad" id="goNext">Concluir treino ✓</button>`;
+    else nextBtn = nx ? `<button class="btn full grad" id="goNext">Próximo: ${esc(nx.t)} →</button>` : `<button class="btn full grad" id="goNext">Trilha de ${T.name} concluída! 🎉 Voltar</button>`;
+    h += `<div class="fb good"><div class="fb-t">✓ ${praise}</div>${extra}${res.out ? `<div class="fb-sub">Saída do seu programa:</div><pre class="out">${esc(res.out)}</pre>` : ''}${res.table ? `<div class="fb-sub">Seu resultado:</div><div class="rwrap">${tableHTML(res.table.cols, res.table.rows, 50)}</div>` : ''}${nextBtn}</div>`;
     $('#exFeedback').innerHTML = h;
     $('#exTitle').innerHTML = $('#exTitle').innerHTML.replace(/ <span class="okpill">.*$/, '') + ' <span class="okpill">✓ feito</span>';
-    $('#goNext').onclick = () => nx ? openEx(nx.id) : closeEx();
-    burst();
-    renderTrail();
+    $('#goNext').onclick = () => sess ? sessNext(true) : (nx ? openEx(nx.id) : closeEx());
+    burst(); renderTrail();
   } else {
+    onFail(e, res.msg);
     h += `<div class="fb bad"><div class="fb-t">✗ Ainda não</div><div class="fb-msg">${esc(res.msg || 'O resultado não é o esperado.')}</div>`;
     if (res.err) h += `<div class="fb-sub">Erro:</div><pre class="err">${esc(res.err)}</pre>`;
     if (res.out) h += `<div class="fb-sub">Saída do seu programa:</div><pre class="out">${esc(res.out)}</pre>`;
     if (res.table) h += `<div class="fb-sub">Seu resultado (${res.table.rows.length} linha${res.table.rows.length === 1 ? '' : 's'}):</div><div class="rwrap">${tableHTML(res.table.cols, res.table.rows, 50)}</div>`;
-    if (res.expected) h += `<details class="fb-exp"><summary>Ver como deveria ficar (${res.expected.rows.length} linha${res.expected.rows.length === 1 ? '' : 's'})</summary><div class="rwrap">${tableHTML(res.expected.cols, res.expected.rows, 50)}</div></details>`;
-    h += `<div class="fb-acts"><button class="chipbtn" id="fbHint">💡 Ver dica</button></div></div>`;
+    const showExp = res.expected && !isChallenge(e) && e.track !== 'int';
+    if (showExp) h += `<details class="fb-exp"><summary>Ver como deveria ficar (${res.expected.rows.length} linha${res.expected.rows.length === 1 ? '' : 's'})</summary><div class="rwrap">${tableHTML(res.expected.cols, res.expected.rows, 50)}</div></details>`;
+    h += `<div class="fb-sub">📕 Anotado no caderno de erros — você vai refazer depois.</div>`;
+    const canHint = !isChallenge(e) && !(e.track === 'int' && att(e.id).fail < 2);
+    if (canHint) h += `<div class="fb-acts"><button class="chipbtn" id="fbHint">💡 Ver dica</button></div>`;
+    h += `</div>`;
     $('#exFeedback').innerHTML = h;
-    $('#fbHint').onclick = () => { const d = document.createElement('div'); d.className = 'fb hint'; d.innerHTML = `<div class="fb-t">💡 Dica</div><div>${esc(e.hint || '')}</div>`; $('#fbHint').replaceWith(d); };
+    if ($('#fbHint')) $('#fbHint').onclick = () => { const a = att(e.id); a.hint++; a.t = Date.now(); saveProg(); const d = document.createElement('div'); d.className = 'fb hint'; d.innerHTML = `<div class="fb-t">💡 Dica</div><div>${esc(e.hint || '')}</div>`; $('#fbHint').replaceWith(d); };
   }
   scrollFb();
 }
@@ -3864,7 +4149,7 @@ function burst(){
   for (let i = 0; i < 18; i++) { const s = document.createElement('i'); s.className = 'spark'; s.style.setProperty('--x', (Math.random() * 2 - 1) * 140 + 'px'); s.style.setProperty('--y', -(40 + Math.random() * 110) + 'px'); s.style.left = (20 + Math.random() * 60) + '%'; s.style.background = ['#a855f7', '#ec4899', '#f472b6', '#c084fc', '#7ee787'][i % 5]; box.appendChild(s); setTimeout(() => s.remove(), 1100); }
 }
 
-/* SQL: roda a sua consulta e a solução num banco novo e compara */
+/* SQL: compara o RESULTADO (aceita qualquer consulta que chegue ao mesmo resultado) */
 function runOnFresh(bytes, sql, verify){
   const db = new SQL.Database(bytes);
   try {
@@ -3874,14 +4159,18 @@ function runOnFresh(bytes, sql, verify){
     return { blocks, ver };
   } finally { db.close(); }
 }
-const normVal = v => (typeof v === 'number') ? Math.round(v * 1e6) / 1e6 : (v === null || v === undefined ? null : String(v));
+const normVal = v => (typeof v === 'number') ? Math.round(v * 1e6) / 1e6 : (v === null || v === undefined ? null : (/^-?\d+(\.\d+)?$/.test(String(v)) ? Math.round(Number(v) * 1e6) / 1e6 : String(v)));
 const rowKey = r => JSON.stringify(r.map(normVal));
 function compareTables(u, s, ordered, names){
   if (!u) return 'Sua consulta não retornou nenhuma tabela. Lembre de usar SELECT.';
   if (u.cols.length !== s.cols.length) return `Sua consulta tem ${u.cols.length} coluna${u.cols.length === 1 ? '' : 's'}; o esperado são ${s.cols.length} (${s.cols.join(', ')}).`;
-  if (names) { const a = u.cols.map(c => c.toLowerCase()), b = s.cols.map(c => c.toLowerCase()); const miss = b.filter((c, i) => a[i] !== c); if (miss.length) return `Os nomes das colunas devem ser: ${s.cols.join(', ')}. Use AS para dar o apelido.`; }
-  if (u.rows.length !== s.rows.length) return `Sua consulta retornou ${u.rows.length} linha${u.rows.length === 1 ? '' : 's'}; o esperado são ${s.rows.length}. Confira o filtro (WHERE/HAVING/JOIN).`;
-  const ku = u.rows.map(rowKey), ks = s.rows.map(rowKey);
+  const lu = u.cols.map(c => c.toLowerCase()), ls = s.cols.map(c => c.toLowerCase());
+  if (names && lu.some((c, i) => c !== ls[i]) && !(lu.slice().sort().join() === ls.slice().sort().join())) return `Os nomes das colunas devem ser: ${s.cols.join(', ')}. Use AS para dar o apelido.`;
+  // colunas certas em outra ordem também valem
+  let rowsU = u.rows;
+  if (lu.join() !== ls.join() && lu.slice().sort().join() === ls.slice().sort().join() && new Set(lu).size === lu.length) { const idx = ls.map(c => lu.indexOf(c)); rowsU = u.rows.map(r => idx.map(i => r[i])); }
+  if (rowsU.length !== s.rows.length) return `Sua consulta retornou ${rowsU.length} linha${rowsU.length === 1 ? '' : 's'}; o esperado são ${s.rows.length}. Confira o filtro (WHERE/HAVING/JOIN).`;
+  const ku = rowsU.map(rowKey), ks = s.rows.map(rowKey);
   if (ordered) { if (ku.every((k, i) => k === ks[i])) return null; if ([...ku].sort().join('|') === [...ks].sort().join('|')) return 'Os dados estão certos, mas a ordem não. Confira o ORDER BY (ASC/DESC).'; }
   else if ([...ku].sort().join('|') === [...ks].sort().join('|')) return null;
   const bad = ku.findIndex(k => !ks.includes(k));
@@ -3901,24 +4190,30 @@ async function checkSQL(e, code){
   return err ? { ok:false, msg: err, table: ut, expected: stt } : { ok:true, table: ut };
 }
 
-/* Python: executa seu código com as respostas do input() e roda os testes */
-async function checkPy(e, code){
+/* Python: roda o seu código e os testes (vários casos, inclusive ocultos) */
+async function preparePy(code){
   const p = await getPy(); await needSQL();
-  p.FS.writeFile(`${HOME}/loja.db`, await exDbBytes());
-  try { p.FS.chdir(HOME); } catch {}
-  const all = code + '\n' + (e.test || '');
+  p.FS.writeFile(`${HOME}/loja.db`, await exDbBytes()); try { p.FS.chdir(HOME); } catch {}
   try {
-    if (/\b(sqlite3|pandas|read_sql)\b/.test(all)) await p.loadPackage('sqlite3', { messageCallback: () => {} });
-    if (/as_frame|get_dummies/.test(all)) await p.loadPackage('pandas', { messageCallback: () => {} });
-    await p.loadPackagesFromImports(all, { messageCallback: () => {}, errorCallback: () => {} });
+    if (/\b(sqlite3|pandas|read_sql)\b/.test(code)) await p.loadPackage('sqlite3', { messageCallback: () => {} });
+    if (/as_frame|get_dummies/.test(code)) await p.loadPackage('pandas', { messageCallback: () => {} });
+    await p.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} });
   } catch {}
   if (/matplotlib/.test(code)) { try { p.globals.get('__cs_patch_mpl')(); } catch {} }
-  const inputs = p.toPy(e.inputs || []);
-  const r = JSON.parse(p.globals.get('__cs_check')(code, e.test || '', inputs, 'exercicio.py'));
-  inputs.destroy();
+  return p;
+}
+async function checkPy(e, code){
+  const p = await preparePy(code + '\n' + (e.test || '') + '\n' + (e.cases || []).map(c => c.test).join('\n'));
+  const runOne = (inputs, test) => { p.FS.writeFile(`${HOME}/loja.db`, exBytesCache); const pi = p.toPy(inputs || []); try { return JSON.parse(p.globals.get('__cs_check')(code, test || '', pi, 'exercicio.py')); } finally { pi.destroy(); } };
+  const r = runOne(e.inputs, e.test);
   try { p.globals.get('__cs_flush_figs')(); } catch {}
   if (r.err) return { ok:false, msg:'Seu código deu erro ao rodar:', err: r.err, out: r.out };
   if (r.fail) return { ok:false, msg: r.fail, out: r.out };
+  for (const c of (e.cases || [])) {
+    const rc = runOne(c.inputs, c.test);
+    if (rc.err) return { ok:false, msg:`Num teste oculto (entradas: ${(c.inputs || []).join(', ')}) seu código deu erro:`, err: rc.err, out: rc.out };
+    if (rc.fail) return { ok:false, msg:`Funcionou no exemplo, mas falhou num teste oculto com outras entradas (${(c.inputs || []).join(', ')}): ${rc.fail}`, out: rc.out };
+  }
   return { ok:true, out: r.out };
 }
 const EX_PRELUDE = `
@@ -3961,16 +4256,65 @@ def __cs_check(user_code, test_code, inputs, fname):
         nome = str(e).split("'")[1] if "'" in str(e) else str(e)
         res['fail'] = f"Não encontrei '{nome}'. Você criou com esse nome exato (maiúsculas e minúsculas contam)?"
     except Exception as e:
-        res['fail'] = f"{type(e).__name__}: {e}"
+        res['fail'] = f"Ao testar sua solução deu {type(e).__name__}: {e}"
     return json.dumps(res)
 `;
+
+/* ---------- Relatório de desempenho ---------- */
+function buildReport(){
+  const d = new Date(); const all = Object.values(EX_BY_ID);
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const lines = [];
+  lines.push(`# Relatório de desempenho — Luna Studio`, `Gerado em ${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' })}`, '');
+  const attempted = all.filter(e => prog.att[e.id] && (prog.att[e.id].ok || prog.att[e.id].fail));
+  const firstTry = all.filter(e => prog.att[e.id] && prog.att[e.id].first).length;
+  const solvedAttempted = attempted.filter(e => isDone(e.id)).length;
+  const tot = k => all.reduce((s, e) => s + ((prog.att[e.id] || {})[k] || 0), 0);
+  lines.push('## Resumo geral');
+  for (const k of ['py', 'sql', 'ia', 'int']) { const [a, b] = trackCount(k); lines.push(`- **${TRACKS[k].name}:** ${a}/${b} (${pct(a, b)}%)`); }
+  lines.push(`- **Acerto de primeira:** ${firstTry} de ${solvedAttempted} exercícios resolvidos (${pct(firstTry, solvedAttempted)}%)`);
+  lines.push(`- **Tentativas:** ${tot('ok') + tot('fail')} verificações (${tot('fail')} errada${tot('fail') === 1 ? '' : 's'}) · dicas usadas: ${tot('hint')} · soluções vistas: ${tot('sol')}`);
+  lines.push(`- **Revisão espaçada:** ${Object.keys(prog.srs).length} em revisão · ${mastered()} dominados (30 dias) · ${dueReviews().length} pendentes hoje`);
+  lines.push(`- **Caderno de erros:** ${openErrors().length} pendentes · **Modo desafio/entrevista:** ${Object.keys(prog.chal).length} resolvidos sem ajuda`, '');
+  lines.push('## Desempenho por módulo', '', '| Trilha | Módulo | Feitos | Erros | Acerto de 1ª |', '|---|---|---|---|---|');
+  const modStats = [];
+  for (const k of ['py', 'sql', 'ia', 'int']) for (const m of TRACKS[k].mods) {
+    const list = TRACKS[k].ex.filter(e => e.mod === m.id); const done = list.filter(e => isDone(e.id)).length;
+    const fails = list.reduce((s, e) => s + ((prog.att[e.id] || {}).fail || 0), 0); const ft = list.filter(e => (prog.att[e.id] || {}).first).length;
+    if (!done && !fails) continue;
+    modStats.push({ k, m, done, n: list.length, fails, ft });
+    lines.push(`| ${TRACKS[k].name} | ${m.t} | ${done}/${list.length} | ${fails} | ${pct(ft, done)}% |`);
+  }
+  if (!modStats.length) lines.push('| — | Nenhum exercício feito ainda | | | |');
+  lines.push('');
+  const weak = modStats.filter(s => s.fails > 0).sort((a, b) => (b.fails / Math.max(1, b.done)) - (a.fails / Math.max(1, a.done))).slice(0, 3);
+  const strong = modStats.filter(s => s.done >= 2).sort((a, b) => (b.ft / b.done) - (a.ft / a.done)).slice(0, 3);
+  if (strong.length) { lines.push('## Pontos fortes'); strong.forEach(s => lines.push(`- ${TRACKS[s.k].name} › ${s.m.t} (${pct(s.ft, s.done)}% de acerto de primeira)`)); lines.push(''); }
+  if (weak.length) { lines.push('## Pontos de atenção'); weak.forEach(s => lines.push(`- ${TRACKS[s.k].name} › ${s.m.t} (${s.fails} erro${s.fails === 1 ? '' : 's'} em ${s.done} feito${s.done === 1 ? '' : 's'})`)); lines.push(''); }
+  const errs = openErrors();
+  if (errs.length) { lines.push('## Caderno de erros (pendentes)'); errs.slice(0, 15).forEach(id => { const e = EX_BY_ID[id], r = prog.errs[id]; lines.push(`- **${TRACKS[e.track].name} › ${e.t}** — ${r.n} erro${r.n === 1 ? '' : 's'}${r.msg ? `. Último: "${r.msg}"` : ''}`); }); lines.push(''); }
+  const ints = TRACKS.int.ex.filter(e => isDone(e.id));
+  if (ints.length) { lines.push('## Entrevista técnica'); ints.forEach(e => { const a = prog.att[e.id] || {}; lines.push(`- ${e.t}: ${a.time ? `${Math.floor(a.time / 60)}min${a.time % 60}s` : '—'} (meta ${e.min} min)${a.fail ? `, ${a.fail} tentativa${a.fail === 1 ? '' : 's'} errada${a.fail === 1 ? '' : 's'}` : ', de primeira'}`); }); lines.push(''); }
+  const next = ['py', 'sql', 'ia'].map(k => nextEx(k)).filter(Boolean);
+  if (next.length) { lines.push('## Próximos conteúdos da trilha'); next.forEach(e => lines.push(`- ${TRACKS[e.track].name}: ${exModInfo(e).m.t} › ${e.t}`)); lines.push(''); }
+  lines.push('---', '**Pedido para o Master Course:** com base neste relatório, analise meus pontos de atenção, explique os conceitos em que mais errei com exemplos simples e me proponha um plano de estudos para a próxima semana, com exercícios focados nas minhas dificuldades.');
+  return lines.join('\n');
+}
+function showReport(){
+  const md = buildReport();
+  overlay(`<div class="sheet report"><div class="sh-t">📊 Relatório de desempenho</div><div class="dlg"><p>Copie e cole este relatório no seu Master Course (ou baixe o arquivo). Ele está em formato Markdown, que o ChatGPT lê muito bem.</p><pre class="rep">${esc(md)}</pre><div class="acts"><button class="btn sec2" id="repDl">Baixar .md</button><button class="btn grad" id="repCp">Copiar relatório</button></div></div></div>`, (o, close) => {
+    o.querySelector('#repCp').onclick = () => copyText(md);
+    o.querySelector('#repDl').onclick = () => downloadData(`relatorio-luna-studio-${new Date().toISOString().slice(0, 10)}.md`, md);
+  });
+}
 
 /* ---------- Sincronização do progresso (progresso.json no GitHub) ---------- */
 const PROG_PATH = 'progresso.json';
 function mergeProg(a, b){
-  const m = { done: { ...(a.done || {}) }, code: { ...(a.code || {}) }, last: { ...(b.last || {}), ...(a.last || {}) }, track: a.track || b.track };
-  for (const [k, v] of Object.entries(b.done || {})) m.done[k] = m.done[k] ? Math.min(m.done[k], v) : v;
-  for (const [k, v] of Object.entries(b.code || {})) if (!m.code[k] || (v && v.t > m.code[k].t)) m.code[k] = v;
+  const m = { ...b, ...a };
+  for (const k of ['done', 'chal']) { m[k] = { ...(a[k] || {}) }; for (const [id, v] of Object.entries(b[k] || {})) m[k][id] = m[k][id] ? Math.min(m[k][id], v) : v; }
+  for (const k of ['code', 'att', 'errs', 'srs']) { m[k] = { ...(a[k] || {}) }; for (const [id, v] of Object.entries(b[k] || {})) if (!m[k][id] || (v && (v.t || 0) > (m[k][id].t || 0))) m[k][id] = v; }
+  m.last = { ...(b.last || {}), ...(a.last || {}) };
   return m;
 }
 async function syncProgress(remote){
