@@ -2984,7 +2984,7 @@ const PY_EX = [
 /* ---------- 3. Entrada de dados ---------- */
 { id:'py-11', mod:'p3', t:'Perguntando o nome',
   lesson:`<p><code>input("pergunta")</code> espera o usuário digitar algo e devolve o texto digitado.</p><pre>cor = input("Cor favorita? ")\nprint("Você gosta de", cor)</pre><p>Aqui nos exercícios, as respostas já vêm preenchidas automaticamente.</p>`,
-  task:`Pergunte o nome com <code>input("Nome: ")</code> e mostre <b>Bem-vinda, NOME!</b> (com o nome digitado). A resposta do teste será <b>Lwyza</b>.`,
+  task:`Pergunte o nome da pessoa com <code>input("Nome: ")</code> e mostre uma saudação no formato <b>Bem-vinda, NOME!</b><br><br><b>Exemplo:</b> se a pessoa digitar <code>Lwyza</code>, deve aparecer <b>Bem-vinda, Lwyza!</b>`,
   inputs:['Lwyza'],
   start:``,
   sol:`nome = input("Nome: ")\nprint(f"Bem-vinda, {nome}!")`,
@@ -2993,7 +2993,7 @@ const PY_EX = [
   hint:`nome = input("Nome: ") e depois print(f"Bem-vinda, {nome}!")` },
 { id:'py-12', mod:'p3', t:'Convertendo para número',
   lesson:`<p>O <code>input()</code> sempre devolve <b>texto</b>. Para fazer contas, converta com <code>int()</code> ou <code>float()</code>.</p><pre>idade = int(input("Idade: "))\nprint(idade + 1)</pre>`,
-  task:`Leia um número inteiro e mostre o <b>dobro</b> dele. O teste vai digitar <b>21</b> (resultado: 42).`,
+  task:`Peça um número inteiro com <code>input()</code> e mostre o <b>dobro</b> dele.<br><br><b>Exemplo:</b> se a pessoa digitar <code>21</code>, deve aparecer <b>42</b>.<br><small>O código inicial tem um erro de propósito — descubra por que ele não mostra o dobro.</small>`,
   inputs:['21'],
   start:`n = input("Número: ")\nprint(n * 2)  # isso não dá o dobro... por quê?\n`,
   sol:`n = int(input("Número: "))\nprint(n * 2)`,
@@ -3002,7 +3002,12 @@ const PY_EX = [
   hint:`Sem converter, "21" * 2 vira "2121". Use int(input(...)).` },
 { id:'py-13', mod:'p3', t:'Conta de restaurante',
   lesson:`<p>Você pode ler vários valores, um <code>input()</code> por vez.</p>`,
-  task:`Leia o valor da conta (<code>float</code>) e o número de pessoas (<code>int</code>). Mostre quanto cada um paga com 10% de serviço, no formato <b>Cada pessoa paga R$ 55.00</b>. O teste digita <b>200</b> e <b>4</b>.`,
+  task:`Um grupo vai dividir a conta do restaurante <b>igualmente</b>, já incluindo <b>10% de taxa de serviço</b>. Faça o programa:<br>
+<b>1.</b> Pergunte o <b>valor da conta</b> com <code>input()</code> e converta para <code>float</code>.<br>
+<b>2.</b> Pergunte <b>quantas pessoas</b> são e converta para <code>int</code>.<br>
+<b>3.</b> Calcule o total com serviço (conta × 1.10) e divida pelo número de pessoas.<br>
+<b>4.</b> Mostre o resultado com 2 casas decimais, no formato <b>Cada pessoa paga R$ 55.00</b><br><br>
+<b>Exemplo:</b> conta de <code>200</code> para <code>4</code> pessoas → 200 × 1.10 = 220 → 220 ÷ 4 = 55 → <b>Cada pessoa paga R$ 55.00</b>`,
   inputs:['200','4'],
   start:``,
   sol:`conta = float(input("Conta: "))\npessoas = int(input("Pessoas: "))\ncada = conta * 1.10 / pessoas\nprint(f"Cada pessoa paga R$ {cada:.2f}")`,
@@ -3034,7 +3039,7 @@ const PY_EX = [
   hint:`if gasto > 500 or vip:` },
 { id:'py-17', mod:'p4', t:'Par ou ímpar',
   lesson:`<p>Um número é par quando o resto da divisão por 2 é zero: <code>n % 2 == 0</code>.</p>`,
-  task:`Leia um número inteiro e mostre <b>par</b> ou <b>ímpar</b>. O teste digita <b>17</b>.`,
+  task:`Peça um número inteiro com <code>input()</code> e mostre <b>par</b> se ele for par ou <b>ímpar</b> se for ímpar.<br><br><b>Exemplos:</b> <code>17</code> → <b>ímpar</b> · <code>8</code> → <b>par</b>`,
   inputs:['17'],
   start:``,
   sol:`n = int(input("Número: "))\nif n % 2 == 0:\n    print("par")\nelse:\n    print("ímpar")`,
@@ -4018,7 +4023,7 @@ function openEx(id){
   else if (isChallenge(e)) $('#exLessonCard').innerHTML = `<div class="lbl">🎯 Modo desafio</div><div>Sem lição, exemplos ou dicas. Resolva só com o que você já sabe!</div>`;
   else if (reviewing) $('#exLessonCard').innerHTML = `<details><summary class="lbl" style="cursor:pointer">📘 Lição (tente primeiro sem olhar)</summary><div>${lessonHTML}</div></details>`;
   else $('#exLessonCard').innerHTML = `<div class="lbl">📘 Lição</div><div>${lessonHTML}</div>`;
-  $('#exTask').innerHTML = `<div class="lbl">✏️ ${e.track === 'int' ? 'Problema' : 'Sua tarefa'}</div><div>${e.task}</div>${L(e) === 'sql' ? SCHEMA_HTML : ''}${e.inputs && e.inputs.length ? `<div class="inp">Respostas que o teste vai digitar no <code>input()</code>: ${e.inputs.map(x => `<code>${esc(x)}</code>`).join(', ')}${e.cases ? ' (e outros casos ocultos)' : ''}</div>` : ''}`;
+  $('#exTask').innerHTML = `<div class="lbl">✏️ ${e.track === 'int' ? 'Problema' : 'Sua tarefa'}</div><div>${e.task}</div>${L(e) === 'sql' ? SCHEMA_HTML : ''}${e.inputs && e.inputs.length ? `<div class="inp">⌨️ Ao executar, o app digita sozinho nas perguntas do <code>input()</code>: ${e.inputs.map(x => `<code>${esc(x)}</code>`).join(' e depois ')}.${e.cases ? ' Na correção ele também testa com outros valores, para conferir se o programa funciona para qualquer entrada.' : ''}</div>` : ''}`;
   // botões de ajuda
   $('#exHint').style.display = isChallenge(e) ? 'none' : '';
   $('#exSol').style.display = isChallenge(e) ? 'none' : '';
