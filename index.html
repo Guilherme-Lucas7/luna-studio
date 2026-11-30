@@ -882,6 +882,18 @@ pre.rep{max-height:48vh;overflow:auto;background:#0f0c14;border-radius:10px;padd
 .sprow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .prO.right{border:1px solid rgba(126,231,135,.7);background:rgba(46,160,67,.18)}.prO.wrong{opacity:.55}
 .practbar{grid-template-columns:repeat(3,1fr)}
+.player{padding:12px;border-radius:14px;background:#120f18;border:1px solid var(--line2);margin-bottom:10px}
+.pl-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--fg2)}
+.pl-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin:8px 0 12px;overflow:hidden}.pl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .3s}
+.pl-btns{display:flex;justify-content:center;align-items:center;gap:10px}
+.pl-b{width:46px;height:46px;border-radius:50%;background:var(--surface);font-size:19px;display:grid;place-items:center}.pl-b.on{background:rgba(168,85,247,.35);box-shadow:0 0 0 2px #a855f7 inset}
+.pl-main{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font-size:24px;display:grid;place-items:center;box-shadow:0 6px 20px rgba(168,85,247,.35)}
+.pl-hint{font-size:11.5px;color:var(--fg3);text-align:center;margin-top:10px;line-height:1.4}
+.wtr-h{font-size:13px;font-weight:800;margin:12px 0 6px}.wtr-h small{font-weight:500;color:var(--fg3)}
+.wtr{display:flex;flex-wrap:wrap;gap:6px}
+.wtr-i{display:flex;flex-direction:column;align-items:flex-start;padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:left;max-width:100%}
+.wtr-i b{font-family:Georgia,serif;font-size:15px}.wtr-i small{font-size:11.5px;color:#e9d5ff;line-height:1.3}
+.wtr-i.miss{border-color:rgba(244,135,113,.6);background:rgba(244,135,113,.1)}.wtr-i.miss b{color:var(--red)}
 .cq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--fg2);margin-bottom:8px}
 .cq-tag{padding:3px 9px;border-radius:9px;background:rgba(227,179,65,.15);color:var(--yellow)}.cq-tag.t{background:var(--surface);color:var(--fg2)}
 .cq-top .bn-timer{margin-left:auto}
@@ -4989,7 +5001,16 @@ $('#stBack').onclick = () => closeStudy();
 let enVoice = null;
 function pickVoice(){ try { const vs = speechSynthesis.getVoices(); enVoice = vs.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google|Natural|Aria|Jenny/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch {} }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-const speakRate = () => devS.slow ? 0.7 : 0.95;
+const SLOW_RATE = 0.55;
+const speakRate = () => devS.slow ? SLOW_RATE : 0.95;
+/* Modo lento robusto: além de reduzir a velocidade, divide a frase em pedaços curtos com pausas
+   (em alguns celulares a voz ignora a velocidade pedida) */
+function slowParts(text){
+  const out = [];
+  text.split(/(?<=[,;:])\s+/).forEach(seg => { const w = seg.split(/\s+/).filter(Boolean); for (let i = 0; i < w.length; i += 3) { const rest = w.length - i; const n = rest === 4 ? 2 : 3; out.push(w.slice(i, i + n).join(' ')); if (n === 2) { out.push(w.slice(i + 2).join(' ')); break; } } });
+  return out.filter(Boolean);
+}
+function speakSlow(text, opts = {}){ return speakSeq([{ text, slow: true, onstart: opts.onstart }], { onend: opts.onend }); }
 function speak(text, opts={}){
   if (!('speechSynthesis' in window)) { toast('Seu navegador não tem voz disponível', true); return null; }
   if (!opts.queue) { stopSeq(); speechSynthesis.cancel(); }
@@ -5047,7 +5068,7 @@ function renderQuiz(box, qs, onDone, onAnswer){
   box.innerHTML = qs.map((q, i) => `<div class="qz" data-i="${i}"><div class="qz-n">Questão ${i + 1} de ${qs.length}${q.type === 'listen' ? ' · 🎧 ouvir' : ''}</div>
     ${q.type === 'listen' ? `<div class="qz-q">Ouça e escolha o que foi dito:</div><button class="btn sec2 qz-play" data-say="${esc(q.say)}">🔊 Tocar áudio</button>` : `<div class="qz-q">${q.q}</div>`}
     <div class="qz-opts">${shuffle(q.opts.map((o, j) => j)).map((j, pos) => `<button class="qz-o" data-j="${j}"><span class="qz-l">${'ABCDE'[pos]}</span><span>${esc(q.opts[j])}</span></button>`).join('')}</div><div class="qz-exp"></div></div>`).join('') + `<div class="qz-end"></div>`;
-  box.querySelectorAll('.qz-play').forEach(b => b.onclick = () => speak(b.dataset.say, { rate: devS.slow ? 0.7 : 0.9 }));
+  box.querySelectorAll('.qz-play').forEach(b => b.onclick = () => (devS.slow ? speakSlow(b.dataset.say) : speak(b.dataset.say, { rate: 0.9 })));
   box.querySelectorAll('.qz').forEach(el => {
     const q = qs[+el.dataset.i];
     el.querySelectorAll('.qz-o').forEach(b => b.onclick = () => {
@@ -5144,9 +5165,9 @@ function openText(id){
   $('#allTr').onclick = () => { const ps = body.querySelectorAll('.pt'); const on = [...ps].some(p => p.style.display === 'none'); ps.forEach(p => p.style.display = on ? '' : 'none'); body.querySelectorAll('.trbtn').forEach(b => b.textContent = on ? '🇧🇷 Esconder tradução' : '🇧🇷 Ver tradução'); };
   $('#readAll').onclick = () => {
     if (reading) { stopSpeak(); return; }
-    reading = true; $('#readAll').textContent = '⏹ Parar'; speechSynthesis.cancel();
     const sents = [...body.querySelectorAll('.sent')];
-    sents.forEach((s, i) => speak(s.textContent, { queue: true, onstart: () => { sents.forEach(x => x.classList.remove('reading')); s.classList.add('reading'); s.scrollIntoView({ behavior:'smooth', block:'center' }); }, onend: () => { if (i === sents.length - 1) stopSpeak(); } }));
+    speakSeq(sents.map(s => ({ text: s.textContent, slow: !!devS.slow, rate: devS.slow ? undefined : 0.95, onstart: () => { sents.forEach(x => x.classList.remove('reading')); s.classList.add('reading'); s.scrollIntoView({ behavior:'smooth', block:'center' }); } })), { onend: () => stopSpeak(), onstop: () => { $$('.sent.reading').forEach(x => x.classList.remove('reading')); const b = $('#readAll'); if (b) b.textContent = '🔊 Ouvir texto'; reading = false; } });
+    reading = true; $('#readAll').textContent = '⏹ Parar';
   };
   renderQuiz($('#txQuiz'), t.qs, (r, n) => { const prev = prog.eng.read[id]; if (!prev) addVol(textWords(t)); prog.eng.read[id] = { score: Math.max(r, prev ? prev.score : 0), total: n, t: Date.now() }; engMark('read'); saveProg(); }, (i, ok) => engErr(`t:${id}:${i}`, ok));
 }
@@ -5156,7 +5177,7 @@ function openGrammar(id){
     <div class="sec" style="cursor:default">🔊 Exemplos (toque para ouvir)</div>
     ${g.ex.map(s => `<button class="exsay" data-say="${esc(s)}"><span>🔊</span><span>${esc(s)}</span></button>`).join('')}
     <div class="sec" style="cursor:default;margin-top:16px">✏️ Pratique</div><div id="grQuiz"></div>`);
-  $('#stBody').querySelectorAll('.exsay').forEach(b => b.onclick = () => speak(b.dataset.say));
+  $('#stBody').querySelectorAll('.exsay').forEach(b => b.onclick = () => devS.slow ? speakSlow(b.dataset.say) : speak(b.dataset.say));
   renderQuiz($('#grQuiz'), g.qs, (r, n) => { const prev = prog.eng.gram[id]; prog.eng.gram[id] = { score: Math.max(r, prev ? prev.score : 0), total: n, t: Date.now() }; engMark('gram'); saveProg(); }, (i, ok) => engErr(`g:${id}:${i}`, ok));
 }
 function openVocab(){
@@ -5258,9 +5279,13 @@ function wordDiff(target, typed){
   while (j < m) extra.push(U[j++]);
   const valid = tn.filter(Boolean).length, ok = hit.filter(Boolean).length;
   const html = T.map((w, k) => !tn[k] ? esc(w) : `<span class="${hit[k] ? 'dw-ok' : 'dw-miss'}">${esc(w)}</span>`).join(' ');
-  return { score: valid ? ok / valid : 0, ok, total: valid, html, extra };
+  return { score: valid ? ok / valid : 0, ok, total: valid, html, extra, hitWords: T.map((w, k) => !tn[k] || hit[k]) };
 }
 const pct = x => Math.round(x * 100);
+function wordTrHTML(sent, gloss, hits){
+  const toks = sent.split(/\s+/).filter(Boolean);
+  return `<div class="wtr-h">Tradução palavra por palavra <small>(toque para ouvir)</small></div><div class="wtr">${toks.map((w, k) => { const clean = w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9'-]+$/g, ''); if (!clean) return ''; const r = enLookup(clean, gloss); return `<button class="wtr-i ${hits && !hits[k] ? 'miss' : ''}" data-w="${esc(clean)}"><b>${esc(clean)}</b><small>${r ? esc(String(r.tr).split(/[;(]/)[0].trim()) : '—'}</small></button>`; }).join('')}</div>`;
+}
 function aiPrompt(t, parts){
   return `Sou brasileira e estou estudando inglês. Corrija o que escrevi abaixo sobre o texto "${t.title}" (nível ${t.level}). Aponte os erros de forma simples, explique o porquê em português e mostre a versão corrigida.\n\nTexto original:\n${t.paras.map(p => p.en).join('\n')}\n\n${parts.filter(p => p[1] && p[1].trim()).map(([k, v]) => `${k}:\n${v.trim()}`).join('\n\n')}`;
 }
@@ -5272,15 +5297,16 @@ function pickSents(t, n, avoid = []){
 function speakSeq(list, opts = {}){
   // list: [{ text, onstart }]; fala em sequência; retorna função para parar
   let stopped = false, i = 0;
+  list = list.flatMap(it => { if (!it.slow) return [it]; const ps = slowParts(it.text); return ps.map((p, j) => ({ text: p, rate: SLOW_RATE, pause: j < ps.length - 1 ? 380 : (it.pause || 450), onstart: j === 0 ? it.onstart : undefined, onend: j === ps.length - 1 ? it.onend : undefined })); });
   const next = () => {
     if (stopped) return;
     if (i >= list.length) { if (seqStop) seqStop = null; opts.onend && opts.onend(); return; }
     const it = list[i++];
-    const u = speak(it.text, { queue: true, rate: it.rate, onstart: it.onstart, onend: () => setTimeout(next, it.pause || 250) });
+    const u = speak(it.text, { queue: true, rate: it.rate, onstart: it.onstart, onend: () => { if (it.onend && !stopped) it.onend(); setTimeout(next, it.pause || 250); } });
     if (!u) { opts.onend && opts.onend(); }
   };
   stopSeq(); speechSynthesis.cancel();
-  const stopper = () => { stopped = true; if (seqStop === stopper) seqStop = null; try { speechSynthesis.cancel(); } catch {} };
+  const stopper = () => { if (stopped) return; stopped = true; if (seqStop === stopper) seqStop = null; try { speechSynthesis.cancel(); } catch {} opts.onstop && opts.onstop(); };
   seqStop = stopper; next();
   return stopper;
 }
@@ -5294,8 +5320,10 @@ function openListen(id){
   openStudy('Treino de escuta', `${t.title} · ${t.level}`, `
     <div class="ptask"><div class="pt-h"><span class="pt-n">1</span>Ouça o texto inteiro <b>sem ler</b></div>
       <p class="pt-d">Ouça quantas vezes precisar. Tente pegar a ideia geral, não cada palavra.</p>
-      <div class="readbar"><button class="btn grad" id="lsPlay">▶ Ouvir texto</button><button class="btn sec2" id="lsSlow">🐢 Ouvir devagar</button></div>
-      <div class="pt-meta" id="lsPlays">Você ainda não ouviu.</div>
+      <div class="player"><div class="pl-top"><span id="lsPos">Frase 1 de ${textSents(t).length}</span><span id="lsPlays">Você ainda não ouviu.</span></div>
+        <div class="pl-bar"><i id="lsProg"></i></div>
+        <div class="pl-btns"><button class="pl-b" id="lsPrev" title="Frase anterior">⏮</button><button class="pl-b" id="lsRep" title="Repetir esta frase">🔁</button><button class="pl-main" id="lsPlay">▶</button><button class="pl-b" id="lsNext" title="Próxima frase">⏭</button><button class="pl-b" id="lsSlow" title="Devagar">🐢</button></div>
+        <div class="pl-hint">⏸ pausa e ▶ continua de onde parou · 🔁 repete só a frase atual · 🐢 liga/desliga a velocidade lenta</div></div>
       <button class="chipbtn" id="lsShowEn">👀 Mostrar o texto em inglês</button>
       <div class="reader" id="lsEn" style="display:none;margin-top:10px">${t.paras.map(p => `<p class="lsp">${esc(p.en)}</p>`).join('')}</div>
     </div>
@@ -5321,14 +5349,23 @@ function openListen(id){
       <button class="btn full sec2" id="lsAI">📋 Copiar para corrigir com IA</button></div>
     <button class="btn full grad" id="lsDone" style="margin-top:6px">Concluir treino</button>`, () => openText(id));
   const body = $('#stBody');
-  const setPlays = () => { $('#lsPlays').textContent = plays ? `Ouvido ${plays}x` : 'Você ainda não ouviu.'; };
-  const playAll = rate => {
-    if (stop) { stop(); stop = null; $('#lsPlay').textContent = '▶ Ouvir texto'; return; }
-    plays++; setPlays(); $('#lsPlay').textContent = '⏹ Parar';
-    stop = speakSeq(textSents(t).map(x => ({ text: x.s, rate })), { onend: () => { stop = null; const b = $('#lsPlay'); if (b) b.textContent = '▶ Ouvir texto'; } });
+  const setPlays = () => { $('#lsPlays').textContent = plays ? `ouvido ${plays}x` : 'Você ainda não ouviu.'; };
+  const SS = textSents(t); let pos = 0, playing = false, slow = false;
+  const ui = () => { const p = $('#lsPos'); if (!p) return; p.textContent = `Frase ${pos + 1} de ${SS.length}`; $('#lsProg').style.width = `${(pos + (playing ? 0.5 : 0)) / SS.length * 100}%`; $('#lsPlay').textContent = playing ? '⏸' : '▶'; $('#lsSlow').classList.toggle('on', slow); };
+  const pause = () => { if (stop) { const f = stop; stop = null; f(); } playing = false; ui(); };
+  const play = (only) => {
+    if (stop) { const f = stop; stop = null; f(); }
+    if (pos === 0 && !only) { plays++; setPlays(); }
+    playing = true; ui();
+    const items = (only ? [SS[pos]] : SS.slice(pos)).map((x, k) => ({ text: x.s, slow, pause: 350, onstart: () => { pos = only ? pos : pos0 + k; ui(); } }));
+    const pos0 = pos;
+    stop = speakSeq(items, { onend: () => { stop = null; playing = false; if (!only) pos = 0; ui(); }, onstop: () => { stop = null; playing = false; ui(); } });
   };
-  $('#lsPlay').onclick = () => playAll();
-  $('#lsSlow').onclick = () => { if (stop) { stop(); stop = null; } playAll(0.7); };
+  $('#lsPlay').onclick = () => playing ? pause() : play();
+  $('#lsPrev').onclick = () => { const was = playing; pause(); pos = Math.max(0, pos - 1); ui(); if (was) play(); };
+  $('#lsNext').onclick = () => { const was = playing; pause(); pos = Math.min(SS.length - 1, pos + 1); ui(); if (was) play(); };
+  $('#lsRep').onclick = () => { pause(); play(true); };
+  $('#lsSlow').onclick = () => { slow = !slow; const was = playing; if (was) { pause(); play(); } else ui(); toast(slow ? '🐢 Velocidade lenta ligada' : 'Velocidade normal'); };
   $('#lsShowEn').onclick = () => { const e = $('#lsEn'); const on = e.style.display === 'none'; e.style.display = on ? '' : 'none'; $('#lsShowEn').textContent = on ? '🙈 Esconder o texto em inglês' : '👀 Mostrar o texto em inglês'; };
   $('#lsCmp').onclick = () => {
     const txt = $('#lsTxt').value;
@@ -5344,24 +5381,26 @@ function openListen(id){
   };
   const dRes = [];
   body.querySelectorAll('[data-play]').forEach(b => b.onclick = () => speak(dict[+b.dataset.play].s));
-  body.querySelectorAll('[data-slow]').forEach(b => b.onclick = () => speak(dict[+b.dataset.slow].s, { rate: 0.65 }));
+  body.querySelectorAll('[data-slow]').forEach(b => b.onclick = () => speakSlow(dict[+b.dataset.slow].s));
   body.querySelectorAll('[data-chk]').forEach(b => b.onclick = () => {
     const k = +b.dataset.chk, box = b.closest('.dct'), typed = box.querySelector('textarea').value;
     if (!typed.trim()) { toast('Digite o que você ouviu', true); return; }
     const r = wordDiff(dict[k].s, typed); dRes[k] = r.score;
-    box.querySelector('.dct-r').innerHTML = `<div class="dres ${r.score === 1 ? 'good' : ''}"><div class="dres-t">${r.score === 1 ? '🎉 Perfeito!' : `${r.ok} de ${r.total} palavras (${pct(r.score)}%)`}</div><div class="dres-s">${r.html}</div>${r.extra.length ? `<div class="dres-x">Palavras a mais/erradas: ${r.extra.map(esc).join(', ')}</div>` : ''}<div class="dres-l"><span class="dw-ok">verde</span> = acertou · <span class="dw-miss">vermelho</span> = faltou ou errou</div></div>`;
+    box.querySelector('.dct-r').innerHTML = `<div class="dres ${r.score === 1 ? 'good' : ''}"><div class="dres-t">${r.score === 1 ? '🎉 Perfeito!' : `${r.ok} de ${r.total} palavras (${pct(r.score)}%)`}</div><div class="dres-s">${r.html}</div>${r.extra.length ? `<div class="dres-x">Palavras a mais/erradas: ${r.extra.map(esc).join(', ')}</div>` : ''}<div class="dres-l"><span class="dw-ok">verde</span> = acertou · <span class="dw-miss">vermelho</span> = faltou ou errou</div>${wordTrHTML(dict[k].s, t.gloss, r.hitWords)}</div>`;
+    box.querySelectorAll('.wtr-i').forEach(x => x.onclick = () => speak(x.dataset.w, { rate: 0.8 }));
     const done = dRes.filter(x => x !== undefined);
     const avg = done.reduce((a, b) => a + b, 0) / done.length;
     const prev = prog.eng.dict[id];
     prog.eng.dict[id] = { score: pct(avg), n: done.length, best: Math.max(pct(avg), prev ? prev.best || 0 : 0), t: Date.now() }; engMark('dict');
   });
   body.querySelectorAll('[data-tplay]').forEach(b => b.onclick = () => speak(trad[+b.dataset.tplay].s));
-  body.querySelectorAll('[data-tslow]').forEach(b => b.onclick = () => speak(trad[+b.dataset.tslow].s, { rate: 0.65 }));
+  body.querySelectorAll('[data-tslow]').forEach(b => b.onclick = () => speakSlow(trad[+b.dataset.tslow].s));
   body.querySelectorAll('[data-tshow]').forEach(b => b.onclick = () => {
     const k = +b.dataset.tshow, box = b.closest('.trd'), x = trad[k];
     if (!box.querySelector('textarea').value.trim()) { toast('Escreva sua tradução primeiro', true); return; }
-    box.querySelector('.trd-r').innerHTML = `<div class="dres"><div class="dres-t">A frase era:</div><div class="dres-s en">${esc(x.s)}</div><div class="dres-t" style="margin-top:8px">Tradução do parágrafo (referência):</div><div class="dres-s pt">${esc(t.paras[x.pi].pt)}</div>
+    box.querySelector('.trd-r').innerHTML = `<div class="dres"><div class="dres-t">A frase era:</div><div class="dres-s en">${esc(x.s)}</div>${wordTrHTML(x.s, t.gloss)}<div class="dres-t" style="margin-top:8px">Tradução do parágrafo (referência):</div><div class="dres-s pt">${esc(t.paras[x.pi].pt)}</div>
       <div class="pt-d" style="margin:8px 0 6px">Como foi a sua tradução?</div><div class="fl-acts"><button class="btn sec2 sm" data-g="0">Errei</button><button class="btn sec2 sm" data-g="1">Em parte</button><button class="btn grad sm" data-g="2">Acertei</button></div></div>`;
+    box.querySelectorAll('.wtr-i').forEach(y => y.onclick = () => speak(y.dataset.w, { rate: 0.8 }));
     box.querySelectorAll('[data-g]').forEach(g => g.onclick = () => { const v = +g.dataset.g; const tr = prog.eng.trad[id] || { n: 0, pts: 0 }; tr.n++; tr.pts += v; tr.t = Date.now(); prog.eng.trad[id] = tr; engMark('trad'); box.querySelectorAll('[data-g]').forEach(x => x.disabled = true); g.classList.add('sel'); toast(['Tudo bem, revise a frase e ouça de novo', 'Quase lá!', 'Muito bem! 🎉'][v]); });
     b.style.display = 'none';
   });
@@ -5394,7 +5433,7 @@ function openShadow(id){
   body.querySelectorAll('.shrow').forEach(row => {
     const k = +row.dataset.k, s = sents[k].s, res = row.querySelector('.sh-r');
     row.querySelector('[data-a="play"]').onclick = () => speak(s);
-    row.querySelector('[data-a="slow"]').onclick = () => speak(s, { rate: 0.65 });
+    row.querySelector('[data-a="slow"]').onclick = () => speakSlow(s);
     row.querySelector('[data-a="ok"]').onclick = () => done(k);
     const mic = row.querySelector('[data-a="mic"]');
     if (mic) mic.onclick = () => {
@@ -5479,24 +5518,27 @@ function openPodcast(){
     <div class="card" style="margin:0 0 12px">Ouça vários textos em sequência, <b>sem ler</b>, como um podcast. Depois, escolha um texto para escrever o que entendeu. Dica: mantenha a tela ligada — com a tela bloqueada o áudio pode parar.</div>
     <div class="seg3" id="podLv">${['all', 'A2', 'B1', 'B2'].map(x => `<button data-lv="${x}" class="${x === lv ? 'on' : ''}">${x === 'all' ? 'Todos' : x}</button>`).join('')}</div>
     <div class="pod-now" id="podNow"><div class="pod-ic">🎧</div><div><div class="pod-t" id="podT">Pronto para começar</div><div class="pt-meta" id="podS">${list().length} textos · cerca de ${Math.round(list().reduce((n, t) => n + t.paras.map(p => p.en).join(' ').split(/\s+/).length, 0) / 130)} min</div></div></div>
-    <div class="readbar"><button class="btn grad" id="podPlay">▶ Tocar</button><button class="btn sec2" id="podSkip">⏭ Próximo</button></div>
+    <div class="readbar"><button class="btn sec2" id="podPrev" title="Voltar uma frase">⏮ Frase</button><button class="btn grad" id="podPlay">▶ Tocar</button><button class="btn sec2" id="podSkip">⏭ Texto</button></div>
+    <div class="pl-hint" style="margin-top:6px">⏸ pausa e ▶ continua da frase onde parou · ⏮ volta uma frase</div>
     <div class="sec" style="cursor:default;margin-top:10px">Depois de ouvir, treine um texto:</div>
     ${list().map(t => `<button class="stcard" data-lt="${t.id}"><span class="lvl">${t.level}</span><span class="st-t"><b>${esc(t.title)}</b><small>${prog.eng.listen[t.id] ? `🎧 entendeu ${prog.eng.listen[t.id].score}/${prog.eng.listen[t.id].total}` : 'escrever o que entendeu'}</small></span><span class="go">›</span></button>`).join('')}`, null);
   const body = $('#stBody');
   body.querySelectorAll('#podLv [data-lv]').forEach(b => b.onclick = () => { if (podStop) podStop(); podStop = null; devS.podLv = b.dataset.lv; saveDevS(); openPodcast(); });
   body.querySelectorAll('[data-lt]').forEach(b => b.onclick = () => { if (podStop) podStop(); podStop = null; const id = b.dataset.lt; closeStudy(); openListen(id); });
-  let idx = 0, playing = false;
+  let idx = 0, playing = false, sent = -1;
   const L = list();
-  const playFrom = i => {
+  const playFrom = (i, from = -1) => {
     if (!$('#podPlay')) { playing = false; return; }
     if (podStop) podStop();
     if (i >= L.length) { playing = false; $('#podPlay').textContent = '▶ Tocar de novo'; $('#podT').textContent = '✓ Fim do podcast'; $('#podS').textContent = 'Agora escolha um texto abaixo e escreva o que entendeu.'; idx = 0; return; }
-    idx = i; playing = true; const t = L[i];
+    if (i !== idx) from = -1; idx = i; playing = true; const t = L[i]; sent = from;
     $('#podPlay').textContent = '⏸ Parar'; $('#podT').textContent = `${i + 1}/${L.length} · ${t.title}`; $('#podS').textContent = `${t.level} · ${t.topic}`;
-    podStop = speakSeq([{ text: `Text ${i + 1}. ${t.title}.`, pause: 700 }, ...textSents(t).map(x => ({ text: x.s }))], { onend: () => { addVol(textWords(t)); saveProg(); if (playing) setTimeout(() => playing && playFrom(i + 1), 1200); } });
+    const items = [{ text: `Text ${i + 1}. ${t.title}.`, pause: 700, k: -1 }, ...textSents(t).map((x, k) => ({ text: x.s, k }))].filter(x => x.k >= from).map(x => ({ ...x, onstart: () => { sent = x.k; } }));
+    podStop = speakSeq(items, { onstop: () => { podStop = null; }, onend: () => { addVol(textWords(t)); saveProg(); if (playing) setTimeout(() => playing && playFrom(i + 1), 1200); } });
   };
-  $('#podPlay').onclick = () => { if (playing) { playing = false; if (podStop) podStop(); podStop = null; $('#podPlay').textContent = '▶ Continuar'; } else { engMark('pod', 1); playFrom(idx); } };
+  $('#podPlay').onclick = () => { if (playing) { playing = false; if (podStop) podStop(); podStop = null; $('#podPlay').textContent = '▶ Continuar'; } else { engMark('pod', 1); playFrom(idx, sent); } };
   $('#podSkip').onclick = () => playFrom(idx + 1);
+  $('#podPrev').onclick = () => { const was = playing; if (podStop) podStop(); podStop = null; sent = Math.max(-1, sent - 1); if (was || true) playFrom(idx, sent); };
 }
 
 /* Expressões essenciais (chunks) — trabalho, tecnologia e conversação */
