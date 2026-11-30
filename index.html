@@ -816,6 +816,55 @@ pre.rep{max-height:48vh;overflow:auto;background:#0f0c14;border-radius:10px;padd
 .flash{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(168,85,247,.12));border:1px solid rgba(96,165,250,.3);border-radius:20px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 .fl-n{font-size:12.5px;color:var(--fg2)}.fl-w{font-size:34px;font-weight:800;font-family:Georgia,serif}.fl-tr{font-size:20px;color:#e9d5ff;min-height:28px}
 .fl-acts{display:flex;gap:10px;width:100%}.fl-acts .btn{flex:1}
+.fl-ctx{font-size:16px;line-height:1.5;color:var(--fg2);font-family:Georgia,serif;max-width:520px}.fl-ctx b{color:#f9a8d4}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:14px}
+.ptask{background:var(--surface);border-radius:16px;padding:14px;margin-bottom:12px}
+.pt-h{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:800;margin-bottom:6px}
+.pt-n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;font-size:14px;flex:none}
+.pt-d{font-size:14px;line-height:1.55;color:var(--fg2);margin:0 0 10px}
+.pt-meta{font-size:12.5px;color:var(--fg3);margin:4px 0 8px}
+.ptxt{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:12px;border-radius:12px;background:#120f18;border:1px solid var(--line2);font-size:16px;line-height:1.5;resize:vertical;outline:none}
+.ptxt:focus{border-color:#a855f7}
+.lsp{font-size:17px;line-height:1.7;font-family:Georgia,serif;margin:0 0 10px}
+.lsc{display:flex;gap:10px;align-items:flex-start;padding:10px;margin:8px 0;border-radius:12px;background:#120f18;border:1px solid var(--line2);cursor:pointer}
+.lsc input{width:20px;height:20px;margin-top:2px;accent-color:#a855f7;flex:none}
+.lsc-pt{display:block;font-size:15px;line-height:1.5;color:#e9d5ff}.lsc-en{display:block;font-size:13px;line-height:1.45;color:var(--fg3);margin-top:4px;font-family:Georgia,serif}
+.dct,.trd{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.dct-b{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.dres{margin-top:8px;padding:10px 12px;border-radius:12px;background:#120f18;border:1px solid var(--line2)}
+.dres.good{border-color:rgba(126,231,135,.45);background:rgba(46,160,67,.1)}
+.dres-t{font-weight:800;font-size:14.5px;margin-bottom:4px}.dres.good .dres-t{color:var(--green)}
+.dres-s{font-size:16.5px;line-height:1.6;font-family:Georgia,serif}.dres-s.pt{font-family:inherit;font-size:15px;color:#e9d5ff}
+.dres-x{font-size:13px;color:var(--fg2);margin-top:6px}.dres-l{font-size:11.5px;color:var(--fg3);margin-top:6px}
+.dw-ok{color:var(--green)}.dw-miss{color:var(--red);text-decoration:underline wavy rgba(244,135,113,.6)}
+.practbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;background:linear-gradient(135deg,rgba(168,85,247,.16),rgba(236,72,153,.1));border:1px solid rgba(178,108,255,.3);font-size:12.5px;font-weight:700;text-align:center}
+.pbtn b{font-size:22px}
+.reader.blur .en,.reader.blur .pt{filter:blur(7px);user-select:none}
+.shrow{padding:12px;border-radius:14px;background:var(--surface);margin-bottom:8px;border:1px solid transparent}
+.shrow.done{border-color:rgba(126,231,135,.35)}
+.sh-s{font-size:18px;line-height:1.6;font-family:Georgia,serif;margin-bottom:8px}
+#shList.hide .sh-s{filter:blur(7px)}
+.sh-b{display:flex;gap:6px;flex-wrap:wrap}
+.kchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.kchip{font-size:13px;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.06);color:var(--fg2)}.kchip.ok{background:rgba(46,160,67,.18);color:var(--green)}
+.model{font-size:15.5px;line-height:1.6;margin-top:4px}.model.en{font-family:Georgia,serif;font-size:17px}.model.pt{color:#e9d5ff}
+.seg3{display:flex;gap:6px;margin-bottom:12px}.seg3 button{flex:1;padding:9px;border-radius:10px;background:var(--surface);font-weight:700;font-size:14px}.seg3 button.on{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff}
+.pod-now{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(168,85,247,.14));margin-bottom:10px}
+.pod-ic{font-size:34px}.pod-t{font-weight:800;font-size:16px}
+.routine{margin:0 6px 14px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line2)}
+.rt-top{display:flex;align-items:center;gap:10px}.rt-top>div:first-child{flex:1}
+.rt-t{font-size:16.5px;font-weight:800}.rt-s{font-size:12.5px;color:var(--fg2);margin-top:2px}
+.streak{font-size:22px;font-weight:800;text-align:center;line-height:1}.streak small{display:block;font-size:11px;color:var(--fg2);font-weight:600;margin-top:2px}
+.week{display:flex;justify-content:space-between;margin:12px 2px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--fg3)}
+.wd i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid transparent}
+.wd.ok i{background:linear-gradient(135deg,#a855f7,#ec4899)}.wd.td i{border-color:#f9a8d4}
+.rt-i{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;text-align:left;border-top:1px solid var(--line)}
+.rt-c{width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.rt-i.ok .rt-c{background:var(--green);border-color:var(--green);color:#0e0c12}.rt-i.ok b{color:var(--fg2);text-decoration:line-through}
+.rt-i .st-t small{display:block;font-size:12px;color:var(--fg3)}
+.rt-next{font-size:13px;color:var(--fg2);margin-top:10px}
 .cq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--fg2);margin-bottom:8px}
 .cq-tag{padding:3px 9px;border-radius:9px;background:rgba(227,179,65,.15);color:var(--yellow)}.cq-tag.t{background:var(--surface);color:var(--fg2)}
 .cq-top .bn-timer{margin-left:auto}
@@ -4380,6 +4429,11 @@ function buildReport(){
     const er = Object.values(prog.eng.read), eg = Object.values(prog.eng.gram);
     const sc = arr => { const t = arr.reduce((s, r) => s + r.total, 0); return t ? Math.round(arr.reduce((s, r) => s + r.score, 0) / t * 100) : 0; };
     lines.push('## Inglês', `- Textos lidos: ${er.length}/${EN_TEXTS.length} (acerto nos exercícios: ${sc(er)}%)`, `- Gramática: ${eg.length}/${EN_GRAMMAR.length} lições (acerto: ${sc(eg)}%)`, `- Vocabulário salvo: ${Object.keys(prog.eng.words).length} palavras`);
+    { const ls = Object.values(prog.eng.listen || {}), dc = Object.values(prog.eng.dict || {}), wr = Object.values(prog.eng.writ || {});
+      if (ls.length) lines.push(`- Treinos de escuta: ${ls.length} textos · compreensão média ${Math.round(ls.reduce((s, r) => s + r.score / r.total, 0) / ls.length * 100)}%`);
+      if (dc.length) lines.push(`- Ditado: acerto médio ${Math.round(dc.reduce((s, r) => s + r.score, 0) / dc.length)}% das palavras`);
+      if (wr.length) lines.push(`- Resumos escritos em inglês: ${wr.length}`);
+      if (typeof engStreak === 'function') lines.push(`- Sequência atual de estudo de inglês: ${engStreak()} dia(s)`); }
     const weakG = EN_GRAMMAR.filter(g => prog.eng.gram[g.id] && prog.eng.gram[g.id].score < prog.eng.gram[g.id].total).map(g => g.title);
     if (weakG.length) lines.push(`- Gramática para revisar: ${weakG.join(', ')}`);
     lines.push('');
@@ -4405,6 +4459,7 @@ function showReport(){
 
 /* ---------- Sincronização do progresso (progresso.json no GitHub) ---------- */
 const PROG_PATH = 'progresso.json';
+function mergeDays(x, y){ const r = {}; for (const src of [x || {}, y || {}]) for (const [d, v] of Object.entries(src)) { const o = r[d] = r[d] || {}; for (const [k, val] of Object.entries(v || {})) o[k] = typeof val === 'number' ? Math.max(o[k] || 0, val) : (o[k] || val); } return r; }
 function mergeProg(a, b){
   const m = { ...b, ...a };
   for (const k of ['done', 'chal']) { m[k] = { ...(a[k] || {}) }; for (const [id, v] of Object.entries(b[k] || {})) m[k][id] = m[k][id] ? Math.min(m[k][id], v) : v; }
@@ -4412,7 +4467,7 @@ function mergeProg(a, b){
   m.last = { ...(b.last || {}), ...(a.last || {}) };
   const mm = (x, y) => { const r = { ...(x || {}) }; for (const [id, v] of Object.entries(y || {})) if (!r[id] || (v && (v.t || 0) > (r[id].t || 0))) r[id] = v; return r; };
   m.conc = mm(a.conc, b.conc);
-  m.eng = { read: mm((a.eng || {}).read, (b.eng || {}).read), gram: mm((a.eng || {}).gram, (b.eng || {}).gram), words: mm((a.eng || {}).words, (b.eng || {}).words) };
+  m.eng = { read: mm((a.eng || {}).read, (b.eng || {}).read), gram: mm((a.eng || {}).gram, (b.eng || {}).gram), words: mm((a.eng || {}).words, (b.eng || {}).words), listen: mm((a.eng || {}).listen, (b.eng || {}).listen), dict: mm((a.eng || {}).dict, (b.eng || {}).dict), trad: mm((a.eng || {}).trad, (b.eng || {}).trad), writ: mm((a.eng || {}).writ, (b.eng || {}).writ), days: mergeDays((a.eng || {}).days, (b.eng || {}).days) };
   return m;
 }
 async function syncProgress(remote){
@@ -4429,7 +4484,7 @@ async function syncProgress(remote){
    INGLÊS — textos de tecnologia (originais), gramática e dicionário
    ===================================================================== */
 // Dicionário geral (palavras comuns). Os textos têm glossário próprio que tem prioridade.
-const EN_DICT = {
+const EN_DICT = {"group":"grupo","attack":"ataque","especially":"especialmente","lot":"monte (a lot of = muito)","end":"fim","target":"alvo","huge":"enorme","however":"no entanto, porém","hallucinate":"alucinar","avoid":"evitar","careful":"cuidadoso",
   "a":"um, uma","an":"um, uma","one":"um, uma (número 1)","two":"dois","three":"três","four":"quatro","five":"cinco","ten":"dez","hundred":"cem","thousand":"mil","million":"milhão","the":"o, a, os, as","and":"e","or":"ou","but":"mas","so":"então, por isso","because":"porque","if":"se","than":"do que","that":"que, aquele","this":"este, esta, isto","these":"estes, estas","those":"aqueles","there":"lá; (there is = há)","here":"aqui","when":"quando","while":"enquanto","where":"onde","what":"o que, qual","which":"que, qual","who":"quem, que","why":"por que","how":"como","also":"também","too":"também; demais","very":"muito","more":"mais","most":"a maioria; o mais","many":"muitos","much":"muito","some":"alguns, algum","any":"qualquer, algum","all":"todos, tudo","every":"cada, todo","each":"cada","other":"outro","others":"outros","another":"outro","same":"mesmo","only":"apenas, só","just":"apenas; acabou de","even":"até, mesmo","still":"ainda","already":"já","yet":"ainda; já","never":"nunca","always":"sempre","often":"frequentemente","usually":"geralmente","sometimes":"às vezes","now":"agora","today":"hoje","then":"então, depois","before":"antes","after":"depois","again":"de novo","soon":"em breve","not":"não","no":"não; nenhum","yes":"sim","well":"bem","better":"melhor","best":"o melhor","good":"bom","bad":"ruim","new":"novo","old":"velho, antigo","big":"grande","small":"pequeno","large":"grande","fast":"rápido","slow":"lento","easy":"fácil","hard":"difícil; duro","simple":"simples","important":"importante","different":"diferente","possible":"possível","real":"real","true":"verdadeiro","false":"falso","right":"certo; direito","wrong":"errado","free":"livre; grátis","safe":"seguro","secure":"seguro","popular":"popular","common":"comum","useful":"útil","powerful":"poderoso","modern":"moderno","whole":"inteiro","own":"próprio","main":"principal","first":"primeiro","second":"segundo","last":"último","next":"próximo","few":"poucos","less":"menos","enough":"suficiente",
   "i":"eu","you":"você","he":"ele","she":"ela","it":"ele, ela (coisa)","we":"nós","they":"eles, elas","me":"me, mim","him":"o, ele","her":"a, ela; dela","us":"nos, nós","them":"os, as, eles","my":"meu, minha","your":"seu, sua","his":"dele","its":"seu, sua (de coisa)","our":"nosso","their":"deles","mine":"meu","yours":"seu","myself":"eu mesmo","itself":"si mesmo","themselves":"eles mesmos","someone":"alguém","something":"algo","anything":"qualquer coisa","nothing":"nada","everything":"tudo","everyone":"todos","people":"pessoas","person":"pessoa",
   "in":"em, dentro de","on":"em, sobre","at":"em, às","to":"para, a","from":"de, desde","of":"de","for":"para, por","with":"com","without":"sem","by":"por, até","about":"sobre, a respeito de","into":"para dentro de","through":"através de","over":"sobre; mais de","under":"sob, embaixo","between":"entre","during":"durante","like":"como; gostar","as":"como, enquanto","up":"para cima","down":"para baixo","out":"fora","off":"desligado, fora","around":"ao redor, cerca de","across":"através, por todo","against":"contra","until":"até","since":"desde","per":"por","via":"via, por meio de","instead":"em vez disso","within":"dentro de",
@@ -4886,7 +4941,7 @@ const CONC_Q = [
 /* =====================================================================
    ÁREAS DE ESTUDO: INGLÊS e CONCURSOS DE TI
    ===================================================================== */
-prog.eng = prog.eng || {}; for (const k of ['read', 'gram', 'words']) prog.eng[k] = prog.eng[k] || {};
+prog.eng = prog.eng || {}; for (const k of ['read', 'gram', 'words', 'days', 'listen', 'dict', 'trad', 'writ']) prog.eng[k] = prog.eng[k] || {};
 prog.conc = prog.conc || {};
 const devS = (() => { try { return JSON.parse(lsGet0('codestudio:study')) || {}; } catch { return {}; } })();
 const saveDevS = () => { try { localStorage.setItem('codestudio:study', JSON.stringify(devS)); } catch {} };
@@ -4915,12 +4970,14 @@ if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged 
 const speakRate = () => devS.slow ? 0.7 : 0.95;
 function speak(text, opts={}){
   if (!('speechSynthesis' in window)) { toast('Seu navegador não tem voz disponível', true); return null; }
-  if (!opts.queue) speechSynthesis.cancel();
+  if (!opts.queue) { stopSeq(); speechSynthesis.cancel(); }
   const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (enVoice) u.voice = enVoice; u.rate = opts.rate || speakRate();
   if (opts.onstart) u.onstart = opts.onstart; if (opts.onend) u.onend = opts.onend;
   speechSynthesis.speak(u); return u;
 }
-function stopSpeak(){ try { speechSynthesis.cancel(); } catch {} $$('.sent.reading').forEach(s => s.classList.remove('reading')); const b = $('#readAll'); if (b) b.textContent = '🔊 Ouvir texto'; reading = false; }
+let seqStop = null;
+function stopSeq(){ if (seqStop) { const f = seqStop; seqStop = null; f(); } }
+function stopSpeak(){ stopSeq(); try { speechSynthesis.cancel(); } catch {} $$('.sent.reading').forEach(s => s.classList.remove('reading')); const b = $('#readAll'); if (b) b.textContent = '🔊 Ouvir texto'; reading = false; }
 let reading = false;
 
 /* ---------- Dicionário palavra por palavra ---------- */
@@ -4948,7 +5005,7 @@ function enLookup(raw, gloss){
 function wordsHTML(sentence){
   return sentence.split(/(\s+)/).map(tok => /^\s+$/.test(tok) ? tok : `<span class="w">${esc(tok)}</span>`).join('');
 }
-function showWord(raw, gloss){
+function showWord(raw, gloss, ctx, src){
   const r = enLookup(raw, gloss); const clean = raw.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9'-]+$/g, '');
   speak(clean, { rate: 0.85 });
   const saved = r && prog.eng.words[r.base];
@@ -4958,7 +5015,7 @@ function showWord(raw, gloss){
     o.querySelector('#wcSay').onclick = () => speak(clean, { rate: 0.75 });
     o.querySelector('#wcClose').onclick = close;
     const sv = o.querySelector('#wcSave');
-    if (sv && !saved) sv.onclick = () => { prog.eng.words[r.base] = { tr: r.tr, box: 0, due: Date.now(), t: Date.now() }; saveProg(); sv.textContent = '✓ Salva no vocabulário'; sv.className = 'btn sec2'; };
+    if (sv && !saved) sv.onclick = () => { prog.eng.words[r.base] = { tr: r.tr, box: 0, due: Date.now(), t: Date.now(), ...(ctx ? { ctx: ctx.trim(), src } : {}) }; saveProg(); sv.textContent = '✓ Salva no vocabulário'; sv.className = 'btn sec2'; };
   });
 }
 
@@ -4986,18 +5043,34 @@ function renderEngHome(){
   const el = $('#engHome'); if (!el) return;
   const readN = EN_TEXTS.filter(t => prog.eng.read[t.id]).length, gramN = EN_GRAMMAR.filter(g => prog.eng.gram[g.id]).length;
   const words = Object.keys(prog.eng.words); const due = words.filter(w => prog.eng.words[w].due <= endOfToday() && !prog.eng.words[w].mastered);
-  el.innerHTML = `<div class="hero eng">
+  const today = engDay(); const items = dayItems(today, true); const nOk = items.filter(x => x.ok).length; const streak = engStreak();
+  const nextT = EN_TEXTS.find(t => !prog.eng.listen[t.id]) || EN_TEXTS[Math.floor(Math.random() * EN_TEXTS.length)];
+  const week = [...Array(7)].map((_, k) => { const d = new Date(); d.setDate(d.getDate() - 6 + k); const isT = k === 6; return { l: 'DSTQQSS'[d.getDay()], ok: dayDone(prog.eng.days[dayKey(d)], isT), today: isT }; });
+  const routine = `<div class="routine"><div class="rt-top"><div><div class="rt-t">📅 Rotina de hoje</div><div class="rt-s">${nOk >= 3 ? '✓ Meta do dia cumprida!' : `faça 3 de 4 para manter a sequência (${nOk}/4)`}</div></div><div class="streak">🔥 ${streak}<small>dia${streak === 1 ? '' : 's'}</small></div></div>
+    <div class="week">${week.map(w => `<span class="wd ${w.ok ? 'ok' : ''} ${w.today ? 'td' : ''}"><i></i>${w.l}</span>`).join('')}</div>
+    ${items.map(x => `<button class="rt-i ${x.ok ? 'ok' : ''}" data-rt="${x.k}"><span class="rt-c">${x.ok ? '✓' : ''}</span><span class="st-t"><b>${x.t}</b><small>${x.s}</small></span><span class="go">›</span></button>`).join('')}
+    <div class="rt-next">Sugestão de texto: <b>${esc(nextT.title)}</b> (${nextT.level})</div>
+    <button class="btn full sec2" id="podBtn" style="margin-top:8px">🎧 Modo podcast — escuta longa</button></div>`;
+  el.innerHTML = routine + `<div class="hero eng">
       <div class="hero-top"><div><div class="hero-t">🇺🇸 Inglês para tecnologia</div><div class="hero-s">${readN}/${EN_TEXTS.length} textos · ${gramN}/${EN_GRAMMAR.length} lições de gramática · ${words.length} palavra${words.length === 1 ? '' : 's'} salva${words.length === 1 ? '' : 's'}</div></div></div>
       <button class="btn full ${due.length ? 'grad' : 'sec2'}" id="vocabBtn">🗂️ Revisar vocabulário${due.length ? ` (${due.length} hoje)` : ''}</button>
       <label class="slow"><span>🐢 Áudio mais lento</span><span class="switch"><input type="checkbox" id="slowT" ${devS.slow ? 'checked' : ''}><span></span></span></label>
     </div>
     <div class="sec" style="cursor:default">📰 Leitura — textos de tecnologia</div>
-    ${EN_TEXTS.map(t => { const r = prog.eng.read[t.id]; return `<button class="stcard" data-text="${t.id}"><span class="lvl">${t.level}</span><span class="st-t"><b>${esc(t.title)}</b><small>${esc(t.topic)} · ${t.qs.length} exercícios</small></span>${r ? `<span class="okpill">✓ ${r.score}/${r.total}</span>` : '<span class="go">›</span>'}</button>`; }).join('')}
+    ${EN_TEXTS.map(t => { const r = prog.eng.read[t.id]; return `<button class="stcard" data-text="${t.id}"><span class="lvl">${t.level}</span><span class="st-t"><b>${esc(t.title)}</b><small>${esc(t.topic)} · ${t.qs.length} exercícios${prog.eng.listen[t.id] ? ' · 🎧' : ''}${prog.eng.writ[t.id] ? ' · ✍️' : ''}</small></span>${r ? `<span class="okpill">✓ ${r.score}/${r.total}</span>` : '<span class="go">›</span>'}</button>`; }).join('')}
     <div class="sec" style="cursor:default;margin-top:14px">📘 Gramática</div>
     ${EN_GRAMMAR.map((g, i) => { const r = prog.eng.gram[g.id]; return `<button class="stcard" data-gram="${g.id}"><span class="lvl g">${i + 1}</span><span class="st-t"><b>${esc(g.title)}</b><small>${esc(g.sub)}</small></span>${r ? `<span class="okpill">✓ ${r.score}/${r.total}</span>` : '<span class="go">›</span>'}</button>`; }).join('')}
     <div class="card">Dica: nos textos, <b>toque em qualquer palavra</b> para ver a tradução, ouvir a pronúncia e salvar no seu vocabulário.</div>`;
   $('#slowT').onchange = e => { devS.slow = e.target.checked; saveDevS(); };
   $('#vocabBtn').onclick = () => openVocab();
+  $('#podBtn').onclick = () => openPodcast();
+  el.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => {
+    const k = b.dataset.rt;
+    if (k === 'vocab') { if (Object.keys(prog.eng.words).length) openVocab(); else toast('Toque nas palavras dos textos e salve ⭐ para revisar aqui'); }
+    else if (k === 'listen') openListen(nextT.id);
+    else if (k === 'sh') openShadow(nextT.id);
+    else openWrite(nextT.id);
+  });
 }
 $('#engHome') && $('#engHome').addEventListener('click', e => {
   const t = e.target.closest('[data-text]'); if (t) openText(t.dataset.text);
@@ -5013,10 +5086,16 @@ function openText(id){
   }).join('');
   openStudy(t.title, `Inglês · ${t.level} · ${t.topic}`, `
     <div class="readbar"><button class="btn grad" id="readAll">🔊 Ouvir texto</button><button class="btn sec2" id="allTr">🇧🇷 Tradução completa</button></div>
-    <div class="reader">${parasHTML}</div>
+    <div class="practbar"><button class="pbtn" id="goListen"><b>🎧</b><span>Treino de escuta</span></button><button class="pbtn" id="goShadow"><b>🎙️</b><span>Shadowing</span></button><button class="pbtn" id="goWrite"><b>✍️</b><span>Escrever resumo</span></button></div>
+    <button class="chipbtn" id="hideTx" style="margin-bottom:10px">🙈 Esconder texto (ouvir primeiro)</button>
+    <div class="reader" id="txReader">${parasHTML}</div>
     <div class="sec" style="cursor:default;margin-top:18px">✏️ Exercícios</div><div id="txQuiz"></div>`);
+  $('#goListen').onclick = () => { closeStudy(); openListen(id); };
+  $('#goShadow').onclick = () => { closeStudy(); openShadow(id); };
+  $('#goWrite').onclick = () => { closeStudy(); openWrite(id); };
+  $('#hideTx').onclick = () => { const r = $('#txReader'); const on = !r.classList.contains('blur'); r.classList.toggle('blur', on); $('#hideTx').textContent = on ? '👀 Mostrar texto' : '🙈 Esconder texto (ouvir primeiro)'; };
   const body = $('#stBody');
-  body.querySelectorAll('.w').forEach(w => w.onclick = () => showWord(w.textContent, t.gloss));
+  body.querySelectorAll('.w').forEach(w => w.onclick = () => showWord(w.textContent, t.gloss, (w.closest('.sent') || w).textContent, t.id));
   body.querySelectorAll('.trbtn').forEach(b => b.onclick = () => { const p = b.nextElementSibling; const on = p.style.display === 'none'; p.style.display = on ? '' : 'none'; b.textContent = on ? '🇧🇷 Esconder tradução' : '🇧🇷 Ver tradução'; });
   $('#allTr').onclick = () => { const ps = body.querySelectorAll('.pt'); const on = [...ps].some(p => p.style.display === 'none'); ps.forEach(p => p.style.display = on ? '' : 'none'); body.querySelectorAll('.trbtn').forEach(b => b.textContent = on ? '🇧🇷 Esconder tradução' : '🇧🇷 Ver tradução'); };
   $('#readAll').onclick = () => {
@@ -5025,7 +5104,7 @@ function openText(id){
     const sents = [...body.querySelectorAll('.sent')];
     sents.forEach((s, i) => speak(s.textContent, { queue: true, onstart: () => { sents.forEach(x => x.classList.remove('reading')); s.classList.add('reading'); s.scrollIntoView({ behavior:'smooth', block:'center' }); }, onend: () => { if (i === sents.length - 1) stopSpeak(); } }));
   };
-  renderQuiz($('#txQuiz'), t.qs, (r, n) => { const prev = prog.eng.read[id]; prog.eng.read[id] = { score: Math.max(r, prev ? prev.score : 0), total: n, t: Date.now() }; saveProg(); });
+  renderQuiz($('#txQuiz'), t.qs, (r, n) => { const prev = prog.eng.read[id]; prog.eng.read[id] = { score: Math.max(r, prev ? prev.score : 0), total: n, t: Date.now() }; engMark('read'); saveProg(); });
 }
 function openGrammar(id){
   const g = EN_GRAMMAR.find(x => x.id === id); if (!g) return;
@@ -5043,13 +5122,14 @@ function openVocab(){
   const all = !queue.length; if (all) queue = words.map(([w]) => w);
   let i = 0, ok = 0;
   const show = () => {
-    if (i >= queue.length) { $('#stBody').innerHTML = `<div class="stwrap"><div class="fb good"><div class="fb-t">🎉 Revisão concluída</div><div>Você lembrou ${ok} de ${queue.length} palavras.</div><button class="btn full grad" id="vcEnd" style="margin-top:12px">Voltar</button></div></div>`; $('#vcEnd').onclick = closeStudy; return; }
+    if (i >= queue.length) { if (!all) engMark('vocab'); $('#stBody').innerHTML = `<div class="stwrap"><div class="fb good"><div class="fb-t">🎉 Revisão concluída</div><div>Você lembrou ${ok} de ${queue.length} palavras.</div><button class="btn full grad" id="vcEnd" style="margin-top:12px">Voltar</button></div></div>`; $('#vcEnd').onclick = closeStudy; return; }
     const w = queue[i], v = prog.eng.words[w];
-    $('#stBody').innerHTML = `<div class="stwrap"><div class="flash" id="flash"><div class="fl-n">${i + 1} de ${queue.length}${all ? ' (revisão livre)' : ''}</div><div class="fl-w">${esc(w)}</div><button class="btn sec2" id="flSay">🔊 Ouvir</button><div class="fl-tr" id="flTr" style="visibility:hidden">${esc(v.tr)}</div><button class="btn full grad" id="flShow">Mostrar tradução</button>
+    $('#stBody').innerHTML = `<div class="stwrap"><div class="flash" id="flash"><div class="fl-n">${i + 1} de ${queue.length}${all ? ' (revisão livre)' : ''}</div><div class="fl-w">${esc(w)}</div>${v.ctx ? `<div class="fl-ctx">${esc(v.ctx).replace(new RegExp('\\b(' + w.replace(/[^a-z0-9']/gi, '') + '[a-z]*)', 'i'), '<b>$1</b>')} <button class="ibtn" id="flCtx" title="Ouvir frase">🔊</button></div>` : ''}<button class="btn sec2" id="flSay">🔊 Ouvir</button><div class="fl-tr" id="flTr" style="visibility:hidden">${esc(v.tr)}</div><button class="btn full grad" id="flShow">Mostrar tradução</button>
       <div class="fl-acts" id="flActs" style="display:none"><button class="btn sec2" id="flNo">😕 Não lembrei</button><button class="btn grad" id="flYes">✓ Lembrei</button></div></div>
       <button class="chipbtn" id="flDel" style="margin-top:12px">Remover palavra do vocabulário</button></div>`;
     speak(w, { rate: 0.85 });
     $('#flSay').onclick = () => speak(w, { rate: 0.8 });
+    if ($('#flCtx')) $('#flCtx').onclick = () => speak(v.ctx);
     $('#flShow').onclick = () => { $('#flTr').style.visibility = 'visible'; $('#flShow').style.display = 'none'; $('#flActs').style.display = ''; };
     const rate = good => { const now = Date.now(); if (good) { ok++; v.box = (v.box || 0) + 1; if (v.box > SRS_DAYS.length) v.mastered = true; else v.due = now + SRS_DAYS[v.box - 1] * DAY; } else { v.box = 0; v.due = now + DAY; } v.t = now; saveProg(); i++; show(); };
     $('#flYes').onclick = () => rate(true); $('#flNo').onclick = () => rate(false);
@@ -5057,6 +5137,304 @@ function openVocab(){
   };
   openStudy('Vocabulário', `${words.length} palavra${words.length === 1 ? '' : 's'} salva${words.length === 1 ? '' : 's'} · revisão espaçada`, '');
   show();
+}
+
+/* Resumos-modelo para o modo Escrita (um por texto) */
+const EN_SUM = {
+  t1:{ en:"Many companies use AI assistants to write emails, summarize documents and answer questions. They save time, but they make mistakes, so people still need to check the results.", pt:"Muitas empresas usam assistentes de IA para escrever e-mails, resumir documentos e responder perguntas. Eles economizam tempo, mas cometem erros, então as pessoas ainda precisam verificar os resultados.", keys:["assistants","save time","mistakes","check"] },
+  t2:{ en:"The cloud is a group of computers in big data centers. We store photos and files there and can access them from any device. Companies like it because they pay only for what they use.", pt:"A nuvem é um conjunto de computadores em grandes centros de dados. Guardamos fotos e arquivos lá e podemos acessá-los de qualquer dispositivo. As empresas gostam porque pagam só pelo que usam.", keys:["data centers","store","access","pay"] },
+  t3:{ en:"Phishing is a common attack in which criminals send fake messages to steal passwords. To stay safe, we should check the sender, never share passwords and use two-factor authentication.", pt:"Phishing é um ataque comum em que criminosos enviam mensagens falsas para roubar senhas. Para ficar seguro, devemos verificar o remetente, nunca compartilhar senhas e usar autenticação em dois fatores.", keys:["fake","steal","password","sender"] },
+  t4:{ en:"Python is popular because its code is easy to read. Beginners, scientists and companies use it, and there are thousands of free libraries, so you rarely start from zero.", pt:"O Python é popular porque seu código é fácil de ler. Iniciantes, cientistas e empresas o usam, e há milhares de bibliotecas gratuitas, então raramente se começa do zero.", keys:["easy to read","beginners","libraries","scientists"] },
+  t5:{ en:"Databases use transactions to avoid errors. A transaction is a group of steps that all succeed or all fail together. This idea is described by the word ACID.", pt:"Os bancos de dados usam transações para evitar erros. Uma transação é um grupo de passos que dão certo juntos ou falham juntos. Essa ideia é descrita pela palavra ACID.", keys:["transaction","errors","succeed","fail","acid"] },
+  t6:{ en:"In machine learning, we do not write the rules. We show the computer many examples and it finds the patterns. But if the data is biased, the predictions will be biased too.", pt:"No aprendizado de máquina, não escrevemos as regras. Mostramos ao computador muitos exemplos e ele encontra os padrões. Mas, se os dados forem enviesados, as previsões também serão.", keys:["rules","examples","patterns","biased"] },
+  t7:{ en:"More developers work from home now. Remote work has advantages, like no traffic, but some people feel lonely. Good communication, especially clear writing, is the key skill.", pt:"Mais desenvolvedores trabalham de casa agora. O trabalho remoto tem vantagens, como não pegar trânsito, mas algumas pessoas se sentem sozinhas. Boa comunicação, principalmente escrever com clareza, é a habilidade-chave.", keys:["remote","advantages","lonely","communication"] },
+  t8:{ en:"Apps collect a lot of personal data, and laws like the LGPD give citizens rights over their information. Companies that break the rules can be fined. Privacy is also about trust.", pt:"Os aplicativos coletam muitos dados pessoais, e leis como a LGPD dão aos cidadãos direitos sobre suas informações. Empresas que descumprem as regras podem ser multadas. Privacidade também é questão de confiança.", keys:["personal data","lgpd","fined","trust"] },
+  t9:{ en:"Git saves the history of your code with commits, so you can go back to an older version if you break something. GitHub is a website where teams store and share their projects.", pt:"O Git salva o histórico do seu código com commits, então você pode voltar a uma versão antiga se quebrar algo. O GitHub é um site onde as equipes guardam e compartilham seus projetos.", keys:["history","commit","version","share"] },
+  t10:{ en:"Weak passwords are easy to guess. A strong password is long and different for each website, and a password manager can remember them. Two-step verification adds extra protection.", pt:"Senhas fracas são fáceis de adivinhar. Uma senha forte é longa e diferente para cada site, e um gerenciador de senhas pode lembrá-las. A verificação em duas etapas acrescenta proteção extra.", keys:["weak","strong","manager","two-step"] },
+  t11:{ en:"Ana is a data analyst at a bank. She uses SQL to find answers in the database and Python to make charts. At the end of the day, she sends a report to her team.", pt:"Ana é analista de dados em um banco. Ela usa SQL para encontrar respostas no banco de dados e Python para fazer gráficos. No fim do dia, envia um relatório para a equipe.", keys:["analyst","sql","charts","report"] },
+  t12:{ en:"Law firms use AI to read contracts and search for court decisions much faster. However, AI can invent cases, so lawyers must always review the text. The responsibility belongs to the professional.", pt:"Escritórios de advocacia usam IA para ler contratos e pesquisar decisões judiciais muito mais rápido. No entanto, a IA pode inventar casos, então os advogados devem sempre revisar o texto. A responsabilidade é do profissional.", keys:["contracts","invent","review","responsibility"] },
+  t13:{ en:"Ransomware locks files and criminals ask for money to unlock them. Hospitals and schools are common targets. Paying does not guarantee anything, so the best defense is backups, updates and training.", pt:"O ransomware bloqueia arquivos e os criminosos pedem dinheiro para desbloqueá-los. Hospitais e escolas são alvos comuns. Pagar não garante nada, então a melhor defesa são backups, atualizações e treinamento.", keys:["locks","money","backups","guarantee"] },
+  t14:{ en:"Open source code can be read, used and improved by anyone. Volunteers and companies contribute to projects like Python and Linux. Beginners can start small, for example by fixing the documentation.", pt:"Código aberto pode ser lido, usado e melhorado por qualquer pessoa. Voluntários e empresas contribuem com projetos como Python e Linux. Iniciantes podem começar com algo pequeno, como corrigir a documentação.", keys:["open source","improve","volunteers","contribute"] },
+  t15:{ en:"Brazil has moved many public services online, and Pix became very popular. These changes save time and money, but public agencies need IT professionals to protect data and keep systems running.", pt:"O Brasil levou muitos serviços públicos para a internet, e o Pix ficou muito popular. Essas mudanças economizam tempo e dinheiro, mas os órgãos públicos precisam de profissionais de TI para proteger os dados e manter os sistemas funcionando.", keys:["public services","pix","challenges","professionals"] },
+  t16:{ en:"Large language models are trained on huge amounts of text to predict the next word. This lets them write, translate and generate code. However, they can hallucinate and give convincing but wrong answers.", pt:"Os grandes modelos de linguagem são treinados com enormes quantidades de texto para prever a próxima palavra. Isso permite que escrevam, traduzam e gerem código. Porém, podem alucinar e dar respostas convincentes, mas erradas.", keys:["trained","predict","next word","hallucination"] },
+  t17:{ en:"Technical interviews are stressful. Thinking out loud is as important as the right answer, because the interviewer can follow your reasoning. Asking questions first helps you avoid solving the wrong problem.", pt:"Entrevistas técnicas são estressantes. Pensar em voz alta é tão importante quanto a resposta certa, porque o entrevistador acompanha seu raciocínio. Fazer perguntas antes ajuda a não resolver o problema errado.", keys:["out loud","reasoning","questions","wrong problem"] },
+  t18:{ en:"Quantum computers use qubits, which can be 0 and 1 at the same time. In theory, they could be much faster, but today they are fragile and make many errors, so we should be careful with the hype.", pt:"Computadores quânticos usam qubits, que podem ser 0 e 1 ao mesmo tempo. Em teoria, poderiam ser muito mais rápidos, mas hoje são frágeis e cometem muitos erros, então devemos ter cuidado com a euforia.", keys:["qubits","same time","fragile","errors"] },
+};
+
+/* ---------- Inglês: prática (escuta, ditado, tradução, shadowing, escrita, podcast, rotina) ---------- */
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function engDay(k = dayKey()){ prog.eng.days[k] = prog.eng.days[k] || {}; return prog.eng.days[k]; }
+function engMark(kind, val = true){ const d = engDay(); if (typeof val === 'number') d[kind] = (d[kind] || 0) + val; else d[kind] = val; saveProg(); }
+const vocabDue = () => Object.values(prog.eng.words).filter(v => v.due <= endOfToday() && !v.mastered).length;
+function dayItems(d, isToday){
+  d = d || {};
+  return [
+    { k:'vocab', ok: !!d.vocab || (isToday && vocabDue() === 0), t:'🗂️ Revisar vocabulário', s: isToday ? (vocabDue() ? `${vocabDue()} palavra${vocabDue() === 1 ? '' : 's'} para hoje` : 'nada pendente hoje') : '' },
+    { k:'listen', ok: !!d.listen, t:'🎧 Treino de escuta', s:'ouvir sem ler + escrever o que entendeu' },
+    { k:'sh', ok: (d.sh || 0) >= 5, t:'🎙️ Shadowing', s:`repetir 5 frases em voz alta (${Math.min(d.sh || 0, 5)}/5)` },
+    { k:'write', ok: !!(d.write || d.dict || d.trad), t:'✍️ Escrever', s:'ditado, tradução ou resumo' },
+  ];
+}
+const dayDone = (d, isToday) => dayItems(d, isToday).filter(x => x.ok).length >= 3;
+function engStreak(){
+  let n = 0; const d = new Date();
+  if (!dayDone(prog.eng.days[dayKey(d)], true)) d.setDate(d.getDate() - 1);
+  while (dayDone(prog.eng.days[dayKey(d)], false)) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function textSents(t){ const out = []; t.paras.forEach((p, pi) => p.en.split(/(?<=[.!?])\s+/).forEach(s => out.push({ s, pi }))); return out; }
+const normW = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9'\s-]/g, ' ').replace(/-/g, ' ').split(/\s+/).map(w => w.replace(/^'+|'+$/g, '')).filter(Boolean);
+const NUMW = { zero:'0', one:'1', two:'2', three:'3', four:'4', five:'5', six:'6', seven:'7', eight:'8', nine:'9', ten:'10' };
+const wEq = (a, b) => a === b || NUMW[a] === b || NUMW[b] === a;
+function wordDiff(target, typed){
+  const T = target.split(/\s+/).filter(Boolean), tn = T.map(w => normW(w).join(' ')), U = normW(typed);
+  const n = tn.length, m = U.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = tn[i] && wEq(tn[i], U[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const hit = new Array(n).fill(false); const extra = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) { if (tn[i] && wEq(tn[i], U[j])) { hit[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else { extra.push(U[j]); j++; } }
+  while (j < m) extra.push(U[j++]);
+  const valid = tn.filter(Boolean).length, ok = hit.filter(Boolean).length;
+  const html = T.map((w, k) => !tn[k] ? esc(w) : `<span class="${hit[k] ? 'dw-ok' : 'dw-miss'}">${esc(w)}</span>`).join(' ');
+  return { score: valid ? ok / valid : 0, ok, total: valid, html, extra };
+}
+const pct = x => Math.round(x * 100);
+function aiPrompt(t, parts){
+  return `Sou brasileira e estou estudando inglês. Corrija o que escrevi abaixo sobre o texto "${t.title}" (nível ${t.level}). Aponte os erros de forma simples, explique o porquê em português e mostre a versão corrigida.\n\nTexto original:\n${t.paras.map(p => p.en).join('\n')}\n\n${parts.filter(p => p[1] && p[1].trim()).map(([k, v]) => `${k}:\n${v.trim()}`).join('\n\n')}`;
+}
+function pickSents(t, n, avoid = []){
+  const all = textSents(t).filter(x => !avoid.includes(x.s));
+  const ok = all.filter(x => { const k = x.s.split(/\s+/).length; return k >= 5 && k <= 20; });
+  return shuffle(ok.length >= n ? ok : all).slice(0, n);
+}
+function speakSeq(list, opts = {}){
+  // list: [{ text, onstart }]; fala em sequência; retorna função para parar
+  let stopped = false, i = 0;
+  const next = () => {
+    if (stopped) return;
+    if (i >= list.length) { if (seqStop) seqStop = null; opts.onend && opts.onend(); return; }
+    const it = list[i++];
+    const u = speak(it.text, { queue: true, rate: it.rate, onstart: it.onstart, onend: () => setTimeout(next, it.pause || 250) });
+    if (!u) { opts.onend && opts.onend(); }
+  };
+  stopSeq(); speechSynthesis.cancel();
+  const stopper = () => { stopped = true; if (seqStop === stopper) seqStop = null; try { speechSynthesis.cancel(); } catch {} };
+  seqStop = stopper; next();
+  return stopper;
+}
+
+/* ---- Treino de escuta (ouvir sem ler → entendimento → ditado → tradução) ---- */
+function openListen(id){
+  const t = EN_TEXTS.find(x => x.id === id); if (!t) return;
+  const rec = prog.eng.listen[id] || {};
+  const dict = pickSents(t, 3), trad = pickSents(t, 2, dict.map(x => x.s));
+  let plays = 0, stop = null;
+  openStudy('Treino de escuta', `${t.title} · ${t.level}`, `
+    <div class="ptask"><div class="pt-h"><span class="pt-n">1</span>Ouça o texto inteiro <b>sem ler</b></div>
+      <p class="pt-d">Ouça quantas vezes precisar. Tente pegar a ideia geral, não cada palavra.</p>
+      <div class="readbar"><button class="btn grad" id="lsPlay">▶ Ouvir texto</button><button class="btn sec2" id="lsSlow">🐢 Ouvir devagar</button></div>
+      <div class="pt-meta" id="lsPlays">Você ainda não ouviu.</div>
+      <button class="chipbtn" id="lsShowEn">👀 Mostrar o texto em inglês</button>
+      <div class="reader" id="lsEn" style="display:none;margin-top:10px">${t.paras.map(p => `<p class="lsp">${esc(p.en)}</p>`).join('')}</div>
+    </div>
+    <div class="ptask"><div class="pt-h"><span class="pt-n">2</span>O que você entendeu?</div>
+      <p class="pt-d">Escreva em <b>português</b>, com suas palavras, tudo o que conseguiu entender — mesmo que sejam só partes.</p>
+      <textarea class="ptxt" id="lsTxt" rows="5" placeholder="Ex.: O texto fala sobre...">${esc(rec.txt || '')}</textarea>
+      <button class="btn full grad" id="lsCmp">Comparar com a tradução</button>
+      <div id="lsRes"></div>
+    </div>
+    <div class="ptask"><div class="pt-h"><span class="pt-n">3</span>Ditado — escreva o que ouviu</div>
+      <p class="pt-d">Ouça cada frase e digite <b>em inglês</b> exatamente o que ouviu. O app corrige palavra por palavra.</p>
+      ${dict.map((x, k) => `<div class="dct" data-k="${k}"><div class="dct-b"><button class="btn sec2 sm" data-play="${k}">▶ Frase ${k + 1}</button><button class="btn sec2 sm" data-slow="${k}">🐢</button></div>
+        <textarea class="ptxt" rows="2" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Digite em inglês o que ouviu..."></textarea>
+        <button class="btn sec2 full sm" data-chk="${k}">Corrigir</button><div class="dct-r"></div></div>`).join('')}
+    </div>
+    <div class="ptask"><div class="pt-h"><span class="pt-n">4</span>Tradução — ouça e traduza</div>
+      <p class="pt-d">Ouça a frase e escreva em <b>português</b> o que ela quer dizer.</p>
+      ${trad.map((x, k) => `<div class="trd" data-k="${k}"><div class="dct-b"><button class="btn sec2 sm" data-tplay="${k}">▶ Frase ${k + 1}</button><button class="btn sec2 sm" data-tslow="${k}">🐢</button></div>
+        <textarea class="ptxt" rows="2" placeholder="Tradução em português..."></textarea>
+        <button class="btn sec2 full sm" data-tshow="${k}">Ver resposta</button><div class="trd-r"></div></div>`).join('')}
+    </div>
+    <div class="ptask"><div class="pt-h">🤖 Correção detalhada</div><p class="pt-d">Copie o que você escreveu e cole no ChatGPT/Master Course para uma correção completa.</p>
+      <button class="btn full sec2" id="lsAI">📋 Copiar para corrigir com IA</button></div>
+    <button class="btn full grad" id="lsDone" style="margin-top:6px">Concluir treino</button>`, () => openText(id));
+  const body = $('#stBody');
+  const setPlays = () => { $('#lsPlays').textContent = plays ? `Ouvido ${plays}x` : 'Você ainda não ouviu.'; };
+  const playAll = rate => {
+    if (stop) { stop(); stop = null; $('#lsPlay').textContent = '▶ Ouvir texto'; return; }
+    plays++; setPlays(); $('#lsPlay').textContent = '⏹ Parar';
+    stop = speakSeq(textSents(t).map(x => ({ text: x.s, rate })), { onend: () => { stop = null; const b = $('#lsPlay'); if (b) b.textContent = '▶ Ouvir texto'; } });
+  };
+  $('#lsPlay').onclick = () => playAll();
+  $('#lsSlow').onclick = () => { if (stop) { stop(); stop = null; } playAll(0.7); };
+  $('#lsShowEn').onclick = () => { const e = $('#lsEn'); const on = e.style.display === 'none'; e.style.display = on ? '' : 'none'; $('#lsShowEn').textContent = on ? '🙈 Esconder o texto em inglês' : '👀 Mostrar o texto em inglês'; };
+  $('#lsCmp').onclick = () => {
+    const txt = $('#lsTxt').value;
+    if (txt.trim().length < 10) { toast('Escreva primeiro o que você entendeu 🙂', true); return; }
+    $('#lsRes').innerHTML = `<div class="pt-d" style="margin-top:12px">Compare com a tradução e marque as partes que você <b>entendeu</b>:</div>
+      ${t.paras.map((p, i) => `<label class="lsc"><input type="checkbox" data-i="${i}"><span><span class="lsc-pt">${esc(p.pt)}</span><span class="lsc-en">${esc(p.en)}</span></span></label>`).join('')}
+      <button class="btn full grad" id="lsSave">Salvar resultado</button>`;
+    $('#lsSave').onclick = () => {
+      const n = body.querySelectorAll('.lsc input:checked').length;
+      prog.eng.listen[id] = { score: n, total: t.paras.length, txt, plays, t: Date.now() }; engMark('listen'); saveProg();
+      $('#lsSave').outerHTML = `<div class="fb ${n === t.paras.length ? 'good' : 'run'}" style="margin-top:10px"><div class="fb-t">${n === t.paras.length ? '🎉 ' : ''}Você entendeu ${n} de ${t.paras.length} partes</div><div>${n === t.paras.length ? 'Excelente! Tente o próximo texto ou ouça este na velocidade normal.' : 'Ouça de novo acompanhando o texto em inglês e depois tente sem ler.'}</div></div>`;
+    };
+  };
+  const dRes = [];
+  body.querySelectorAll('[data-play]').forEach(b => b.onclick = () => speak(dict[+b.dataset.play].s));
+  body.querySelectorAll('[data-slow]').forEach(b => b.onclick = () => speak(dict[+b.dataset.slow].s, { rate: 0.65 }));
+  body.querySelectorAll('[data-chk]').forEach(b => b.onclick = () => {
+    const k = +b.dataset.chk, box = b.closest('.dct'), typed = box.querySelector('textarea').value;
+    if (!typed.trim()) { toast('Digite o que você ouviu', true); return; }
+    const r = wordDiff(dict[k].s, typed); dRes[k] = r.score;
+    box.querySelector('.dct-r').innerHTML = `<div class="dres ${r.score === 1 ? 'good' : ''}"><div class="dres-t">${r.score === 1 ? '🎉 Perfeito!' : `${r.ok} de ${r.total} palavras (${pct(r.score)}%)`}</div><div class="dres-s">${r.html}</div>${r.extra.length ? `<div class="dres-x">Palavras a mais/erradas: ${r.extra.map(esc).join(', ')}</div>` : ''}<div class="dres-l"><span class="dw-ok">verde</span> = acertou · <span class="dw-miss">vermelho</span> = faltou ou errou</div></div>`;
+    const done = dRes.filter(x => x !== undefined);
+    const avg = done.reduce((a, b) => a + b, 0) / done.length;
+    const prev = prog.eng.dict[id];
+    prog.eng.dict[id] = { score: pct(avg), n: done.length, best: Math.max(pct(avg), prev ? prev.best || 0 : 0), t: Date.now() }; engMark('dict');
+  });
+  body.querySelectorAll('[data-tplay]').forEach(b => b.onclick = () => speak(trad[+b.dataset.tplay].s));
+  body.querySelectorAll('[data-tslow]').forEach(b => b.onclick = () => speak(trad[+b.dataset.tslow].s, { rate: 0.65 }));
+  body.querySelectorAll('[data-tshow]').forEach(b => b.onclick = () => {
+    const k = +b.dataset.tshow, box = b.closest('.trd'), x = trad[k];
+    if (!box.querySelector('textarea').value.trim()) { toast('Escreva sua tradução primeiro', true); return; }
+    box.querySelector('.trd-r').innerHTML = `<div class="dres"><div class="dres-t">A frase era:</div><div class="dres-s en">${esc(x.s)}</div><div class="dres-t" style="margin-top:8px">Tradução do parágrafo (referência):</div><div class="dres-s pt">${esc(t.paras[x.pi].pt)}</div>
+      <div class="pt-d" style="margin:8px 0 6px">Como foi a sua tradução?</div><div class="fl-acts"><button class="btn sec2 sm" data-g="0">Errei</button><button class="btn sec2 sm" data-g="1">Em parte</button><button class="btn grad sm" data-g="2">Acertei</button></div></div>`;
+    box.querySelectorAll('[data-g]').forEach(g => g.onclick = () => { const v = +g.dataset.g; const tr = prog.eng.trad[id] || { n: 0, pts: 0 }; tr.n++; tr.pts += v; tr.t = Date.now(); prog.eng.trad[id] = tr; engMark('trad'); box.querySelectorAll('[data-g]').forEach(x => x.disabled = true); g.classList.add('sel'); toast(['Tudo bem, revise a frase e ouça de novo', 'Quase lá!', 'Muito bem! 🎉'][v]); });
+    b.style.display = 'none';
+  });
+  $('#lsAI').onclick = () => copyText(aiPrompt(t, [
+    ['O que entendi do áudio (em português)', $('#lsTxt').value],
+    ...[...body.querySelectorAll('.dct')].map((d, k) => [`Ditado — frase ${k + 1} (o que escrevi / frase original: "${dict[k].s}")`, d.querySelector('textarea').value]),
+    ...[...body.querySelectorAll('.trd')].map((d, k) => [`Minha tradução da frase "${trad[k].s}"`, d.querySelector('textarea').value]),
+  ]));
+  $('#lsDone').onclick = () => { if ($('#lsTxt').value.trim() && !prog.eng.listen[id]) { prog.eng.listen[id] = { score: 0, total: t.paras.length, txt: $('#lsTxt').value, plays, t: Date.now() }; engMark('listen'); } closeStudy(); };
+}
+
+/* ---- Shadowing: ouvir e repetir em voz alta ---- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function openShadow(id){
+  const t = EN_TEXTS.find(x => x.id === id); if (!t) return;
+  const sents = textSents(t); const practiced = new Set();
+  openStudy('Shadowing', `${t.title} · ouvir e repetir`, `
+    <div class="card" style="margin:0 0 12px">Ouça a frase e <b>repita em voz alta logo em seguida</b>, imitando o ritmo e a entonação.${SR ? ' Toque em 🎙️ para o app ouvir você e mostrar o que entendeu.' : ''} Toque em ⏺ para gravar e comparar sua voz com o áudio.</div>
+    <label class="slow" style="margin:0 0 12px"><span>🙈 Esconder as frases (desafio)</span><span class="switch"><input type="checkbox" id="shHide"><span></span></span></label>
+    <div id="shList">${sents.map((x, k) => `<div class="shrow" data-k="${k}"><div class="sh-s">${wordsHTML(x.s)}</div>
+      <div class="sh-b"><button class="btn sec2 sm" data-a="play">▶</button><button class="btn sec2 sm" data-a="slow">🐢</button>${SR ? '<button class="btn sec2 sm" data-a="mic">🎙️ Falar</button>' : ''}<button class="btn sec2 sm" data-a="rec">⏺ Gravar</button><button class="btn sec2 sm" data-a="ok">✓ Feito</button></div><div class="sh-r"></div></div>`).join('')}</div>
+    <div class="pt-meta" id="shCount" style="text-align:center;margin-top:8px"></div>`, () => openText(id));
+  const body = $('#stBody');
+  const upd = () => { $('#shCount').textContent = `${practiced.size} de ${sents.length} frases praticadas hoje neste texto`; };
+  const done = k => { if (practiced.has(k)) return; practiced.add(k); engMark('sh', 1); body.querySelector(`.shrow[data-k="${k}"]`).classList.add('done'); upd(); };
+  upd();
+  body.querySelectorAll('.sh-s .w').forEach(w => w.onclick = () => showWord(w.textContent, t.gloss, w.closest('.sh-s').textContent, t.id));
+  $('#shHide').onchange = e => $('#shList').classList.toggle('hide', e.target.checked);
+  let mr = null;
+  body.querySelectorAll('.shrow').forEach(row => {
+    const k = +row.dataset.k, s = sents[k].s, res = row.querySelector('.sh-r');
+    row.querySelector('[data-a="play"]').onclick = () => speak(s);
+    row.querySelector('[data-a="slow"]').onclick = () => speak(s, { rate: 0.65 });
+    row.querySelector('[data-a="ok"]').onclick = () => done(k);
+    const mic = row.querySelector('[data-a="mic"]');
+    if (mic) mic.onclick = () => {
+      try { speechSynthesis.cancel(); } catch {}
+      let r; try { r = new SR(); } catch { toast('Reconhecimento de voz indisponível', true); return; }
+      r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3;
+      mic.textContent = '🔴 Ouvindo...'; mic.disabled = true;
+      r.onresult = e => {
+        const alts = [...e.results[0]].map(a => a.transcript);
+        const best = alts.map(a => ({ a, d: wordDiff(s, a) })).sort((x, y) => y.d.score - x.d.score)[0];
+        res.innerHTML = `<div class="dres ${best.d.score >= 0.9 ? 'good' : ''}"><div class="dres-t">${best.d.score >= 0.9 ? '🎉 Ótima pronúncia!' : `${pct(best.d.score)}% das palavras reconhecidas`}</div><div class="dres-s">${best.d.html}</div><div class="dres-x">O app entendeu: “${esc(best.a)}”</div></div>`;
+        if (best.d.score >= 0.6) done(k);
+      };
+      r.onerror = e => { res.innerHTML = `<div class="dres-x">${e.error === 'not-allowed' ? 'Permita o uso do microfone para o app ouvir você.' : e.error === 'no-speech' ? 'Não ouvi nada. Tente de novo, falando perto do aparelho.' : 'Não foi possível reconhecer agora. Use o ⏺ Gravar para se ouvir.'}</div>`; };
+      r.onend = () => { mic.textContent = '🎙️ Falar'; mic.disabled = false; };
+      try { r.start(); } catch { r.onend(); }
+    };
+    const recB = row.querySelector('[data-a="rec"]');
+    recB.onclick = async () => {
+      if (mr && mr.state === 'recording') { mr.stop(); return; }
+      if (!navigator.mediaDevices || !window.MediaRecorder) { toast('Gravação não suportada neste navegador', true); return; }
+      let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { toast('Permita o uso do microfone', true); return; }
+      const chunks = []; mr = new MediaRecorder(stream);
+      mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+      mr.onstop = () => {
+        stream.getTracks().forEach(x => x.stop()); recB.textContent = '⏺ Gravar';
+        const url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' }));
+        res.innerHTML = `<div class="dres"><div class="dres-t">Compare:</div><div class="dct-b"><button class="btn sec2 sm" data-o>▶ Original</button><button class="btn grad sm" data-m>▶ Minha voz</button></div></div>`;
+        const au = new Audio(url);
+        res.querySelector('[data-o]').onclick = () => speak(s);
+        res.querySelector('[data-m]').onclick = () => { try { speechSynthesis.cancel(); } catch {} au.currentTime = 0; au.play(); };
+        done(k);
+      };
+      mr.start(); recB.textContent = '⏹ Parar';
+      setTimeout(() => { if (mr && mr.state === 'recording') mr.stop(); }, 15000);
+    };
+  });
+}
+
+/* ---- Escrita: resumo em inglês comparado com um modelo ---- */
+function keyHit(key, words){
+  return key.split(' ').every(kw => { const stem = kw.length > 5 ? kw.slice(0, kw.length - 2) : kw; return words.some(w => w === kw || (kw.length > 3 && w.startsWith(stem))); });
+}
+function openWrite(id){
+  const t = EN_TEXTS.find(x => x.id === id); const sm = EN_SUM[id]; if (!t || !sm) return;
+  const rec = prog.eng.writ[id] || {};
+  openStudy('Escrever resumo', `${t.title} · ${t.level}`, `
+    <div class="ptask"><div class="pt-h">✍️ Resuma o texto em inglês</div>
+      <p class="pt-d">Escreva <b>2 ou 3 frases em inglês</b> com as ideias principais do texto, de preferência <b>sem olhar</b>. Frases simples valem!</p>
+      <button class="chipbtn" id="wrKeys">💡 Ver palavras que ajudam</button><div id="wrKeysBox" class="pt-meta" style="display:none;margin:6px 0">${sm.keys.map(esc).join(' · ')}</div>
+      <textarea class="ptxt" id="wrTxt" rows="6" autocapitalize="sentences" placeholder="The text is about...">${esc(rec.txt || '')}</textarea>
+      <div class="pt-meta" id="wrCount"></div>
+      <button class="btn full grad" id="wrCmp">Comparar com o modelo</button><div id="wrRes"></div>
+    </div>
+    <div class="ptask"><div class="pt-h">🤖 Correção detalhada</div><p class="pt-d">Para corrigir gramática e vocabulário, copie e cole no ChatGPT/Master Course.</p>
+      <button class="btn full sec2" id="wrAI">📋 Copiar para corrigir com IA</button></div>`, () => openText(id));
+  const cnt = () => { const n = normW($('#wrTxt').value).length; $('#wrCount').textContent = `${n} palavra${n === 1 ? '' : 's'}`; };
+  $('#wrTxt').oninput = cnt; cnt();
+  $('#wrKeys').onclick = () => { $('#wrKeysBox').style.display = ''; $('#wrKeys').style.display = 'none'; };
+  $('#wrCmp').onclick = () => {
+    const txt = $('#wrTxt').value, words = normW(txt);
+    if (words.length < 8) { toast('Escreva pelo menos uma ou duas frases 🙂', true); return; }
+    const hits = sm.keys.map(k => ({ k, ok: keyHit(k, words) })), nOk = hits.filter(h => h.ok).length;
+    prog.eng.writ[id] = { txt, keys: nOk, total: sm.keys.length, t: Date.now() }; engMark('write');
+    $('#wrRes').innerHTML = `<div class="fb run" style="margin-top:12px"><div class="fb-t">Ideias-chave: ${nOk} de ${sm.keys.length}</div>
+      <div class="kchips">${hits.map(h => `<span class="kchip ${h.ok ? 'ok' : ''}">${h.ok ? '✓' : '○'} ${esc(h.k)}</span>`).join('')}</div>
+      <div class="fb-sub">Resumo-modelo <button class="ibtn" id="wrSay" title="Ouvir">🔊</button></div><div class="model en">${wordsHTML(sm.en)}</div>
+      <div class="fb-sub">Tradução</div><div class="model pt">${esc(sm.pt)}</div>
+      <div class="pt-d" style="margin-top:10px">O seu não precisa ser igual! Veja se as ideias principais estão lá e copie expressões do modelo que você gostou.</div></div>`;
+    $('#wrSay').onclick = () => speak(sm.en);
+    $('#wrRes').querySelectorAll('.w').forEach(w => w.onclick = () => showWord(w.textContent, t.gloss, sm.en, t.id));
+  };
+  $('#wrAI').onclick = () => copyText(aiPrompt(t, [['Meu resumo em inglês', $('#wrTxt').value]]));
+}
+
+/* ---- Modo podcast: vários textos seguidos, sem ler ---- */
+let podStop = null;
+function openPodcast(){
+  const lv = devS.podLv || 'all';
+  const list = () => EN_TEXTS.filter(t => lv === 'all' || t.level === lv);
+  openStudy('Modo podcast', 'escuta longa · vários textos seguidos', `
+    <div class="card" style="margin:0 0 12px">Ouça vários textos em sequência, <b>sem ler</b>, como um podcast. Depois, escolha um texto para escrever o que entendeu. Dica: mantenha a tela ligada — com a tela bloqueada o áudio pode parar.</div>
+    <div class="seg3" id="podLv">${['all', 'A2', 'B1', 'B2'].map(x => `<button data-lv="${x}" class="${x === lv ? 'on' : ''}">${x === 'all' ? 'Todos' : x}</button>`).join('')}</div>
+    <div class="pod-now" id="podNow"><div class="pod-ic">🎧</div><div><div class="pod-t" id="podT">Pronto para começar</div><div class="pt-meta" id="podS">${list().length} textos · cerca de ${Math.round(list().reduce((n, t) => n + t.paras.map(p => p.en).join(' ').split(/\s+/).length, 0) / 130)} min</div></div></div>
+    <div class="readbar"><button class="btn grad" id="podPlay">▶ Tocar</button><button class="btn sec2" id="podSkip">⏭ Próximo</button></div>
+    <div class="sec" style="cursor:default;margin-top:10px">Depois de ouvir, treine um texto:</div>
+    ${list().map(t => `<button class="stcard" data-lt="${t.id}"><span class="lvl">${t.level}</span><span class="st-t"><b>${esc(t.title)}</b><small>${prog.eng.listen[t.id] ? `🎧 entendeu ${prog.eng.listen[t.id].score}/${prog.eng.listen[t.id].total}` : 'escrever o que entendeu'}</small></span><span class="go">›</span></button>`).join('')}`, null);
+  const body = $('#stBody');
+  body.querySelectorAll('#podLv [data-lv]').forEach(b => b.onclick = () => { if (podStop) podStop(); podStop = null; devS.podLv = b.dataset.lv; saveDevS(); openPodcast(); });
+  body.querySelectorAll('[data-lt]').forEach(b => b.onclick = () => { if (podStop) podStop(); podStop = null; const id = b.dataset.lt; closeStudy(); openListen(id); });
+  let idx = 0, playing = false;
+  const L = list();
+  const playFrom = i => {
+    if (!$('#podPlay')) { playing = false; return; }
+    if (podStop) podStop();
+    if (i >= L.length) { playing = false; $('#podPlay').textContent = '▶ Tocar de novo'; $('#podT').textContent = '✓ Fim do podcast'; $('#podS').textContent = 'Agora escolha um texto abaixo e escreva o que entendeu.'; idx = 0; return; }
+    idx = i; playing = true; const t = L[i];
+    $('#podPlay').textContent = '⏸ Parar'; $('#podT').textContent = `${i + 1}/${L.length} · ${t.title}`; $('#podS').textContent = `${t.level} · ${t.topic}`;
+    podStop = speakSeq([{ text: `Text ${i + 1}. ${t.title}.`, pause: 700 }, ...textSents(t).map(x => ({ text: x.s }))], { onend: () => { if (playing) setTimeout(() => playing && playFrom(i + 1), 1200); } });
+  };
+  $('#podPlay').onclick = () => { if (playing) { playing = false; if (podStop) podStop(); podStop = null; $('#podPlay').textContent = '▶ Continuar'; } else { engMark('pod', 1); playFrom(idx); } };
+  $('#podSkip').onclick = () => playFrom(idx + 1);
 }
 
 /* ---------- Concursos ---------- */
