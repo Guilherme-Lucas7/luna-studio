@@ -1063,6 +1063,47 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:rgba(121,121,121,.35);border-radius:5px}
 ::-webkit-scrollbar-track{background:transparent}
+/* ---- Clube do Livro ---- */
+.bk-home{margin:0 6px 14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(178,108,255,.2),rgba(236,72,153,.16));border:1px solid rgba(236,72,153,.35)}
+.bk-hh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bk-ht{font-size:17px;font-weight:800}.bk-hs{font-size:12.5px;color:var(--fg2);margin-top:2px}
+.bk-ring{flex:none}
+.bk-home .btn.full{height:auto;min-height:46px;padding:10px 14px;flex-wrap:wrap;margin-bottom:10px;text-align:center}
+.bk-ser{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border-radius:14px;background:rgba(14,12,18,.45);text-align:left;margin-top:8px}
+.bk-ser:active,.bk-ser:hover{background:rgba(14,12,18,.7)}
+.bk-lv{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.bk-dots{display:flex;gap:4px;margin-top:6px}.bk-dots i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}.bk-dots i.on{background:linear-gradient(90deg,#b26cff,#ec4899)}
+.bk-art{margin:0 0 12px;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line2)}
+.bk-art svg{display:block;width:100%;height:auto}
+.bk-art figcaption{font-size:12.5px;color:var(--fg2);padding:7px 12px;font-style:italic}
+.bk-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.bk-seg{flex:1;min-width:240px;margin:0}.bk-seg button{font-size:13.5px}
+.bk-time{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--fg2);font-weight:600}
+.bk-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bk-tip{font-size:12.5px;color:var(--fg2)}
+.bk-book{background:var(--surface);border-radius:18px;padding:6px 14px}
+.bk-book.blur .bk-line>div{filter:blur(7px);user-select:none}
+.bk-line{position:relative;padding:12px 38px 12px 0;border-bottom:1px solid var(--line)}
+.bk-line:last-child{border-bottom:0}
+.bk-line.reading{background:rgba(236,72,153,.12);margin:0 -14px;padding-left:14px;padding-right:52px;border-radius:12px}
+.bk-pt{font-size:14.5px;line-height:1.5;color:#c4b5fd;margin-bottom:4px}
+.bk-pt.hid{color:transparent;background:rgba(168,85,247,.12);border-radius:6px;cursor:pointer;user-select:none;position:relative}
+.bk-pt.hid::after{content:'toque para ver o português';position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--fg3);font-size:12px}
+.bk-kp{color:#f9a8d4;font-weight:700}
+.bk-en{font-size:19px;line-height:1.6;font-family:Georgia,"Times New Roman",serif}
+.bk-kdemo{color:#ff9fd2;background:rgba(236,72,153,.14);border-radius:4px;padding:0 2px}
+.bk-k{color:#ff9fd2;font-weight:700;background:rgba(236,72,153,.14);border-bottom:2px solid rgba(236,72,153,.6);border-radius:4px;padding:0 2px;cursor:pointer}
+.bk-say{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:10px;background:rgba(178,108,255,.14);font-size:15px}
+.bk-line.reading .bk-say{right:12px}
+.bk-player{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}.bk-player .btn{flex:1;min-width:160px}
+.bk-tr{background:var(--surface);border-radius:18px;padding:16px}
+.bk-trpt{font-size:17px;line-height:1.5;margin:6px 0 14px;color:#e9d5ff}
+.bk-ans{min-height:58px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:10px;border-radius:14px;border:2px dashed var(--line2);background:#1a1622;margin-bottom:12px}
+.bk-ph{color:var(--fg3);font-size:13px;align-self:center}
+.bk-tiles{display:flex;flex-wrap:wrap;gap:8px}
+.bk-tile{padding:9px 12px;border-radius:11px;background:var(--surface3);border:1px solid var(--line2);font-size:16px;font-family:Georgia,serif;line-height:1.1}
+.bk-tile.in{background:rgba(178,108,255,.22);border-color:rgba(178,108,255,.5)}
+.bk-tile.gone{visibility:hidden}
 </style>
 <script src="vendor/cm.min.js"></script>
 <script src="vendor/sql-wasm.js"></script>
@@ -5104,6 +5145,475 @@ function renderQuiz(box, qs, onDone, onAnswer){
   });
 }
 
+/* ---------- Inglês: Clube do Livro (histórias em série, texto bilíngue linha a linha) ---------- */
+/* Cada linha: [português, inglês, 'palavra-chave em inglês=equivalente em português', ...]
+   As palavras-chave aparecem destacadas nas duas línguas e podem ser salvas no vocabulário. */
+const BK_SERIES = [
+  { id:'mia', title:"Mia's First Week", pt:'A primeira semana da Mia', level:'A1', tag:'Comece aqui', color:'#f472b6',
+    blurb:'Mia começa a trabalhar como desenvolvedora numa startup em São Paulo. Frases curtas, presente simples e vocabulário do dia a dia.',
+    chapters:[
+      { id:'mia1', title:'Monday: Day One', pt:'Segunda: primeiro dia',
+        scene:{ t:'street', time:'dawn', who:['👩🏽‍💻'], prop:'☕', cap:'Mia a caminho do primeiro dia de trabalho' },
+        lines:[
+          ['Meu nome é Mia. Eu tenho vinte e quatro anos.', 'My name is Mia. I am twenty-four years old.', 'years old=anos'],
+          ['Eu moro em São Paulo, em um apartamento pequeno.', 'I live in São Paulo, in a small apartment.', 'live=moro', 'small=pequeno'],
+          ['Hoje é segunda-feira e é o meu primeiro dia de trabalho.', 'Today is Monday, and it is my first day at work.', 'first=primeiro', 'work=trabalho'],
+          ['Eu sou desenvolvedora júnior em uma startup.', 'I am a junior developer at a startup.', 'developer=desenvolvedora'],
+          ['Eu acordo às seis e tomo um café rápido.', 'I wake up at six and have a quick coffee.', 'wake up=acordo', 'quick=rápido'],
+          ['Pego o metrô para o escritório. Ele está cheio!', 'I take the subway to the office. It is full!', 'subway=metrô', 'full=cheio'],
+          ['No escritório, uma mulher sorri para mim. — Oi! Você é a Mia?', 'At the office, a woman smiles at me. “Hi! Are you Mia?”', 'smiles at me=sorri para mim'],
+          ['— Sim, sou eu! — Bem-vinda! Eu sou a Júlia, sua chefe.', '“Yes, that\'s me!” “Welcome! I\'m Júlia, your boss.”', 'Welcome=Bem-vinda', 'boss=chefe'],
+        ],
+        qs:[
+          { q:'How old is Mia?', opts:['20','24','34','42'], a:1, exp:'“I am <b>twenty-four</b> years old.” Em inglês, idade usa o verbo <b>to be</b>: <i>I am 24</i>, e não “I have 24”.' },
+          { q:'How does Mia go to the office?', opts:['By car','By bus','By subway','On foot'], a:2, exp:'“I take the <b>subway</b>.” Subway = metrô (nos EUA; no Reino Unido é <i>underground</i> ou <i>tube</i>).' },
+          { q:'Who is Júlia?', opts:["Mia's sister","Mia's boss","A designer","A waiter"], a:1, exp:'“I\'m Júlia, your <b>boss</b>.” Boss = chefe.' },
+        ] },
+      { id:'mia2', title:'Tuesday: The Team', pt:'Terça: a equipe',
+        scene:{ t:'office', time:'day', who:['👨🏻‍🎨','👩🏾‍💻','👨🏽‍💼'], prop:'💬', cap:'A nova equipe da Mia' },
+        lines:[
+          ['Na terça, eu conheço a minha equipe.', 'On Tuesday, I meet my team.', 'meet=conheço', 'team=equipe'],
+          ['O Leo é designer. Ele é muito engraçado.', 'Leo is a designer. He is very funny.', 'funny=engraçado'],
+          ['A Priya é da Índia. Ela fala português e inglês.', 'Priya is from India. She speaks Portuguese and English.', 'is from=é da', 'speaks=fala'],
+          ['O Marcos trabalha com dados. Ele é calado, mas gentil.', 'Marcos works with data. He is quiet but kind.', 'quiet=calado', 'kind=gentil'],
+          ['Nós temos uma reunião todos os dias às dez.', 'We have a meeting every day at ten.', 'meeting=reunião', 'every day=todos os dias'],
+          ['A reunião é em inglês, porque a Priya está na equipe.', 'The meeting is in English because Priya is on the team.', 'because=porque'],
+          ['Eu fico nervosa. Meu inglês não é perfeito.', 'I get nervous. My English is not perfect.', 'get nervous=fico nervosa'],
+          ['A Priya diz: — Não se preocupe. O meu português também não é!', 'Priya says, “Don\'t worry. My Portuguese isn\'t perfect either!”', "Don't worry=Não se preocupe", 'either=também não'],
+        ],
+        qs:[
+          { q:'Where is Priya from?', opts:['Brazil','India','Italy','The USA'], a:1, exp:'“Priya <b>is from</b> India.” Para dizer de onde alguém é: <i>to be from</i>.' },
+          { q:'Why is the meeting in English?', opts:['Because Júlia is American','Because Priya is on the team','Because Mia wants to practice','Because the client is from London'], a:1, exp:'“The meeting is in English <b>because</b> Priya is on the team.”' },
+          { q:'"Quiet" means:', opts:['quieto, calado','rápido','engraçado','nervoso'], a:0, exp:'<b>Quiet</b> = calado, silencioso. Cuidado para não confundir com <i>quite</i> (bastante).' },
+        ] },
+      { id:'mia3', title:'Wednesday: The Bug', pt:'Quarta: o bug',
+        scene:{ t:'office', time:'night', who:['👩🏽‍💻','👨🏽‍💼'], prop:'🐞', cap:'Duas horas procurando um erro' },
+        lines:[
+          ['Na quarta, a Júlia me dá a minha primeira tarefa.', 'On Wednesday, Júlia gives me my first task.', 'gives=dá', 'task=tarefa'],
+          ['Eu preciso consertar um erro no aplicativo.', 'I need to fix a bug in the app.', 'fix=consertar', 'bug=erro'],
+          ['O botão de “comprar” não funciona no celular.', 'The “buy” button doesn\'t work on phones.', 'button=botão', "doesn't work=não funciona"],
+          ['Eu leio o código por duas horas. Não encontro nada.', 'I read the code for two hours. I can\'t find anything.', "can't find anything=Não encontro nada"],
+          ['Estou com fome e cansada.', 'I am hungry and tired.', 'hungry=com fome', 'tired=cansada'],
+          ['O Marcos senta do meu lado. — Posso ajudar?', 'Marcos sits next to me. “Can I help?”', 'next to me=do meu lado'],
+          ['Ele olha a tela e aponta: — Olha aqui. Falta um ponto e vírgula.', 'He looks at the screen and points: “Look here. There is a missing semicolon.”', 'points=aponta', 'missing=Falta', 'semicolon=ponto e vírgula'],
+          ['Duas horas por causa de um ponto e vírgula! Nós dois rimos.', 'Two hours because of one semicolon! We both laugh.', 'because of=por causa de', 'laugh=rimos'],
+        ],
+        qs:[
+          { q:'What is the problem in the app?', opts:['The app is slow','The "buy" button doesn\'t work','The login is broken','The colors are wrong'], a:1, exp:'“The “buy” <b>button doesn\'t work</b> on phones.”' },
+          { q:'Who helps Mia?', opts:['Leo','Júlia','Marcos','Priya'], a:2, exp:'“<b>Marcos</b> sits next to me. Can I help?”' },
+          { q:'"I am hungry" means:', opts:['Estou com raiva','Estou com fome','Estou com pressa','Estou com frio'], a:1, exp:'<b>Hungry</b> = com fome. Não confunda com <i>angry</i> (com raiva).' },
+        ] },
+      { id:'mia4', title:'Thursday: Lunch', pt:'Quinta: o almoço',
+        scene:{ t:'cafe', time:'day', who:['👩🏽‍💻','👩🏻‍💼','👨🏻‍🎨'], prop:'🍕', cap:'Almoço da equipe' },
+        lines:[
+          ['Na quinta, a equipe almoça junta em um restaurante perto do escritório.', 'On Thursday, the team has lunch together at a restaurant near the office.', 'has lunch=almoça', 'together=junta', 'near=perto'],
+          ['O Leo pede uma pizza. A Priya pede uma salada.', 'Leo orders a pizza. Priya orders a salad.', 'orders=pede'],
+          ['Eu peço arroz, feijão e frango. Comida de casa!', 'I order rice, beans and chicken. Home food!', 'rice=arroz', 'beans=feijão', 'chicken=frango'],
+          ['— Quanto custa? — pergunto ao garçom.', '“How much is it?” I ask the waiter.', 'How much=Quanto', 'waiter=garçom'],
+          ['— Trinta e dois reais — ele responde.', '“Thirty-two reais,” he answers.', 'answers=responde'],
+          ['A Júlia conta uma história sobre a primeira semana dela.', 'Júlia tells a story about her first week.', 'tells=conta', 'story=história'],
+          ['— No meu primeiro dia, eu apaguei o banco de dados inteiro! — ela diz.', '“On my first day, I deleted the whole database!” she says.', 'deleted=apaguei', 'whole=inteiro'],
+          ['Todo mundo ri. Agora eu me sinto melhor.', 'Everybody laughs. Now I feel better.', 'Everybody=Todo mundo', 'feel better=me sinto melhor'],
+        ],
+        qs:[
+          { q:'What does Mia order?', opts:['A pizza','A salad','Rice, beans and chicken','A sandwich'], a:2, exp:'“I order <b>rice, beans and chicken</b>.” Order = pedir (no restaurante).' },
+          { q:'What did Júlia do on her first day?', opts:['She was late','She deleted the whole database','She lost her phone','She cried'], a:1, exp:'“I <b>deleted</b> the whole database!” — passado de <i>delete</i>.' },
+          { q:'How do you ask the price of something?', opts:['How many is it?','How much is it?','What price you?','How cost?'], a:1, exp:'<b>How much is it?</b> = Quanto custa? (<i>How many</i> é para coisas contáveis: quantos/quantas.)' },
+        ] },
+      { id:'mia5', title:'Friday: The Presentation', pt:'Sexta: a apresentação',
+        scene:{ t:'office', time:'day', who:['👩🏽‍💻'], prop:'📊', cap:'A primeira apresentação em inglês' },
+        lines:[
+          ['Na sexta, eu tenho que apresentar o meu trabalho para a empresa toda.', 'On Friday, I have to present my work to the whole company.', 'have to=tenho que', 'present=apresentar'],
+          ['São trinta pessoas. E a apresentação é em inglês.', 'There are thirty people. And the presentation is in English.', 'There are=São'],
+          ['Na noite anterior, eu pratiquei em voz alta em casa.', 'The night before, I practiced out loud at home.', 'night before=noite anterior', 'practiced=pratiquei', 'out loud=em voz alta'],
+          ['Minhas mãos estão frias. Meu coração bate rápido.', 'My hands are cold. My heart is beating fast.', 'cold=frias', 'beating=bate'],
+          ['Eu respiro fundo e começo: — Good morning, everyone.', 'I take a deep breath and begin: “Good morning, everyone.”', 'take a deep breath=respiro fundo', 'begin=começo'],
+          ['Eu explico o erro do botão e como nós o consertamos.', 'I explain the button bug and how we fixed it.', 'explain=explico', 'fixed=consertamos'],
+          ['No final, as pessoas aplaudem. A Priya faz um sinal de “joia”.', 'At the end, people clap. Priya gives me a thumbs-up.', 'clap=aplaudem', 'thumbs-up=joia'],
+          ['Eu consegui! Em inglês!', 'I did it! In English!', 'I did it=Eu consegui'],
+        ],
+        qs:[
+          { q:'How many people are in the presentation?', opts:['Thirteen','Twenty','Thirty','Forty'], a:2, exp:'“There are <b>thirty</b> people.” Atenção: thirteen = 13, thirty = 30.' },
+          { q:'What did Mia do the night before?', opts:['She slept early','She practiced out loud','She went to a party','She called her mother'], a:1, exp:'“I <b>practiced out loud</b> at home.” Out loud = em voz alta.' },
+          { q:'"I did it!" means:', opts:['Eu fiz isso de novo','Eu consegui!','Eu desisti','Eu esqueci'], a:1, exp:'<b>I did it!</b> = Eu consegui! — expressão de comemoração.' },
+        ] },
+      { id:'mia6', title:'Saturday: A New Plan', pt:'Sábado: um novo plano',
+        scene:{ t:'home', time:'day', who:['👩🏽‍💻'], prop:'📓', cap:'Mia faz um plano para o inglês' },
+        lines:[
+          ['No sábado, eu durmo até as dez. Que delícia!', 'On Saturday, I sleep until ten. How nice!', 'until=até', 'How nice=Que delícia'],
+          ['Eu penso na minha semana: novos amigos, um bug e uma apresentação.', 'I think about my week: new friends, a bug and a presentation.', 'think about=penso na'],
+          ['Eu aprendi uma coisa importante.', 'I learned something important.', 'learned=aprendi', 'something=uma coisa'],
+          ['Errar faz parte. Todo mundo erra, até a chefe.', 'Making mistakes is part of it. Everybody makes mistakes, even the boss.', 'Making mistakes=Errar', 'even=até'],
+          ['Agora eu tenho um plano: estudar inglês dez minutos por dia.', 'Now I have a plan: study English ten minutes a day.', 'plan=plano', 'a day=por dia'],
+          ['Não é muito tempo. Mas todo dia é melhor do que nunca.', 'It\'s not a lot of time. But every day is better than never.', 'better than never=melhor do que nunca'],
+          ['Eu abro o meu caderno e escrevo a primeira frase em inglês:', 'I open my notebook and write the first sentence in English:', 'notebook=caderno', 'sentence=frase'],
+          ['“Minha semana foi difícil, mas eu estou orgulhosa de mim.”', '“My week was hard, but I am proud of myself.”', 'hard=difícil', 'proud of myself=orgulhosa de mim'],
+        ],
+        qs:[
+          { q:"What is Mia's plan?", opts:['Travel to London','Study English ten minutes a day','Change jobs','Learn to cook'], a:1, exp:'“Study English <b>ten minutes a day</b>.” — o mesmo plano deste Clube do Livro 😉' },
+          { q:'"Even the boss" means:', opts:['até a chefe','nem a chefe','só a chefe','a chefe também não'], a:0, exp:'<b>Even</b> = até (no sentido de “inclusive”).' },
+          { q:'"I am proud of myself" means:', opts:['Estou cansada de mim','Estou orgulhosa de mim','Estou com medo','Estou sozinha'], a:1, exp:'<b>Proud of</b> = orgulhoso(a) de. <i>Myself</i> = mim mesma.' },
+        ] },
+    ] },
+
+  { id:'clara', title:'The Silent Contract', pt:'O Contrato Silencioso', level:'A2', tag:'Mistério', color:'#b26cff',
+    blurb:'Clara, advogada em Brasília, descobre uma cláusula estranha: um sistema de IA decide pelos clientes. Um mistério em 8 capítulos, com passado simples e vocabulário jurídico.',
+    chapters:[
+      { id:'cl1', title:'A New Client', pt:'Um novo cliente',
+        scene:{ t:'office', time:'day', who:['👩🏻‍💼','👴🏽'], prop:'📄', cap:'O Sr. Duarte mostra o contrato' },
+        lines:[
+          ['Era uma segunda-feira quente em Brasília.', 'It was a hot Monday in Brasília.', 'hot=quente'],
+          ['Clara Mendes chegou ao escritório às oito horas, com um café na mão.', 'Clara Mendes arrived at the office at eight o\'clock, with a coffee in her hand.', 'arrived=chegou', 'office=escritório'],
+          ['Ela é advogada e trabalha sozinha, em uma sala pequena perto do Eixo Monumental.', 'She is a lawyer and works alone, in a small room near the Eixo Monumental.', 'lawyer=advogada', 'alone=sozinha'],
+          ['Às nove, o telefone tocou.', 'At nine, the phone rang.', 'rang=tocou'],
+          ['— Doutora Clara? Meu nome é Paulo Duarte. Preciso de ajuda com um contrato.', '“Doctor Clara? My name is Paulo Duarte. I need help with a contract.”', 'I need=Preciso', 'contract=contrato'],
+          ['Uma hora depois, o Sr. Duarte estava sentado na frente dela.', 'An hour later, Mr. Duarte was sitting in front of her.', 'later=depois', 'in front of her=na frente dela'],
+          ['Ele parecia cansado e nervoso.', 'He looked tired and nervous.', 'looked=parecia', 'tired=cansado'],
+          ['— Eu assinei este contrato ontem, mas não me lembro de ter lido esta página — ele disse.', '“I signed this contract yesterday, but I don\'t remember reading this page,” he said.', 'signed=assinei', "don't remember=não me lembro"],
+          ['Clara pegou o papel. A última página tinha só uma frase:', 'Clara took the paper. The last page had only one sentence:', 'last=última', 'sentence=frase'],
+          ['“Todas as decisões serão tomadas pelo sistema Orion.”', '“All decisions will be made by the Orion system.”', 'decisions=decisões', 'will be made=serão tomadas'],
+          ['Clara olhou para a frase por um longo tempo. Quem era Orion?', 'Clara looked at the sentence for a long time. Who was Orion?', 'for a long time=por um longo tempo'],
+        ],
+        qs:[
+          { q:'What is Clara\'s job?', opts:['She is a judge','She is a lawyer','She is a programmer','She is a teacher'], a:1, exp:'“She is a <b>lawyer</b>.” Lawyer = advogado(a).' },
+          { q:'When did Mr. Duarte sign the contract?', opts:['Today','Yesterday','Last week','Last year'], a:1, exp:'“I signed this contract <b>yesterday</b>.”' },
+          { q:'What was strange about the last page?', opts:['It had no signature','It said a system would make all decisions','It was in Spanish','It was blank'], a:1, exp:'“All decisions <b>will be made</b> by the Orion system.” — voz passiva no futuro.' },
+        ] },
+      { id:'cl2', title:'Who Is Orion?', pt:'Quem é Orion?',
+        scene:{ t:'home', time:'night', who:['👩🏻‍💼'], prop:'💻', cap:'Clara pesquisa a Orion de madrugada' },
+        lines:[
+          ['Naquela noite, Clara não conseguiu dormir.', 'That night, Clara couldn\'t sleep.', "couldn't=não conseguiu", 'sleep=dormir'],
+          ['Ela abriu o notebook e procurou “Orion” na internet.', 'She opened her laptop and searched for “Orion” on the internet.', 'searched for=procurou'],
+          ['Encontrou uma empresa nova, chamada Orion Tech, com um site bonito e quase nenhuma informação.', 'She found a new company called Orion Tech, with a beautiful website and almost no information.', 'found=Encontrou', 'almost no=quase nenhuma'],
+          ['O site dizia: “Nossa inteligência artificial decide melhor do que as pessoas.”', 'The website said: “Our artificial intelligence decides better than people.”', 'better than=melhor do que'],
+          ['Clara não gostou daquilo.', 'Clara didn\'t like that.', "didn't like=não gostou"],
+          ['Ela mandou uma mensagem para seu amigo Rafael, que é programador.', 'She sent a message to her friend Rafael, who is a programmer.', 'sent=mandou', 'programmer=programador'],
+          ['— Você está acordado? Preciso da sua ajuda com uma empresa de IA.', '“Are you awake? I need your help with an AI company.”', 'awake=acordado'],
+          ['A resposta chegou em um minuto: — Sempre. Me manda o link.', 'The answer came in one minute: “Always. Send me the link.”', 'answer=resposta', 'Send me=Me manda'],
+          ['Dez minutos depois, Rafael escreveu de novo.', 'Ten minutes later, Rafael wrote again.', 'wrote=escreveu', 'again=de novo'],
+          ['— Clara, isso é estranho. A empresa foi criada há só três semanas.', '“Clara, this is strange. The company was created only three weeks ago.”', 'strange=estranho', 'ago=há'],
+          ['— E o Sr. Duarte não é o único cliente deles.', '“And Mr. Duarte is not their only client.”', 'only=único'],
+        ],
+        qs:[
+          { q:'Who is Rafael?', opts:["Clara's brother",'A programmer friend','A client','A police officer'], a:1, exp:'“Her friend Rafael, who is a <b>programmer</b>.”' },
+          { q:'When was Orion Tech created?', opts:['Three years ago','Three months ago','Three weeks ago','Three days ago'], a:2, exp:'“Created only three weeks <b>ago</b>.” — <i>ago</i> vem depois do tempo: <i>three weeks ago</i> = há três semanas.' },
+          { q:'"Couldn\'t sleep" means:', opts:['não quis dormir','não conseguiu dormir','dormiu muito','dormiu cedo'], a:1, exp:'<b>Couldn\'t</b> = could not, passado de <i>can</i>: não conseguiu.' },
+        ] },
+      { id:'cl3', title:'The Coffee Shop', pt:'A cafeteria',
+        scene:{ t:'cafe', time:'dawn', who:['👩🏻‍💼','👨🏿‍💻'], prop:'💻', cap:'Rafael mostra a lista de clientes' },
+        lines:[
+          ['Na manhã seguinte, Clara encontrou Rafael em uma cafeteria na Asa Norte.', 'The next morning, Clara met Rafael at a coffee shop in Asa Norte.', 'next=seguinte', 'met=encontrou', 'coffee shop=cafeteria'],
+          ['Ele parecia cansado, mas estava sorrindo.', 'He looked tired, but he was smiling.', 'smiling=sorrindo'],
+          ['— Eu não dormi. Olha isto — disse ele, mostrando a tela do notebook.', '“I didn\'t sleep. Look at this,” he said, showing her his laptop screen.', 'showing=mostrando'],
+          ['Na tela, havia uma lista com quarenta nomes.', 'On the screen, there was a list of forty names.', 'screen=tela', 'there was=havia'],
+          ['— São pessoas que assinaram contratos com a Orion. Todas aqui do DF.', '“These are people who signed contracts with Orion. All of them are here in the Federal District.”', 'All of them=Todas'],
+          ['Clara leu os nomes devagar. Um deles fez seu coração parar.', 'Clara read the names slowly. One of them made her heart stop.', 'slowly=devagar', 'heart=coração'],
+          ['— Helena Mendes... É a minha tia.', '“Helena Mendes... That\'s my aunt.”', 'aunt=tia'],
+          ['Rafael ficou em silêncio por um momento.', 'Rafael was silent for a moment.', 'silent=em silêncio'],
+          ['— Então agora isso é pessoal — ele disse.', '“So now this is personal,” he said.', 'personal=pessoal'],
+          ['Clara pegou o celular e ligou para a tia. Ninguém atendeu.', 'Clara picked up her phone and called her aunt. Nobody answered.', 'called=ligou', 'Nobody answered=Ninguém atendeu'],
+        ],
+        qs:[
+          { q:'How many names were on the list?', opts:['Fourteen','Forty','Four','Four hundred'], a:1, exp:'“A list of <b>forty</b> names.” Forty = 40 (sem “u”, diferente de <i>four</i>).' },
+          { q:'Who is Helena Mendes?', opts:["Clara's mother","Clara's aunt","Rafael's sister","A judge"], a:1, exp:'“That\'s my <b>aunt</b>.” Aunt = tia; uncle = tio.' },
+          { q:'What happened when Clara called her aunt?', opts:['Her aunt cried','Nobody answered','Her aunt laughed','Rafael answered'], a:1, exp:'“<b>Nobody answered</b>.” = Ninguém atendeu.' },
+        ] },
+      { id:'cl4', title:'Aunt Helena', pt:'Tia Helena',
+        scene:{ t:'home', time:'day', who:['👵🏼','👩🏻‍💼'], prop:'🔊', cap:'A caixa de som que dá conselhos' },
+        lines:[
+          ['Tia Helena mora sozinha em uma casa com um grande jardim, no Lago Sul.', 'Aunt Helena lives alone in a house with a big garden in Lago Sul.', 'garden=jardim'],
+          ['Quando Clara chegou, a porta estava aberta.', 'When Clara arrived, the door was open.', 'door=porta', 'open=aberta'],
+          ['— Tia? Sou eu, a Clara!', '“Aunt Helena? It\'s me, Clara!”', "It's me=Sou eu"],
+          ['A tia estava na cozinha, conversando com uma caixa de som.', 'Her aunt was in the kitchen, talking to a smart speaker.', 'kitchen=cozinha', 'talking to=conversando com', 'smart speaker=caixa de som'],
+          ['— Orion, devo vender a casa? — perguntou ela.', '“Orion, should I sell the house?” she asked.', 'should I=devo', 'sell=vender'],
+          ['Uma voz calma respondeu: — Sim, Helena. É a melhor decisão para você.', 'A calm voice answered: “Yes, Helena. It is the best decision for you.”', 'calm=calma', 'best=melhor'],
+          ['Clara desligou a caixa de som na mesma hora.', 'Clara turned off the speaker immediately.', 'turned off=desligou', 'immediately=na mesma hora'],
+          ['— Tia, a senhora não precisa obedecer a uma máquina!', '“Aunt Helena, you don\'t have to obey a machine!”', "don't have to=não precisa", 'obey=obedecer'],
+          ['A tia sorriu, um pouco confusa. — Mas ela é tão educada, querida...', 'Her aunt smiled, a little confused. “But it\'s so polite, dear...”', 'confused=confusa', 'polite=educada'],
+          ['Clara viu um papel em cima da mesa. Era um contrato de venda. E ainda não estava assinado.', 'Clara saw a paper on the table. It was a sales contract. And it wasn\'t signed yet.', 'sales contract=contrato de venda', 'yet=ainda'],
+        ],
+        qs:[
+          { q:'What was Aunt Helena doing?', opts:['Cooking dinner','Talking to a smart speaker','Watching TV','Sleeping'], a:1, exp:'“<b>Talking to</b> a smart speaker.”' },
+          { q:'What did Orion tell her to do?', opts:['Call Clara','Sell the house','Buy a car','Go to the doctor'], a:1, exp:'“Should I <b>sell</b> the house?” “Yes, Helena.”' },
+          { q:'"Polite" means:', opts:['político','educado(a)','polido, brilhante','perigoso'], a:1, exp:'Falso cognato! <b>Polite</b> = educado, gentil. Político = <i>political</i> / <i>politician</i>.' },
+        ] },
+      { id:'cl5', title:'The Small Print', pt:'As letras miúdas',
+        scene:{ t:'office', time:'night', who:['👩🏻‍💼'], prop:'🔍', cap:'Cláusula por cláusula' },
+        lines:[
+          ['De volta ao escritório, Clara leu o contrato da tia palavra por palavra.', 'Back at the office, Clara read her aunt\'s contract word by word.', 'Back at=De volta ao', 'word by word=palavra por palavra'],
+          ['Na cláusula sete, encontrou o problema.', 'In clause seven, she found the problem.', 'clause=cláusula'],
+          ['O comprador da casa não era uma pessoa. Era outra empresa, também ligada à Orion.', 'The buyer of the house was not a person. It was another company, also connected to Orion.', 'buyer=comprador', 'connected to=ligada à'],
+          ['E o preço era a metade do valor real.', 'And the price was half of the real value.', 'price=preço', 'half=metade'],
+          ['— É um golpe — disse Clara, em voz alta, para a sala vazia.', '“It\'s a scam,” Clara said out loud to the empty room.', 'scam=golpe', 'out loud=em voz alta', 'empty=vazia'],
+          ['Mas ela sabia que precisava de provas, não só de suspeitas.', 'But she knew she needed evidence, not just suspicions.', 'evidence=provas', 'suspicions=suspeitas'],
+          ['Ligou para Rafael. — Você consegue descobrir quem é o dono da Orion?', 'She called Rafael. “Can you find out who owns Orion?”', 'find out=descobrir', 'owns=é o dono'],
+          ['— Posso tentar. Mas eles escondem bem as informações.', '“I can try. But they hide their information well.”', 'try=tentar', 'hide=escondem'],
+          ['Às duas da manhã, chegou uma mensagem com só um nome: Victor Lins.', 'At two in the morning, a message arrived with only one name: Victor Lins.', 'in the morning=da manhã'],
+          ['Clara conhecia aquele nome. Ele tinha sido seu colega na faculdade de Direito.', 'Clara knew that name. He had been her classmate at law school.', 'knew=conhecia', 'classmate=colega', 'law school=faculdade de Direito'],
+        ],
+        qs:[
+          { q:'Who was the buyer of the house?', opts:['A family','Another company connected to Orion','Rafael','The government'], a:1, exp:'“Another company, also <b>connected to</b> Orion.”' },
+          { q:'What was wrong with the price?', opts:['It was too high','It was half of the real value','It was in dollars','There was no price'], a:1, exp:'“The price was <b>half</b> of the real value.” Half = metade.' },
+          { q:'"Evidence" means:', opts:['evidente','provas','evento','suspeita'], a:1, exp:'<b>Evidence</b> = provas (palavra incontável: <i>some evidence</i>, nunca “evidences”).' },
+        ] },
+      { id:'cl6', title:'An Old Classmate', pt:'Um velho colega',
+        scene:{ t:'city', time:'day', who:['👩🏻‍💼','🤵🏻'], prop:'🏢', cap:'O escritório de vidro de Victor Lins' },
+        lines:[
+          ['Victor Lins agora tinha um escritório enorme, de vidro, no Setor Comercial Sul.', 'Victor Lins now had a huge glass office in Setor Comercial Sul.', 'huge=enorme', 'glass=vidro'],
+          ['Clara marcou uma reunião usando um nome falso.', 'Clara booked a meeting using a fake name.', 'booked=marcou', 'fake=falso'],
+          ['Quando ela entrou, ele a reconheceu imediatamente.', 'When she walked in, he recognized her immediately.', 'walked in=entrou', 'recognized=reconheceu'],
+          ['— Clara Mendes! A melhor aluna da turma. Que surpresa.', '“Clara Mendes! The best student in our class. What a surprise.”', 'student=aluna', 'What a surprise=Que surpresa'],
+          ['— Eu sei o que a Orion está fazendo, Victor.', '“I know what Orion is doing, Victor.”', 'is doing=está fazendo'],
+          ['Ele riu. — A Orion só dá conselhos. As pessoas assinam porque querem.', 'He laughed. “Orion only gives advice. People sign because they want to.”', 'laughed=riu', 'advice=conselhos'],
+          ['— Pessoas idosas, sozinhas, que confiam na voz de uma máquina.', '“Elderly people who live alone and trust the voice of a machine.”', 'Elderly=idosas', 'trust=confiam'],
+          ['O sorriso dele desapareceu.', 'His smile disappeared.', 'smile=sorriso', 'disappeared=desapareceu'],
+          ['— Cuidado, Clara. Você não tem provas.', '“Be careful, Clara. You have no evidence.”', 'Be careful=Cuidado'],
+          ['Clara se levantou e caminhou até a porta. — Ainda não — ela respondeu.', 'Clara stood up and walked to the door. “Not yet,” she answered.', 'stood up=se levantou', 'Not yet=Ainda não'],
+        ],
+        qs:[
+          { q:'How did Clara get the meeting?', opts:['She used a fake name','Rafael called Victor','She went with the police','Victor invited her'], a:0, exp:'“Clara booked a meeting using a <b>fake</b> name.”' },
+          { q:'What does Victor say Orion does?', opts:['It sells houses','It only gives advice','It writes laws','It protects people'], a:1, exp:'“Orion only gives <b>advice</b>.” Advice é incontável: <i>a piece of advice</i> = um conselho.' },
+          { q:'"Not yet" means:', opts:['Ainda não','Nunca','Agora não','Já'], a:0, exp:'<b>Not yet</b> = ainda não. Clara ainda não tem provas… mas vai ter.' },
+        ] },
+      { id:'cl7', title:'The Recordings', pt:'As gravações',
+        scene:{ t:'city', time:'night', who:['👨🏿‍💻','👩🏻‍💼'], prop:'🎧', cap:'Uma noite inteira ouvindo áudios' },
+        lines:[
+          ['Rafael teve uma ideia: a caixa de som da tia Helena guardava todas as conversas.', 'Rafael had an idea: Aunt Helena\'s smart speaker saved every conversation.', 'idea=ideia', 'saved=guardava'],
+          ['Com a permissão da tia, eles baixaram os arquivos.', 'With her aunt\'s permission, they downloaded the files.', 'permission=permissão', 'downloaded=baixaram', 'files=arquivos'],
+          ['Eles passaram a noite inteira ouvindo as gravações.', 'They spent the whole night listening to the recordings.', 'spent=passaram', 'whole=inteira', 'recordings=gravações'],
+          ['Em quase todas, a voz da Orion repetia a mesma coisa: “Venda a casa. Assine hoje.”', 'In almost all of them, Orion\'s voice repeated the same thing: “Sell the house. Sign today.”', 'repeated=repetia', 'same=mesma'],
+          ['Às quatro da manhã, Rafael encontrou algo diferente.', 'At four in the morning, Rafael found something different.', 'something=algo'],
+          ['Era uma gravação em que a voz não parecia de máquina.', 'It was a recording in which the voice did not sound like a machine.', 'sound like=parecia de'],
+          ['Rafael diminuiu a velocidade do áudio e removeu o filtro.', 'Rafael slowed down the audio and removed the filter.', 'slowed down=diminuiu a velocidade', 'removed=removeu'],
+          ['A voz era humana. E era a voz de Victor Lins.', 'The voice was human. And it was Victor Lins\'s voice.', 'human=humana'],
+          ['— Ele não estava usando só IA — disse Rafael. — Ele mesmo falava com as vítimas.', '“He wasn\'t using only AI,” Rafael said. “He talked to the victims himself.”', 'victims=vítimas', 'himself=Ele mesmo'],
+          ['Clara salvou o arquivo três vezes, em três lugares diferentes.', 'Clara saved the file three times, in three different places.', 'times=vezes', 'places=lugares'],
+        ],
+        qs:[
+          { q:'What did the speaker save?', opts:['Photos','Every conversation','Bank passwords','Emails'], a:1, exp:'“The smart speaker <b>saved</b> every conversation.”' },
+          { q:'Whose voice was in the special recording?', opts:["Rafael's","Aunt Helena's","Victor Lins's","Mr. Duarte's"], a:2, exp:'“It was <b>Victor Lins\'s</b> voice.” — o ’s indica posse.' },
+          { q:'"He talked to the victims himself" means:', opts:['Ele falou sozinho','Ele mesmo falava com as vítimas','Ele falou sobre si mesmo','Ele pediu ajuda às vítimas'], a:1, exp:'<b>Himself</b> no fim da frase dá ênfase: “ele mesmo”.' },
+        ] },
+      { id:'cl8', title:'The Last Page', pt:'A última página',
+        scene:{ t:'court', time:'day', who:['👩🏻‍💼','👵🏼','👴🏽'], prop:'⚖️', cap:'O dia do julgamento' },
+        lines:[
+          ['Duas semanas depois, Clara entrou no tribunal com uma pasta azul.', 'Two weeks later, Clara walked into the courthouse with a blue folder.', 'courthouse=tribunal', 'folder=pasta'],
+          ['Dentro dela estavam os contratos, as gravações e os depoimentos de quarenta vítimas.', 'Inside it were the contracts, the recordings and the statements of forty victims.', 'Inside=Dentro', 'statements=depoimentos'],
+          ['O juiz ouviu a gravação em silêncio.', 'The judge listened to the recording in silence.', 'judge=juiz', 'in silence=em silêncio'],
+          ['Victor tentou explicar, mas a voz dele no áudio dizia tudo.', 'Victor tried to explain, but his voice on the audio said everything.', 'tried=tentou', 'everything=tudo'],
+          ['O juiz cancelou todos os contratos da Orion e mandou investigar a empresa.', 'The judge canceled all of Orion\'s contracts and ordered an investigation of the company.', 'canceled=cancelou', 'ordered=mandou'],
+          ['Na saída, o Sr. Duarte apertou a mão de Clara com força.', 'On the way out, Mr. Duarte shook Clara\'s hand firmly.', 'On the way out=Na saída', 'firmly=com força'],
+          ['— Obrigado, doutora. A senhora salvou a minha casa.', '“Thank you, Doctor. You saved my house.”', 'saved=salvou'],
+          ['Tia Helena também estava lá, com um sorriso enorme.', 'Aunt Helena was there too, with a huge smile.', 'too=também'],
+          ['— Querida, joguei aquela caixa de som no lixo — ela disse, rindo.', '“Dear, I threw that speaker in the trash,” she said, laughing.', 'threw=joguei', 'trash=lixo'],
+          ['Naquela noite, Clara escreveu a última página do seu relatório:', 'That night, Clara wrote the last page of her report:', 'report=relatório'],
+          ['“A tecnologia pode ajudar as pessoas. Mas a decisão final deve ser sempre humana.”', '“Technology can help people. But the final decision must always be human.”', 'must=deve', 'always=sempre'],
+        ],
+        qs:[
+          { q:'What did the judge do?', opts:['He closed the case','He canceled all of Orion\'s contracts','He sent Clara home','He bought Orion'], a:1, exp:'“The judge <b>canceled</b> all of Orion\'s contracts and ordered an investigation.”' },
+          { q:'What did Aunt Helena do with the speaker?', opts:['She gave it to Clara','She threw it in the trash','She sold it','She kept it'], a:1, exp:'“I <b>threw</b> that speaker in the <b>trash</b>.” Threw = passado de <i>throw</i> (jogar).' },
+          { q:'"The final decision must always be human" means:', opts:['A decisão final pode ser humana','A decisão final deve ser sempre humana','A decisão final nunca é humana','A decisão final foi humana'], a:1, exp:'<b>Must</b> = deve (obrigação forte). Fim da temporada 1! 🎉' },
+        ] },
+    ] },
+];
+
+prog.eng.book = prog.eng.book || {}; for (const k of ['done', 'listen', 'trad', 'min']) prog.eng.book[k] = prog.eng.book[k] || {};
+const BK_GOAL = 600; // 10 minutos por dia
+const bkAll = () => BK_SERIES.flatMap(s => s.chapters.map((c, i) => ({ s, c, i })));
+const bkFind = id => bkAll().find(x => x.c.id === id);
+const bkSecs = () => prog.eng.book.min[dayKey()] || 0;
+const bkGloss = c => { const g = {}; c.lines.forEach(l => l.slice(2).forEach(k => { const [e, p] = k.split('='); g[e.toLowerCase()] = p.toLowerCase(); })); return g; };
+const bkWords = c => c.lines.reduce((n, l) => n + l[1].split(/\s+/).length, 0);
+function bkNext(){
+  // próximo capítulo: continua a última série aberta; senão, o primeiro capítulo não lido
+  const B = prog.eng.book; const last = B.last && bkFind(B.last);
+  if (last) { const nx = last.s.chapters.find(c => !B.done[c.id]); if (nx) return { s: last.s, c: nx }; }
+  for (const s of BK_SERIES) { const nx = s.chapters.find(c => !B.done[c.id]); if (nx) return { s, c: nx }; }
+  return null;
+}
+function bkRing(secs, size = 46){
+  const p = Math.min(1, secs / BK_GOAL), r = size / 2 - 4, C = 2 * Math.PI * r;
+  return `<svg class="bk-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#bkG)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/><defs><linearGradient id="bkG" x1="0" x2="1"><stop offset="0" stop-color="#b26cff"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${size / 3.6}" font-weight="800">${p >= 1 ? '✓' : Math.floor(secs / 60)}</text></svg>`;
+}
+
+/* Ilustração da cena (SVG desenhado pelo app, sem imagens externas) */
+function bkScene(sc){
+  const W = 360, H = 190; let seed = [...(sc.cap || 'x')].reduce((a, ch) => a + ch.charCodeAt(0), 7);
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const sky = { day:['#3b1f6e', '#c2569b'], dawn:['#2a1b4d', '#f08a6c'], night:['#0b0718', '#2a1650'] }[sc.time] || ['#3b1f6e', '#c2569b'];
+  const night = sc.time === 'night';
+  let g = `<defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk${seed})"/>`;
+  if (night) { for (let i = 0; i < 26; i++) g += `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 90).toFixed(0)}" r="${(rnd() * 1.3 + .3).toFixed(1)}" fill="#fff" opacity="${(rnd() * .6 + .3).toFixed(2)}"/>`; g += `<circle cx="300" cy="38" r="16" fill="#f5e9ff"/><circle cx="307" cy="33" r="14" fill="${sky[0]}"/>`; }
+  else g += `<circle cx="${sc.time === 'dawn' ? 70 : 296}" cy="${sc.time === 'dawn' ? 120 : 42}" r="22" fill="#ffd6e8" opacity=".85"/>`;
+  const skyline = (y0, col, win) => { let s = '', x = -4; while (x < W) { const w = 22 + rnd() * 30, h = 30 + rnd() * 70; s += `<rect x="${x.toFixed(0)}" y="${(y0 - h).toFixed(0)}" width="${w.toFixed(0)}" height="${(h + 60).toFixed(0)}" fill="${col}"/>`; if (win) for (let wy = y0 - h + 8; wy < y0 - 6; wy += 11) for (let wx = x + 5; wx < x + w - 6; wx += 9) if (rnd() > .45) s += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="4" height="5" fill="${night ? '#ffd27a' : '#f9c6e0'}" opacity="${night ? .85 : .35}"/>`; x += w + 3; } return s; };
+  const t = sc.t;
+  if (t === 'city' || t === 'street') {
+    g += skyline(150, night ? '#1d1233' : '#4b2a6e', false) + skyline(160, night ? '#140b25' : '#33194f', true);
+    g += `<rect y="150" width="${W}" height="40" fill="${night ? '#0d0818' : '#24123a'}"/><rect y="168" width="${W}" height="3" fill="#ffffff22"/>`;
+    if (t === 'street') g += `<rect x="40" y="110" width="4" height="45" fill="#160c26"/><circle cx="42" cy="104" r="16" fill="#2f6b4f"/><circle cx="318" cy="112" r="13" fill="#2f6b4f"/><rect x="316" y="118" width="4" height="35" fill="#160c26"/>`;
+  } else if (t === 'office' || t === 'cafe' || t === 'home') {
+    const wall = { office:'#1e1630', cafe:'#2b1a24', home:'#231a2e' }[t];
+    g += `<rect width="${W}" height="${H}" fill="${wall}"/>`;
+    g += `<g><rect x="34" y="18" width="${t === 'office' ? 292 : 150}" height="104" rx="6" fill="url(#sk${seed})"/>`;
+    g += `<clipPath id="cp${seed}"><rect x="34" y="18" width="${t === 'office' ? 292 : 150}" height="104" rx="6"/></clipPath><g clip-path="url(#cp${seed})">${night ? `<circle cx="${t === 'office' ? 290 : 160}" cy="40" r="9" fill="#f5e9ff"/>` : ''}${skyline(122, night ? '#140b25' : '#3d2160', true)}</g>`;
+    g += `<rect x="34" y="18" width="${t === 'office' ? 292 : 150}" height="104" rx="6" fill="none" stroke="#3b3249" stroke-width="5"/>${t === 'office' ? '<rect x="178" y="18" width="4" height="104" fill="#3b3249"/>' : '<rect x="107" y="18" width="4" height="104" fill="#3b3249"/>'}</g>`;
+    if (t === 'office') g += `<rect y="140" width="${W}" height="50" fill="#3a2a4f"/><rect y="140" width="${W}" height="5" fill="#4d3866"/><rect x="230" y="118" width="46" height="24" rx="3" fill="#15121b" stroke="#b26cff" stroke-width="2"/><rect x="226" y="140" width="54" height="3" fill="#8a7aa8"/>`;
+    if (t === 'cafe') g += `<rect x="210" y="40" width="120" height="8" rx="3" fill="#4a2c3a"/><text x="220" y="36" font-size="18">🫖</text><text x="262" y="36" font-size="18">🥐</text><text x="298" y="36" font-size="18">🍰</text><rect y="146" width="${W}" height="44" fill="#4a2c3a"/><ellipse cx="180" cy="146" rx="150" ry="9" fill="#5e3a4b"/>`;
+    if (t === 'home') g += `<rect x="208" y="96" width="132" height="52" rx="14" fill="#5b3b7a"/><rect x="200" y="112" width="18" height="40" rx="8" fill="#6c4790"/><rect x="330" y="112" width="18" height="40" rx="8" fill="#6c4790"/><text x="300" y="92" font-size="26">🪴</text><rect y="150" width="${W}" height="40" fill="#2e2140"/><line x1="0" y1="150" x2="${W}" y2="150" stroke="#433158" stroke-width="3"/><text x="214" y="56" font-size="22">🖼️</text>`;
+  } else if (t === 'court') {
+    g += skyline(150, '#4b2a6e', false);
+    g += `<rect x="60" y="62" width="240" height="14" fill="#efe6ff"/><polygon points="50,62 180,22 310,62" fill="#e4d8fb"/>`;
+    for (let i = 0; i < 7; i++) g += `<rect x="${74 + i * 33}" y="76" width="12" height="70" fill="#f4eeff"/>`;
+    g += `<rect x="54" y="146" width="252" height="10" fill="#d9cbf5"/><rect y="156" width="${W}" height="34" fill="#2a1840"/><rect x="176" y="0" width="2" height="22" fill="#efe6ff"/><rect x="178" y="2" width="20" height="12" fill="#3fae6a"/><polygon points="188,4 196,8 188,12 180,8" fill="#f6d743"/>`;
+  }
+  const who = sc.who || [], n = who.length, span = n > 1 ? Math.min(220, 90 * (n - 1)) : 0, x0 = (t === 'cafe' || t === 'court' ? 180 : 130) - span / 2;
+  who.forEach((e, i) => { g += `<text x="${(x0 + (n > 1 ? span * i / (n - 1) : 0)).toFixed(0)}" y="${t === 'court' ? 184 : 176}" font-size="${t === 'court' ? 40 : 52}" text-anchor="middle">${e}</text>`; });
+  if (sc.prop) g += `<text x="${t === 'office' ? 253 : t === 'home' ? 274 : 320}" y="${t === 'office' ? 136 : t === 'home' ? 128 : 182}" font-size="28" text-anchor="middle">${sc.prop}</text>`;
+  return `<figure class="bk-art"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(sc.cap || '')}">${g}</svg>${sc.cap ? `<figcaption>${esc(sc.cap)}</figcaption>` : ''}</figure>`;
+}
+
+/* Destaque das palavras-chave: inglês (tocável) e português */
+function bkEnHTML(line){
+  const en = line[1], low = en.toLowerCase(); const marks = [];
+  line.slice(2).forEach(k => { const e = k.split('=')[0]; const at = low.indexOf(e.toLowerCase()); if (at >= 0 && !marks.some(m => at < m.b && at + e.length > m.a)) marks.push({ a: at, b: at + e.length }); });
+  marks.sort((x, y) => x.a - y.a);
+  let out = '', pos = 0;
+  marks.forEach(m => { out += wordsHTML(en.slice(pos, m.a)); out += `<span class="bk-k" data-k="${esc(en.slice(m.a, m.b))}">${esc(en.slice(m.a, m.b))}</span>`; pos = m.b; });
+  return out + wordsHTML(en.slice(pos));
+}
+function bkPtHTML(line){
+  let pt = esc(line[0]);
+  line.slice(2).forEach(k => { const p = esc(k.split('=')[1]); const at = pt.toLowerCase().indexOf(p.toLowerCase()); if (at >= 0 && !/<b[^>]*>[^<]*$/.test(pt.slice(0, at))) pt = pt.slice(0, at) + `<b class="bk-kp">${pt.slice(at, at + p.length)}</b>` + pt.slice(at + p.length); });
+  return pt;
+}
+
+/* Cartão na tela inicial do Inglês */
+function bookHomeHTML(){
+  const B = prog.eng.book, nx = bkNext(), secs = bkSecs();
+  const series = BK_SERIES.map(s => { const d = s.chapters.filter(c => B.done[c.id]).length; return `<button class="bk-ser" data-bser="${s.id}"><span class="bk-lv" style="--c:${s.color}">${s.level}</span><span class="st-t"><b>${esc(s.title)}</b><small>${esc(s.pt)} · ${d}/${s.chapters.length} capítulos</small><span class="bk-dots">${s.chapters.map(c => `<i class="${B.done[c.id] ? 'on' : ''}"></i>`).join('')}</span></span><span class="go">›</span></button>`; }).join('');
+  return `<div class="bk-home"><div class="bk-hh"><div><div class="bk-ht">📚 Clube do Livro</div><div class="bk-hs">${secs >= BK_GOAL ? '✓ 10 minutos de hoje cumpridos!' : `Hoje: ${Math.floor(secs / 60)} de 10 min · histórias em série`}</div></div>${bkRing(secs)}</div>
+    ${nx ? `<button class="btn full grad" id="bkGo">▶ ${B.done[nx.s.chapters[0].id] || B.last ? 'Continuar' : 'Começar'}: ${esc(nx.c.title)}<small style="opacity:.8;font-weight:500;margin-left:4px">(${esc(nx.s.title)})</small></button>` : `<div class="card" style="margin:0">🎉 Você terminou todas as histórias! Releia, treine o “Traduza” ou ouça de novo.</div>`}
+    ${series}</div>`;
+}
+function bindBookHome(el){
+  const go = el.querySelector('#bkGo'); if (go) go.onclick = () => { const nx = bkNext(); if (nx) openChapter(nx.c.id); };
+  el.querySelectorAll('[data-bser]').forEach(b => b.onclick = () => openSeries(b.dataset.bser));
+}
+function openSeries(id){
+  const s = BK_SERIES.find(x => x.id === id); if (!s) return; const B = prog.eng.book;
+  const firstOpen = s.chapters.find(c => !B.done[c.id]);
+  openStudy(s.title, `Clube do Livro · ${s.pt} · nível ${s.level}`, `${bkScene(s.chapters[0].scene)}
+    <div class="card" style="margin:0 0 12px">${esc(s.blurb)}</div>
+    ${s.chapters.map((c, i) => { const r = B.done[c.id]; return `<button class="stcard" data-bch="${c.id}"><span class="lvl" style="background:${s.color}22;color:${s.color}">${i + 1}</span><span class="st-t"><b>${esc(c.title)}</b><small>${esc(c.pt)} · ${c.lines.length} frases${B.listen[c.id] ? ' · 🎧' : ''}${B.trad[c.id] ? ' · 🇧🇷' : ''}${c === firstOpen ? ' · <span style="color:#f9a8d4">próximo</span>' : ''}</small></span>${r ? `<span class="okpill">✓ ${r.score}/${r.total}</span>` : '<span class="go">›</span>'}</button>`; }).join('')}`);
+  $('#stBody').querySelectorAll('[data-bch]').forEach(b => b.onclick = () => openChapter(b.dataset.bch, () => openSeries(id)));
+}
+
+/* Leitor de capítulo: modos Leia / Ouça / Traduza */
+let bkTimer = null;
+function bkTick(){
+  clearInterval(bkTimer);
+  bkTimer = setInterval(() => {
+    const root = $('#bkRoot'); if (!root || !appEl.classList.contains('study-open')) { clearInterval(bkTimer); bkTimer = null; return; }
+    if (document.hidden) return;
+    const k = dayKey(), before = prog.eng.book.min[k] || 0; prog.eng.book.min[k] = before + 5; saveProg(false);
+    if (before < BK_GOAL && before + 5 >= BK_GOAL) { toast('🎉 Meta de 10 minutos de inglês cumprida hoje!'); saveProg(); }
+    const tm = $('#bkTime'); if (tm) tm.innerHTML = bkTimeHTML();
+  }, 5000);
+}
+const bkTimeHTML = () => { const s = bkSecs(); return `${bkRing(s, 34)}<span>${s >= BK_GOAL ? 'Meta de hoje ✓' : `${Math.floor(s / 60)} de 10 min hoje`}</span>`; };
+function openChapter(id, back){
+  const f = bkFind(id); if (!f) return; const { s, c, i } = f; const B = prog.eng.book;
+  B.last = id; saveProg();
+  const gloss = bkGloss(c); let mode = 'read', hidePt = false;
+  const nextC = s.chapters[i + 1];
+  openStudy(c.title, `${s.title} · Capítulo ${i + 1} de ${s.chapters.length} · ${s.level}`, `<div id="bkRoot">
+    <div class="bk-top"><div class="seg bk-seg" id="bkSeg"><button data-m="read" class="on">📖 Leia</button><button data-m="listen">🎧 Ouça</button><button data-m="trad">🇧🇷 Traduza</button></div><div class="bk-time" id="bkTime">${bkTimeHTML()}</div></div>
+    <div id="bkBody"></div></div>`, back);
+  bkTick();
+  const body = $('#bkBody');
+  const linesHTML = () => c.lines.map((l, j) => `<div class="bk-line" data-l="${j}"><div class="bk-pt ${hidePt ? 'hid' : ''}">${bkPtHTML(l)}</div><div class="bk-en"><span class="sent">${bkEnHTML(l)}</span></div><button class="bk-say" data-say="${j}" title="Ouvir frase">🔊</button></div>`).join('');
+  const bindLines = () => {
+    body.querySelectorAll('.bk-k').forEach(k => k.onclick = ev => { ev.stopPropagation(); showWord(k.dataset.k, gloss, c.lines[+k.closest('.bk-line').dataset.l][1], 'bk:' + id); });
+    body.querySelectorAll('.bk-en .w').forEach(w => { if (w.closest('.bk-k')) return; w.onclick = ev => { ev.stopPropagation(); showWord(w.textContent, gloss, c.lines[+w.closest('.bk-line').dataset.l][1], 'bk:' + id); }; });
+    body.querySelectorAll('.bk-say').forEach(b => b.onclick = () => { const l = c.lines[+b.dataset.say][1]; devS.slow ? speakSlow(l) : speak(l, { rate: .9 }); });
+    body.querySelectorAll('.bk-pt.hid').forEach(p => p.onclick = () => p.classList.remove('hid'));
+  };
+  const finishBar = () => `<div class="sec" style="cursor:default;margin-top:18px">✏️ Entendeu a história?</div><div id="bkQuiz"></div><div id="bkEnd"></div>`;
+  const quiz = () => renderQuiz($('#bkQuiz'), c.qs, (r, n) => {
+    const prev = B.done[id]; if (!prev) addVol(bkWords(c));
+    B.done[id] = { score: Math.max(r, prev ? prev.score : 0), total: n, t: Date.now() }; engMark('read'); saveProg();
+    $('#bkEnd').innerHTML = `<div class="fb good" style="margin-top:10px"><div class="fb-t">📗 Capítulo ${i + 1} concluído!</div><div>${nextC ? `Próximo: <b>${esc(nextC.title)}</b> — ${esc(nextC.pt)}` : `Você terminou <b>${esc(s.title)}</b>! 🎉`}</div>
+      <div class="readbar" style="margin:12px 0 0">${nextC ? `<button class="btn grad" id="bkNx">Próximo capítulo →</button>` : ''}<button class="btn sec2" id="bkTr2">🇧🇷 Treinar tradução</button></div></div>`;
+    if (nextC) $('#bkNx').onclick = () => openChapter(nextC.id, back);
+    $('#bkTr2').onclick = () => setMode('trad');
+  });
+  const render = () => {
+    stopSpeak();
+    if (mode === 'read') {
+      body.innerHTML = `${bkScene(c.scene)}<div class="bk-tools"><button class="chipbtn" id="bkHide">${hidePt ? '👀 Mostrar português' : '🙈 Esconder português (desafio)'}</button><span class="bk-tip">Toque nas <b class="bk-kdemo">palavras-chave</b> para ouvir e salvar</span></div>
+        <div class="bk-book">${linesHTML()}</div>${finishBar()}`;
+      bindLines(); quiz();
+      $('#bkHide').onclick = () => { hidePt = !hidePt; render(); };
+    } else if (mode === 'listen') {
+      body.innerHTML = `${bkScene(c.scene)}<div class="bk-player"><button class="btn grad" id="bkPlay">▶ Ouvir capítulo</button><label class="slow" style="margin:0;flex:1"><span>🐢 Mais lento</span><span class="switch"><input type="checkbox" id="bkSlow" ${devS.slow ? 'checked' : ''}><span></span></span></label></div>
+        <div class="bk-tools"><button class="chipbtn" id="bkHide">${hidePt ? '👀 Mostrar português' : '🙈 Esconder português'}</button><button class="chipbtn" id="bkHideEn">🙉 Só ouvir (esconder tudo)</button></div>
+        <div class="bk-book" id="bkBook">${linesHTML()}</div>`;
+      bindLines();
+      $('#bkHide').onclick = () => { hidePt = !hidePt; render(); };
+      $('#bkHideEn').onclick = () => { const bb = $('#bkBook'); const on = !bb.classList.contains('blur'); bb.classList.toggle('blur', on); $('#bkHideEn').textContent = on ? '👀 Mostrar texto' : '🙉 Só ouvir (esconder tudo)'; };
+      $('#bkSlow').onchange = e => { devS.slow = e.target.checked; saveDevS(); };
+      let playing = false;
+      $('#bkPlay').onclick = () => {
+        if (playing) { stopSpeak(); return; }
+        const els = [...body.querySelectorAll('.bk-line')];
+        playing = true; $('#bkPlay').textContent = '⏹ Parar';
+        speakSeq(c.lines.map((l, j) => ({ text: l[1], slow: !!devS.slow, rate: devS.slow ? undefined : .92, pause: 600, onstart: () => { els.forEach(x => x.classList.remove('reading')); els[j].classList.add('reading'); els[j].scrollIntoView({ behavior: 'smooth', block: 'center' }); } })), {
+          onend: () => { B.listen[id] = 1; engMark('listen'); saveProg(); stopSpeak(); toast('🎧 Capítulo ouvido até o fim!'); },
+          onstop: () => { playing = false; els.forEach(x => x.classList.remove('reading')); const b = $('#bkPlay'); if (b) b.textContent = '▶ Ouvir capítulo'; } });
+      };
+    } else trad();
+  };
+  const trad = () => {
+    const pool = c.lines.map((l, j) => j).filter(j => c.lines[j][1].split(/\s+/).length <= 15);
+    const pick = shuffle(pool).slice(0, Math.min(5, pool.length)).sort((a, b) => a - b);
+    let k = 0, right = 0;
+    const step = () => {
+      if (k >= pick.length) {
+        B.trad[id] = { score: Math.max(right, (B.trad[id] || {}).score || 0), total: pick.length, t: Date.now() }; engMark('trad'); saveProg();
+        body.innerHTML = `<div class="fb ${right === pick.length ? 'good' : 'run'}"><div class="fb-t">${right === pick.length ? '🎉 ' : ''}Você montou ${right} de ${pick.length} frases certas</div><div>Montar frases treina a <b>ordem das palavras</b> em inglês — o ponto que mais trava quem fala português.</div>
+          <div class="readbar" style="margin:12px 0 0"><button class="btn grad" id="trAgain">🔁 Treinar de novo</button><button class="btn sec2" id="trRead">📖 Voltar à leitura</button></div></div>`;
+        $('#trAgain').onclick = trad; $('#trRead').onclick = () => setMode('read'); return;
+      }
+      const l = c.lines[pick[k]], target = l[1].replace(/[“”"]/g, '');
+      const toks = target.split(/\s+/).filter(Boolean); let order = shuffle(toks.map((_, x) => x));
+      if (toks.length > 2 && order.every((v, x) => v === x)) order = order.reverse();
+      const used = [];
+      body.innerHTML = `<div class="bk-tr"><div class="qz-n">Frase ${k + 1} de ${pick.length} · monte em inglês</div><div class="bk-trpt">${bkPtHTML(l)}</div>
+        <div class="bk-ans" id="trAns"><span class="bk-ph">Toque nas palavras abaixo, na ordem certa</span></div><div class="bk-tiles" id="trTiles"></div>
+        <div class="readbar" style="margin:12px 0 0"><button class="btn sec2" id="trUndo">↩ Desfazer</button><button class="btn grad" id="trChk" disabled>Conferir</button></div><div id="trRes"></div></div>`;
+      const draw = () => {
+        $('#trAns').innerHTML = used.length ? used.map((x, p) => `<button class="bk-tile in" data-p="${p}">${esc(toks[x])}</button>`).join('') : '<span class="bk-ph">Toque nas palavras abaixo, na ordem certa</span>';
+        $('#trTiles').innerHTML = order.map(x => `<button class="bk-tile ${used.includes(x) ? 'gone' : ''}" data-x="${x}">${esc(toks[x])}</button>`).join('');
+        $('#trChk').disabled = used.length !== toks.length;
+        $('#trTiles').querySelectorAll('.bk-tile:not(.gone)').forEach(b => b.onclick = () => { used.push(+b.dataset.x); draw(); });
+        $('#trAns').querySelectorAll('.bk-tile').forEach(b => b.onclick = () => { if ($('#trChk').dataset.done) return; used.splice(+b.dataset.p, 1); draw(); });
+      };
+      draw();
+      $('#trUndo').onclick = () => { if (!$('#trChk').dataset.done) { used.pop(); draw(); } };
+      $('#trChk').onclick = () => {
+        const ok = normW(used.map(x => toks[x]).join(' ')).join(' ') === normW(target).join(' ');
+        if (ok) right++; $('#trChk').dataset.done = 1; speak(l[1], { rate: .9 });
+        $('#trRes').innerHTML = `<div class="dres ${ok ? 'good' : ''}" style="margin-top:12px"><div class="dres-t">${ok ? '✓ Perfeito!' : '✗ Quase! A frase é:'}</div><div class="dres-s" style="font-family:Georgia,serif;font-size:17px">${esc(l[1])}</div><button class="btn full grad" id="trN" style="margin-top:10px">${k + 1 < pick.length ? 'Próxima →' : 'Ver resultado'}</button></div>`;
+        $('#trUndo').disabled = true; $('#trN').onclick = () => { k++; step(); };
+      };
+    };
+    step();
+  };
+  const setMode = m => { mode = m; $$('#bkSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); render(); $('#stBody').scrollTop = 0; };
+  $$('#bkSeg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  render();
+}
+
 /* ---------- Inglês: tela inicial ---------- */
 function renderEngHome(){
   const el = $('#engHome'); if (!el) return;
@@ -5126,7 +5636,7 @@ function renderEngHome(){
       <button class="tool" id="podBtn"><b>🎧</b><span>Podcast</span><small>escuta longa</small></button>
       <button class="tool" id="fluBtn"><b>⏱️</b><span>Fluência</span><small>leitura e fala</small></button>
     </div>`;
-  el.innerHTML = routine + `<div class="hero eng">
+  el.innerHTML = bookHomeHTML() + routine + `<div class="hero eng">
       <div class="hero-top"><div><div class="hero-t">🇺🇸 Inglês para tecnologia</div><div class="hero-s">${readN}/${EN_TEXTS.length} textos · ${gramN}/${EN_GRAMMAR.length} lições de gramática · ${words.length} palavra${words.length === 1 ? '' : 's'} salva${words.length === 1 ? '' : 's'} · 📚 ${(prog.eng.vol || 0).toLocaleString('pt-BR')} palavras lidas/ouvidas</div></div></div>
       <button class="btn full ${due.length ? 'grad' : 'sec2'}" id="vocabBtn">🗂️ Revisar vocabulário${due.length ? ` (${due.length} hoje)` : ''}</button>
       <label class="slow"><span>🐢 Áudio mais lento</span><span class="switch"><input type="checkbox" id="slowT" ${devS.slow ? 'checked' : ''}><span></span></span></label>
@@ -5136,6 +5646,7 @@ function renderEngHome(){
     <div class="sec" style="cursor:default;margin-top:14px">📘 Gramática</div>
     ${EN_GRAMMAR.map((g, i) => { const r = prog.eng.gram[g.id]; return `<button class="stcard" data-gram="${g.id}"><span class="lvl g">${i + 1}</span><span class="st-t"><b>${esc(g.title)}</b><small>${esc(g.sub)}</small></span>${r ? `<span class="okpill">✓ ${r.score}/${r.total}</span>` : '<span class="go">›</span>'}</button>`; }).join('')}
     <div class="card">Dica: nos textos, <b>toque em qualquer palavra</b> para ver a tradução, ouvir a pronúncia e salvar no seu vocabulário.</div>`;
+  bindBookHome(el);
   $('#slowT').onchange = e => { devS.slow = e.target.checked; saveDevS(); };
   $('#vocabBtn').onclick = () => openVocab();
   $('#podBtn').onclick = () => openPodcast();
