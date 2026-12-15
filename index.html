@@ -2080,7 +2080,7 @@ const fmtBytes = b => b < 1024 ? b+' B' : b < 1048576 ? (b/1024).toFixed(1)+' KB
 const cm = CodeMirror(document.getElementById('editor'), {
   value: '', theme: 'vsdark', lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
   matchBrackets: true, autoCloseBrackets: isTouch ? { pairs: '()[]{}', explode: '[]{}' } : true, styleActiveLine: true, lineWrapping: false,
-  inputStyle: isTouch ? 'contenteditable' : 'textarea', spellcheck: false, autocorrect: false, autocapitalize: false,
+  inputStyle: 'textarea', spellcheck: false, autocorrect: false, autocapitalize: false,
   extraKeys: {
     'Ctrl-Enter': () => run(), 'Cmd-Enter': () => run(),
     'Ctrl-Space': 'autocomplete',
@@ -4126,7 +4126,7 @@ function openErrorBook(){
 const exCM = CodeMirror(document.getElementById('exEditor'), {
   value: '', theme: 'vsdark', lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false,
   matchBrackets: true, autoCloseBrackets: isTouch ? { pairs: '()[]{}', explode: '[]{}' } : true, lineWrapping: true, viewportMargin: Infinity,
-  inputStyle: isTouch ? 'contenteditable' : 'textarea', spellcheck: false, autocorrect: false, autocapitalize: false,
+  inputStyle: 'textarea', spellcheck: false, autocorrect: false, autocapitalize: false,
   extraKeys: { 'Ctrl-Enter': () => exRun(), 'Cmd-Enter': () => exRun(), 'Shift-Ctrl-Enter': () => exCheck(), 'Shift-Cmd-Enter': () => exCheck(), 'Tab': c => c.somethingSelected() ? c.execCommand('indentMore') : c.replaceSelection(' '.repeat(4 - (c.getCursor().ch % 4))), 'Shift-Tab': 'indentLess', 'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment' },
 });
 /* Aspas curvas do teclado do celular (’ ‘ “ ”) viram aspas retas, que o SQL e o Python entendem */
