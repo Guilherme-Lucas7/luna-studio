@@ -685,6 +685,7 @@ body.touch.edfocus #editbar.enabled + #keybar{border-top:0}
 .excard pre,.fb pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:#0f0c14;font-family:var(--mono);font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-x:auto;color:#e6e6e6}
 .excard code,.fb code{font-family:var(--mono);font-size:.92em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
 .excard .inp{margin-top:8px;font-size:13.5px;color:var(--fg2)}
+.dbpick{margin:10px 0 12px}.dbpick label{display:block;font-size:12px;color:var(--fg2);margin-bottom:4px}.dbpick select{width:100%;font-size:16px;padding:9px 10px;border-radius:10px;background:var(--bg2,#1b1726);color:inherit;border:1px solid var(--line2)}.dbacts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.dbacts .btn{flex:1;min-width:0;padding:8px 6px;font-size:13px}.dbacts .btn:disabled{opacity:.4}
 .schema{margin-top:10px;font-size:13.5px}.schema summary{cursor:pointer;color:#d4a5ff;font-weight:600}
 .sch-help{font-size:12.5px;color:var(--fg2);margin:10px 0 8px;line-height:1.8}
 .sch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -1151,7 +1152,8 @@ li.CodeMirror-hint-active{background:#5b2a91;color:#fff}
           <button class="ibtn sm" id="dbRefresh" title="Atualizar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
         </div>
         <div class="pane-b">
-          <div class="dbhead"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg></div><div><div class="n">banco.db</div><div class="s" id="dbSize">—</div></div></div>
+          <div class="dbhead"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg></div><div><div class="n" id="dbName">banco.db</div><div class="s" id="dbSize">—</div></div></div>
+          <div class="dbpick"><label for="dbPick">Banco aberto</label><select id="dbPick"></select><div class="dbacts"><button class="btn" id="dbNew">+ Novo banco</button><button class="btn sec2" id="dbRen">Renomear</button><button class="btn sec2" id="dbDel">Apagar</button></div></div>
           <div class="grid2">
             <button class="tile" id="dbNewQuery"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nova consulta</button>
             <button class="tile" id="dbImportDb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Abrir meu banco (.db)</button>
@@ -1976,15 +1978,40 @@ async function syncOnce(){
       toast(`Conflito em ${f.name}: a versão do outro aparelho foi salva como ${copyName}`);
     }
   }
-  // Banco
+  // Bancos de dados (banco.db + os criados por você em bancos/)
   await sqlReady;
   if (sqldb) {
-    const bytes = sqldb.export(); const ls = await gitSha(bytes); const rs = remote.get(DB_PATH); const bs = ghBase[DB_PATH];
-    remote.delete(DB_PATH);
-    if (rs === ls) ghBase[DB_PATH] = ls;
-    else if (!rs) ghBase[DB_PATH] = await putFile(DB_PATH, bytes, null, 'Envia banco.db');
-    else if (bs === ls || !bs && !state.dbUpdated) { const nb = await getBlob(rs); if (replaceDb(nb, Date.now(), false)) { idb.set('db', nb); ghBase[DB_PATH] = rs; } }
-    else ghBase[DB_PATH] = await putFile(DB_PATH, bytes, rs, 'Atualiza banco.db');
+    await saveActiveDb();
+    const delDb = new Set(DBS.deleted);
+    for (const name of DBS.list) {
+      const p = dbPath(name), active = name === DBS.name;
+      const bytes = active ? sqldb.export() : await idb.get(dbKey(name));
+      if (!bytes || !bytes.length) continue;
+      const ls = await gitSha(bytes); const rs = remote.get(p); const bs = ghBase[p];
+      const upd = active ? state.dbUpdated : DBS.upd[name];
+      remote.delete(p);
+      if (rs === ls) { ghBase[p] = ls; continue; }
+      if (!rs) {
+        if (name !== 'banco.db' && bs && bs === ls) { // apagado em outro aparelho
+          if (active) await switchDb('banco.db');
+          DBS.list = DBS.list.filter(n => n !== name); idb.set(dbKey(name), null); delete ghBase[p]; renderDbPicker(); continue;
+        }
+        ghBase[p] = await putFile(p, bytes, null, 'Envia ' + name); continue;
+      }
+      if (bs === ls || (!bs && !upd)) {
+        const nb = await getBlob(rs);
+        if (active) { if (replaceDb(nb, Date.now(), false)) { idb.set(dbKey(name), nb); ghBase[p] = rs; } }
+        else { await idb.set(dbKey(name), nb); ghBase[p] = rs; }
+      } else ghBase[p] = await putFile(p, bytes, rs, 'Atualiza ' + name);
+    }
+    for (const [p, rs] of [...remote]) {
+      if (!p.startsWith(DB_DIR) || p.slice(DB_DIR.length).includes('/')) continue;
+      remote.delete(p);
+      if (delDb.has(p) || ghBase[p] === rs) { try { await delFile(p, rs); } catch (e) { if (e.status !== 404) throw e; } delete ghBase[p]; continue; }
+      const name = p.slice(DB_DIR.length);
+      await idb.set(dbKey(name), await getBlob(rs)); DBS.list = [...DBS.list, name]; DBS.setUpd(name, Date.now()); ghBase[p] = rs; renderDbPicker();
+    }
+    DBS.deleted = [];
   }
   // Progresso dos exercícios
   await syncProgress(remote);
@@ -2028,14 +2055,84 @@ function initCloud(){
 window.addEventListener('online', () => scheduleSync(500));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') scheduleSync(300); else if (gh.token && Sync.status === 'pending') syncNow(); });
 
+/* ---------------- Vários bancos de dados ---------------- */
+const DB_DIR = 'bancos/';
+const DBS = {
+  get name(){ return lsGet('cs-dbname') || 'banco.db'; },
+  set name(v){ lsSet('cs-dbname', v); },
+  get list(){ let l; try { l = JSON.parse(lsGet('cs-dblist') || '[]'); } catch { l = []; } if (!l.includes('banco.db')) l.unshift('banco.db'); return l; },
+  set list(v){ lsSet('cs-dblist', JSON.stringify([...new Set(['banco.db', ...v])])); },
+  get upd(){ try { return JSON.parse(lsGet('cs-dbupd') || '{}'); } catch { return {}; } },
+  setUpd(n, t){ const u = this.upd; u[n] = t; lsSet('cs-dbupd', JSON.stringify(u)); },
+  get deleted(){ try { return JSON.parse(lsGet('cs-dbdel') || '[]'); } catch { return []; } },
+  set deleted(v){ lsSet('cs-dbdel', JSON.stringify(v)); },
+};
+const dbKey = n => n === 'banco.db' ? 'db' : 'db:' + n;
+const dbPath = n => n === 'banco.db' ? 'banco.db' : DB_DIR + n;
+const validDbName = v => !v ? 'Digite um nome' : !/^[\w\-À-ÿ ]+$/.test(v.replace(/\.db$/i, '')) ? 'Use só letras, números, espaço, _ ou -' : null;
+const normDbName = v => v.trim().replace(/\.db$/i, '').replace(/\s+/g, '_') + '.db';
+async function saveActiveDb(){ if (sqldb) await idb.set(dbKey(DBS.name), sqldb.export()); }
+async function switchDb(name){
+  await needSQL(); flushActive();
+  if (name === DBS.name) return;
+  await saveActiveDb(); DBS.setUpd(DBS.name, state.dbUpdated);
+  let bytes = await idb.get(dbKey(name));
+  if (!bytes || !bytes.length) { const nd = new SQL.Database(); bytes = nd.export(); nd.close(); }
+  const prev = DBS.name; DBS.name = name;
+  if (!replaceDb(bytes, DBS.upd[name] || 0, false)) { DBS.name = prev; return; }
+  state.dbUpdated = DBS.upd[name] || 0; persistLocalSoon();
+  toast('Banco ' + name + ' aberto ✓');
+}
+async function newDb(){
+  const raw = await ask({ title: 'Novo banco de dados', msg: 'Dê um nome para o seu banco. Ex.: escola, biblioteca, minhas_vendas', placeholder: 'nome do banco', ok: 'Criar',
+    validate: v => validDbName(v) || (DBS.list.includes(normDbName(v)) ? 'Já existe um banco com esse nome' : null) });
+  if (!raw) return;
+  const name = normDbName(raw);
+  const withSample = await new Promise(res => overlay(`<div class="sheet"><div class="dlg"><h3>Como quer começar ${esc(name)}?</h3><p><b>Vazio</b>: você cria suas próprias tabelas com <code>CREATE TABLE</code>.<br><b>Com exemplo</b>: já vem com as tabelas da loja (clientes, produtos, pedidos…).</p><div class="acts"><button class="btn sec2" id="nbEmpty">Vazio</button><button class="btn" id="nbSample">Com exemplo</button></div></div></div>`, (o, close) => {
+    o._onCancel = () => res(false);
+    o.querySelector('#nbEmpty').onclick = () => { close(); res(false); };
+    o.querySelector('#nbSample').onclick = () => { close(); res(true); };
+  }));
+  await needSQL(); const nd = new SQL.Database(); if (withSample) nd.exec(sampleSQL()); const bytes = nd.export(); nd.close();
+  await idb.set(dbKey(name), bytes); DBS.list = [...DBS.list, name]; DBS.setUpd(name, Date.now());
+  await switchDb(name); state.dbUpdated = Date.now(); dbChanged(false); renderDbPicker();
+}
+async function deleteDb(){
+  const name = DBS.name;
+  if (name === 'banco.db') { toast('O banco.db principal não pode ser apagado. Use "Restaurar banco de exemplo".', true); return; }
+  if (!await confirmBox('Apagar banco?', `O banco <b>${esc(name)}</b> e todas as suas tabelas serão apagados, inclusive da nuvem.`, 'Apagar')) return;
+  await switchDb('banco.db');
+  DBS.list = DBS.list.filter(n => n !== name); DBS.deleted = [...DBS.deleted, dbPath(name)];
+  idb.set(dbKey(name), null); renderDbPicker(); pushDbSoon(); toast('Banco apagado');
+}
+async function renameDb(){
+  const old = DBS.name;
+  if (old === 'banco.db') { toast('O banco.db principal não pode ser renomeado', true); return; }
+  const raw = await ask({ title: 'Renomear banco', value: old.replace(/\.db$/, ''), ok: 'Renomear', validate: v => validDbName(v) || (normDbName(v) !== old && DBS.list.includes(normDbName(v)) ? 'Já existe um banco com esse nome' : null) });
+  if (!raw || normDbName(raw) === old) return;
+  const name = normDbName(raw);
+  await saveActiveDb(); const bytes = await idb.get(dbKey(old));
+  await idb.set(dbKey(name), bytes); idb.set(dbKey(old), null);
+  DBS.list = DBS.list.map(n => n === old ? name : n); DBS.deleted = [...DBS.deleted, dbPath(old)];
+  DBS.name = name; DBS.setUpd(name, Date.now()); state.dbUpdated = Date.now();
+  refreshSchema(); renderDbPicker(); pushDbSoon(); toast('Renomeado ✓');
+}
+function renderDbPicker(){
+  const sel = $('#dbPick'); if (!sel) return;
+  sel.innerHTML = DBS.list.map(n => `<option value="${esc(n)}"${n === DBS.name ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  $('#dbName').textContent = DBS.name;
+  const main = DBS.name === 'banco.db'; $('#dbDel').disabled = main; $('#dbRen').disabled = main;
+}
+
 /* ---------------- SQLite (sql.js, embutido) ---------------- */
 let SQL = null, sqldb = null, sqlError = null;
 const sqlReady = (async () => {
   SQL = await initSqlJs({ locateFile: f => assetURL('vendor/' + f) });
-  const saved = await idb.get('db');
+  let saved = await idb.get(dbKey(DBS.name));
+  if ((!saved || !saved.length) && DBS.name !== 'banco.db') { DBS.name = 'banco.db'; saved = await idb.get('db'); }
   if (saved && saved.length) { try { sqldb = new SQL.Database(saved); sqldb.exec('SELECT 1 FROM sqlite_master LIMIT 1'); } catch { sqldb = null; } }
-  if (!sqldb) { sqldb = new SQL.Database(); sqldb.exec(sampleSQL()); idb.set('db', sqldb.export()); }
-  refreshSchema();
+  if (!sqldb) { sqldb = new SQL.Database(); sqldb.exec(sampleSQL()); idb.set(dbKey(DBS.name), sqldb.export()); }
+  refreshSchema(); renderDbPicker();
 })().catch(e => { sqlError = e; console.error(e); termLine('✗ Não foi possível iniciar o SQLite: ' + (e.message||e), 'err'); });
 async function needSQL(){ await sqlReady; if (!sqldb) throw new Error('O SQLite não carregou' + (sqlError ? ': ' + (sqlError.message||sqlError) : '') + '. Recarregue a página.'); }
 
@@ -2051,7 +2148,7 @@ let idbDbT;
 function dbChanged(bump=true){
   if (bump) state.dbUpdated = Date.now();
   persistLocalSoon();
-  clearTimeout(idbDbT); idbDbT = setTimeout(() => idb.set('db', sqldb.export()), 500);
+  clearTimeout(idbDbT); idbDbT = setTimeout(() => idb.set(dbKey(DBS.name), sqldb.export()), 500);
   pushDbSoon();
   refreshSchema();
 }
@@ -2072,7 +2169,7 @@ function refreshSchema(){
   renderDbTree(); updateHints();
   let size = 0; try { size = sqldb.exec('PRAGMA page_count')[0].values[0][0] * sqldb.exec('PRAGMA page_size')[0].values[0][0]; } catch {}
   $('#dbSize').textContent = `${schema.tables.length} tabela${schema.tables.length===1?'':'s'} · ${fmtBytes(size)}`;
-  $('#sbDb').textContent = `🗄 banco.db · ${schema.tables.length} tabelas`;
+  $('#sbDb').textContent = `🗄 ${DBS.name} · ${schema.tables.length} tabelas`;
 }
 const fmtBytes = b => b < 1024 ? b+' B' : b < 1048576 ? (b/1024).toFixed(1)+' KB' : (b/1048576).toFixed(2)+' MB';
 
@@ -2740,7 +2837,9 @@ async function withPyEnv(code, fn){
   const mods = state.files.filter(f => extOf(f.name) === 'py').map(f => f.name.slice(0, -3));
   const pm = p.toPy(mods); p.globals.get('__cs_clear_modules')(pm); pm.destroy();
   const before = sqldb.export(); const h0 = hashBytes(before);
-  p.FS.writeFile(`${HOME}/banco.db`, before);
+  p.FS.writeFile(`${HOME}/${DBS.name}`, before);
+  const others = {};
+  for (const n of DBS.list) { if (n === DBS.name) continue; const b = await idb.get(dbKey(n)); if (b && b.length) { p.FS.writeFile(`${HOME}/${n}`, b); others[n] = hashBytes(b); } }
   try { p.FS.chdir(HOME); } catch {}
   try {
     if (/\b(sqlite3|pandas|read_sql)\b/.test(code)) await p.loadPackage('sqlite3', { messageCallback: () => {} });
@@ -2751,8 +2850,10 @@ async function withPyEnv(code, fn){
   finally {
     try { p.globals.get('__cs_flush_figs')(); } catch {}
     try {
-      const after = p.FS.readFile(`${HOME}/banco.db`);
-      if (hashBytes(after) !== h0) { replaceDb(after, Date.now(), true); termLine('🗄 banco.db atualizado pelo Python', 'info'); }
+      const after = p.FS.readFile(`${HOME}/${DBS.name}`);
+      if (hashBytes(after) !== h0) { replaceDb(after, Date.now(), true); termLine(`🗄 ${DBS.name} atualizado pelo Python`, 'info'); }
+      for (const n of Object.keys(others)) { try { const a = p.FS.readFile(`${HOME}/${n}`); if (hashBytes(a) !== others[n]) { await idb.set(dbKey(n), a); DBS.setUpd(n, Date.now()); pushDbSoon(); termLine(`🗄 ${n} atualizado pelo Python`, 'info'); } } catch {} }
+      for (const fn of p.FS.readdir(HOME)) { if (/\.db$/.test(fn) && !DBS.list.includes(fn)) { try { const a = p.FS.readFile(`${HOME}/${fn}`); if (a.length) { await idb.set(dbKey(fn), a); DBS.list = [...DBS.list, fn]; DBS.setUpd(fn, Date.now()); pushDbSoon(); renderDbPicker(); termLine(`🗄 Novo banco ${fn} criado pelo Python`, 'info'); } } catch {} } }
     } catch (e) { console.warn(e); }
     syncFilesFromFS(p, snap);
   }
@@ -2896,7 +2997,7 @@ $('#fileIn').onchange = async e => {
       if (isSqliteFile(buf)) {
         await needSQL();
         if (!await confirmBox('Usar este banco de dados?', `O banco atual será substituído por <b>${esc(file.name)}</b>. Se quiser guardar o atual, use antes "Exportar projeto".`, 'Usar este banco', false)) continue;
-        if (replaceDb(buf, Date.now(), true)) { idb.set('db', buf); openSecs.add('tables'); toast('Banco carregado ✓'); setView('db'); }
+        if (replaceDb(buf, Date.now(), true)) { idb.set(dbKey(DBS.name), buf); openSecs.add('tables'); toast('Banco carregado ✓'); setView('db'); }
       } else if (fileMode === 'db') {
         toast(`${file.name} não é um banco SQLite (.db/.sqlite).`, true);
       } else if (fileMode === 'csv' || (extOf(file.name) === 'csv' && fileMode === 'csv')) {
@@ -2985,14 +3086,18 @@ function makeZip(entries){
 }
 $('#dbExport').onclick = async () => {
   flushActive(); try { await needSQL(); } catch (e) { toast(e.message, true); return; }
-  downloadData('code-studio-projeto.zip', makeZip([...state.files.map(f => ({ name: f.name, data: f.content })), { name: 'banco.db', data: sqldb.export() }]));
+  downloadData('code-studio-projeto.zip', makeZip([...state.files.map(f => ({ name: f.name, data: f.content })), { name: DBS.name, data: sqldb.export() }]));
 };
 $('#dbSample').onclick = async () => {
   if (!await confirmBox('Restaurar banco de exemplo?', 'O banco atual será substituído pelo banco de exemplo. Suas tabelas atuais serão perdidas.', 'Restaurar')) return;
   await needSQL(); const nd = new SQL.Database(); nd.exec(sampleSQL()); const bytes = nd.export(); nd.close();
-  replaceDb(bytes, Date.now(), true); idb.set('db', bytes); toast('Banco de exemplo restaurado ✓');
+  replaceDb(bytes, Date.now(), true); idb.set(dbKey(DBS.name), bytes); toast('Banco de exemplo restaurado ✓');
 };
 $('#dbRefresh').onclick = () => { refreshSchema(); toast('Atualizado'); };
+$('#dbNew').onclick = () => newDb();
+$('#dbDel').onclick = () => deleteDb();
+$('#dbRen').onclick = () => renameDb();
+$('#dbPick').onchange = e => switchDb(e.target.value).then(renderDbPicker);
 $('#dbNewQuery').onclick = () => { const t = schema.tables[0]; createFile('consulta.sql', `SELECT *\nFROM ${t ? t.name : 'tabela'}\nLIMIT 100;\n`); };
 $('#newPy').onclick = () => newFile('py');
 $('#newSql').onclick = () => newFile('sql');
@@ -3005,13 +3110,14 @@ $('#resetAll').onclick = async () => {
   state.files = DEFAULT_FILES().map(f => ({ ...f, id: uid(), updated: Date.now() }));
   docs.clear(); state.open = state.files.map(f => f.id); state.active = state.files[1].id;
   state.files.forEach(f => pushFile(f.id));
-  await needSQL(); const nd = new SQL.Database(); nd.exec(sampleSQL()); const bytes = nd.export(); nd.close();
-  replaceDb(bytes, Date.now(), true); idb.set('db', bytes);
+  await needSQL(); if (DBS.name !== 'banco.db') await switchDb('banco.db');
+  const nd = new SQL.Database(); nd.exec(sampleSQL()); const bytes = nd.export(); nd.close();
+  replaceDb(bytes, Date.now(), true); idb.set('db', bytes); renderDbPicker();
   $('#term').innerHTML = ''; touchWs(); renderAll(); setView('code'); toast('Tudo recomeçado ✓');
 };
 
 /* Salvar ao sair */
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushActive(); persistLocalNow(); if (sqldb) idb.set('db', sqldb.export()); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushActive(); persistLocalNow(); if (sqldb) idb.set(dbKey(DBS.name), sqldb.export()); } });
 window.addEventListener('pagehide', () => { flushActive(); persistLocalNow(); });
 
 /* =====================================================================
