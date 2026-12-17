@@ -2239,11 +2239,9 @@ function markErrLine(n){ clearErrLine(); if (n < 0 || n >= cm.lineCount()) retur
 let activeCM = cm;
 const runActive = () => (activeCM === cm ? run() : exRun());
 /* Barra de símbolos */
-const KEYS = [['⇥','tab','w'],['(','('],[')',')'],[':',':'],['=','='],['"','"'],["'","'"],['[','['],[']',']'],['{','{'],['}','}'],['_','_'],['.','.'],[',',','],['#','#'],['<','<'],['>','>'],['+','+'],['-','-'],['*','*'],['/','/'],[';',';'],['%','%'],['←','left','w'],['→','right','w'],['↑','up','w'],['↓','down','w']];
+const KEYS = [['⇥','tab','w'],['←','left','w'],['→','right','w'],['↑','up','w'],['↓','down','w'],['(','('],[')',')'],[':',':'],['=','='],['"','"'],["'","'"],['[','['],[']',']'],['{','{'],['}','}'],['_','_'],['.','.'],[',',','],['#','#'],['<','<'],['>','>'],['+','+'],['-','-'],['*','*'],['/','/'],[';',';'],['%','%']];
 $('#keybar').innerHTML = $('#exKeybar').innerHTML = KEYS.map(k => `<button class="${k[2]||''}" data-k="${esc(k[1])}">${esc(k[0])}</button>`).join('');
-$$('#keybar,#exKeybar').forEach(kbEl => kbEl.addEventListener('pointerdown', e => {
-  const b = e.target.closest('button'); if (!b) return; e.preventDefault();
-  const k = b.dataset.k;
+function keyAction(k){
   if (k === 'run') { runActive(); return; }
   if (k === 'tab') activeCM.somethingSelected() ? activeCM.execCommand('indentMore') : activeCM.replaceSelection('    ');
   else if (k === 'left') activeCM.execCommand('goCharLeft');
@@ -2254,7 +2252,23 @@ $$('#keybar,#exKeybar').forEach(kbEl => kbEl.addEventListener('pointerdown', e =
   else if (k === 'redo') activeCM.redo();
   else activeCM.replaceSelection(k);
   if (!activeCM.hasFocus()) activeCM.focus();
-}));
+  activeCM.scrollIntoView(null, 40);
+}
+$$('#keybar,#exKeybar').forEach(kbEl => {
+  // Toque (celular/tablet): age no fim do toque, sem tirar o foco do editor; arrastar continua rolando a barra
+  let t0 = null;
+  kbEl.addEventListener('touchstart', e => { const t = e.touches[0]; t0 = { x: t.clientX, y: t.clientY, b: e.target.closest('button') }; }, { passive: true });
+  kbEl.addEventListener('touchend', e => {
+    if (!t0 || !t0.b) return; const t = e.changedTouches[0];
+    const moved = Math.abs(t.clientX - t0.x) > 10 || Math.abs(t.clientY - t0.y) > 10; const b = t0.b; t0 = null;
+    if (moved) return; e.preventDefault(); keyAction(b.dataset.k);
+  }, { passive: false });
+  // Mouse/caneta
+  kbEl.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') return;
+    const b = e.target.closest('button'); if (!b) return; e.preventDefault(); keyAction(b.dataset.k);
+  });
+});
 
 
 /* Barra de edição (tablet/celular): selecionar, copiar, colar, apagar */
